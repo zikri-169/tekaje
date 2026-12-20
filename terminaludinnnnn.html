@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Terminal Linux Simulator</title>
+<meta name="claude:search" content="Simulator terminal Linux di browser untuk belajar perintah dasar sampai administrasi: ls, cd, grep, chmod, sudo, nano, systemctl, ping, ip. Ada kamus perintah dan mode misi latihan yang menuntut siswa mengetik sendiri. Mirip shell bash Debian.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#e6eef2;--ink:#17222e;--mute:#556473;--panel:#ffffff;--line:#d0dce4;--acc:#1b7385;--ok:#2f8f5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e171d;--ink:#e4eef2;--mute:#9bb0ba;--panel:#16232b;--line:#263944;--acc:#5fc2d4;--ok:#5fcf93;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e171d;--ink:#e4eef2;--mute:#9bb0ba;--panel:#16232b;--line:#263944;--acc:#5fc2d4;--ok:#5fcf93;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 14px 40px}
+.hero{background:#12313b;color:#eaf4f6;border-radius:18px;padding:22px 24px;margin:0 0 14px}.hero h1{font-size:1.9rem;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}.hero .sub{margin:0;color:#b9d3d9;max-width:60ch}.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pill{font-size:.82rem;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+
+.grid{display:grid;gap:16px}
+@media(min-width:900px){.grid{grid-template-columns:1fr 330px;align-items:start}}
+.mono{font:14px/1.55 "JetBrains Mono",ui-monospace,monospace}
+.term,#ed{background:#0f131a;color:#d7dde8;border-radius:10px;height:min(70vh,560px);border:1px solid var(--line)}
+.term{overflow:auto;padding:12px 14px;cursor:text}
+.term:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.ln{white-space:pre-wrap;word-break:break-word}
+#pg{white-space:pre;overflow:hidden}
+.rev{background:#d7dde8;color:#0f131a}
+.u{color:#6fd3b0}.p{color:#7aa2f7}.err{color:#f0807f}.d{color:#7aa2f7}.x{color:#6fd3b0}.dim{color:#8791a5}.hl{color:#f0b35f}
+.row{display:flex}.row.mini{opacity:0;height:1px;overflow:hidden}
+.ps{white-space:pre}
+#in{flex:1;min-width:0;background:transparent;border:0;outline:0;color:inherit;font:inherit;padding:0 0 0 6px}
+.keys{display:flex;gap:6px;margin:10px 0 0}
+.key{font:13px "JetBrains Mono",monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-height:36px;cursor:pointer}
+.key:focus-visible,.btn:focus-visible,#ed button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#ed{display:flex;flex-direction:column;overflow:hidden}
+#ed .eh{background:#d7dde8;color:#0f131a;padding:2px 12px}
+#ta{flex:1;background:transparent;color:inherit;border:0;outline:0;resize:none;padding:10px 14px;font:inherit}
+#ed .es{padding:2px 12px;min-height:1.6em;color:#f0b35f}
+#ed .ef{display:flex;gap:8px;padding:6px 10px;border-top:1px solid #2c3442}
+#ed button{font:inherit;background:#d7dde8;color:#0f131a;border:0;border-radius:4px;padding:5px 10px;cursor:pointer}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 1px 3px rgba(20,40,55,.08);max-height:min(70vh,560px);overflow:auto}
+@media(max-width:899px){aside{max-height:none}}
+aside h2{font-size:1.1rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--acc)}
+dl{margin:0}dt{font:600 13px "JetBrains Mono",monospace;margin-top:12px;color:var(--acc)}dd{margin:2px 0 0;color:var(--mute);font-size:.9rem;line-height:1.45}
+ol{margin:0;padding:0;list-style:none}
+li{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:.93rem;color:var(--mute)}
+li:first-child{border-top:0}li .k{flex:none;width:1.4em}
+li.cur{color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:8px;padding:8px 10px}li.ok{text-decoration:line-through}li.ok .k{color:var(--ok);font-weight:700;text-decoration:none}
+.note{font-size:.88rem;color:var(--mute);margin:10px 0 0}
+.notes{display:grid;gap:12px;margin:0 0 16px}@media(min-width:900px){.notes{grid-template-columns:1fr 1fr}}.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:14px;padding:14px 16px;font-size:.92rem;box-shadow:0 1px 3px rgba(20,40,55,.08)}.card.warn{border-left-color:#d9822b}.card h3{margin:0 0 6px;font-size:1rem}.card p{margin:0}.card p+p{margin-top:6px}.card ul{margin:6px 0;padding-left:18px}.card li{display:list-item;border:0;padding:2px 0;color:var(--ink);font-size:.9rem}
+code{font:13px "JetBrains Mono",monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--ink)}
+.btn{margin-top:12px;font:inherit;font-size:.9rem;background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:7px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><h1>Terminal Linux Simulator</h1>
+<p class="sub">Latihan perintah Linux langsung di browser. Semua file dan sistem di sini hanya simulasi, jadi aman untuk dicoba. Ketik semua perintah sendiri.</p><div class="pills"><span class="pill">Perintah dasar</span><span class="pill">30 misi latihan</span><span class="pill">Aman dicoba</span></div></header>
+<div class="notes"><div class="card" role="note"><h3>Catatan</h3><p>Simulator ini hanya memuat perintah dasar (basic), sehingga tidak tersedia perintah yang lebih mendalam. Perintah yang disediakan masih kurang lengkap, dan kami memohon maaf atas keterbatasan tersebut.</p><p>Masukan dan saran dapat disampaikan melalui nomor <b>+62 877-7596-0749</b>.</p></div><div class="card warn" role="note"><h3>Perhatian: perintah berbahaya</h3><p>Beberapa perintah tidak boleh dijalankan sembarangan karena pada Linux sungguhan dapat merusak data atau sistem. Contohnya:</p><ul><li><code>rm -rf /</code> menghapus seluruh isi sistem. Di simulator ini perintah tersebut diblokir.</li><li><code>chmod -R 777 /</code> membuka izin seluruh file dan berisiko bagi keamanan.</li><li><code>dd</code> dan <code>mkfs</code> dapat menimpa atau memformat disk (tidak tersedia di simulator).</li></ul><p>Jangan menjalankan perintah tersebut di komputer atau server sungguhan. Jika simulasi bermasalah, tekan Mulai ulang simulasi di panel samping.</p></div></div>
+<div class="grid">
+<div>
+<div class="term mono" id="term"><div id="out"></div><div id="pg" hidden></div><div class="row"><span class="ps" id="ps"></span><input id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Ketik perintah"></div></div>
+<div id="ed" class="mono" hidden><div class="eh" id="eh"></div><textarea id="ta" spellcheck="false" aria-label="Isi file"></textarea><div class="es" id="es"></div><div class="ef"><button id="eo">Ctrl+O Simpan</button><button id="ex">Ctrl+X Keluar</button></div></div>
+<div class="keys"><button class="key" data-k="Tab">Tab</button><button class="key" data-k="ArrowUp">↑</button><button class="key" data-k="ArrowDown">↓</button><button class="key" data-k="C-c">Ctrl+C</button></div>
+</div>
+<aside id="side"></aside>
+</div>
+</div>
+<script>
+const IN=document.getElementById('in'),OUT=document.getElementById('out'),TERM=document.getElementById('term'),PG=document.getElementById('pg'),ED=document.getElementById('ed'),TA=document.getElementById('ta'),ROW=document.querySelector('.row');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const err=m=>({h:`<span class="err">${esc(m)}</span>`}),errh=m=>err(m).h;
+const sl=t=>new Promise(r=>setTimeout(r,t));
+const NE='Tidak ada berkas atau direktori',PD='Izin ditolak';
+const NOW=new Date(2026,11,20,10,0).getTime(),SH=1180;
+const mk=(t,x,m,o,g)=>t=='d'?{t,c:x,m,o,g:g||o,mt:NOW}:{t,d:x,m,o,g:g||o,mt:NOW};
+const D=(c,m='755',o='root',g)=>mk('d',c,m,o,g),F=(d,m='644',o='root',g)=>mk('f',d,m,o,g);
+const IFACE='# Konfigurasi jaringan\nauto lo\niface lo inet loopback\n\nauto eth0\niface eth0 inet static\n    address 192.168.1.10\n    netmask 255.255.255.0\n    gateway 192.168.1.1\n';
+const SYSLOG='Dec 20 08:00:01 tkj-lab systemd[1]: Started cron.service.\nDec 20 08:00:03 tkj-lab sshd[412]: Server listening on 0.0.0.0 port 22.\nDec 20 08:00:05 tkj-lab nginx[701]: nginx started.\nDec 20 08:12:44 tkj-lab sshd[1090]: Failed password for invalid user admin\nDec 20 08:12:51 tkj-lab sshd[1090]: Failed password for invalid user admin\nDec 20 08:30:10 tkj-lab systemd[1]: networking.service: ifup eth0 OK\nDec 20 09:02:33 tkj-lab kernel: eth0: link up 1000Mbps\nDec 20 09:45:00 tkj-lab CRON[1301]: (root) CMD (apt update)\n';
+const mkfs=()=>D({
+ home:D({siswa:D({Documents:D({'laporan.txt':F('Laporan praktikum jaringan\nRouter, switch, dan kabel UTP\n','644','siswa')},'755','siswa'),Downloads:D({},'755','siswa'),'tugas.txt':F('Belajar Linux hari ini\nBelajar jaringan\nBelajar Linux lagi\n','644','siswa'),'tugas.py':F('print("halo dari tugas.py")\n','644','siswa'),'.bashrc':F('# konfigurasi bash\nalias ll="ls -l"\n','644','siswa')},'755','siswa')}),
+ root:D({'catatan-admin.txt':F('Catatan rahasia administrator\n','600')},'700'),
+ etc:D({passwd:F('root:x:0:0:root:/root:/bin/bash\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\nsiswa:x:1000:1000:Siswa TKJ:/home/siswa:/bin/bash\n'),hosts:F('127.0.0.1\tlocalhost\n127.0.1.1\ttkj-lab\n192.168.1.1\tgateway\n'),hostname:F('tkj-lab\n'),'resolv.conf':F('nameserver 8.8.8.8\nnameserver 1.1.1.1\n'),network:D({interfaces:F(IFACE)})}),
+ var:D({log:D({syslog:F(SYSLOG,'640')})}),tmp:D({},'777')});
+let root,pw,user,stack,sudoOk,eff,cwd,host,svc,procs,net,ev,np,hist=[],hcut=0,hi=0,busy=false,keyH=null,askCb=null,askLab='',mission=false,mi=0,msx=0;
+const homeOf=u=>u=='root'?['root']:['home','siswa'],grp=u=>u=='root'?'root':'siswa',who=()=>eff||user;
+const can=(n,need,u=who())=>u=='root'||((+n.m[n.o==u?0:n.g==grp(u)?1:2])&need)==need;
+const pathStr=a=>'/'+a.join('/');
+const get=parts=>{let n=root;for(const p of parts){if(n.t!='d'||!n.c[p])return null;n=n.c[p]}return n};
+const res=p=>{let parts=p.startsWith('/')?[]:[...cwd];if(p==='~'||p.startsWith('~/')){parts=[...homeOf(user)];p=p.slice(2)}for(const s of p.split('/')){if(!s||s==='.')continue;if(s==='..')parts.pop();else parts.push(s)}return parts};
+const g=p=>get(res(p));
+const par=p=>{const x=res(p),name=x.pop(),dir=get(x);return{dir:dir&&dir.t=='d'?dir:null,name}};
+const rf=(p,c)=>{const n=g(p);if(!n)return{e:`${c}: ${p}: ${NE}`};if(n.t=='d')return{e:`${c}: ${p}: Ini adalah sebuah direktori`};if(!can(n,4))return{e:`${c}: ${p}: ${PD}`};return{n}};
+const clone=n=>JSON.parse(JSON.stringify(n));
+const short=()=>{const s=pathStr(cwd),h=pathStr(homeOf(user));return s===h?'~':s.startsWith(h+'/')?'~'+s.slice(h.length):s};
+const psHTML=()=>`<span class="${user=='root'?'err':'u'}">${user}@${host}</span>:<span class="p">${esc(short())}</span>${user=='root'?'#':'$'}`;
+const setPS=()=>document.getElementById('ps').innerHTML=psHTML();
+function print(h){const d=document.createElement('div');d.className='ln';d.innerHTML=h;OUT.appendChild(d);TERM.scrollTop=TERM.scrollHeight}
+const plain=o=>typeof o=='string'?o:o.h.replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+function view(m){OUT.hidden=m!='sh';PG.hidden=m!='pg';ROW.classList.toggle('mini',m=='pg');ED.hidden=m!='ed';TERM.hidden=m=='ed';if(m=='ed')TA.focus();else{IN.focus();if(m=='sh')TERM.scrollTop=TERM.scrollHeight}}
+function opts(a,vo=''){const f={},v={},r=[],L={all:'a',recursive:'r',force:'f',verbose:'v',count:'c','ignore-case':'i','line-number':'n','invert-match':'v','human-readable':'h',parents:'p',reverse:'r',quiet:'q',lines:'n'};
+ for(let i=0;i<a.length;i++){const t=a[i];if(t==='--'){r.push(...a.slice(i+1));break}
+  if(t.startsWith('--')){const k=t.slice(2);if(L[k])f[L[k]]=1;continue}
+  if(/^-\d+$/.test(t)){v.n=t.slice(1);continue}
+  if(t.length>1&&t[0]=='-'){for(let j=1;j<t.length;j++){const c=t[j];if(vo.includes(c)){v[c]=t.slice(j+1)||a[++i];break}f[c]=1}}else r.push(t)}
+ return{f,v,r}}
+const hum=n=>n<1024?''+n:n<1048576?(n/1024).toFixed(1).replace('.0','')+'K':(n/1048576).toFixed(1)+'M';
+const mon=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const fd=t=>{const d=new Date(t);return `${mon[d.getMonth()]} ${String(d.getDate()).padStart(2)} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const mstr=n=>(n.t=='d'?'d':'-')+[0,1,2].map(i=>{const d=+n.m[i];return(d&4?'r':'-')+(d&2?'w':'-')+(d&1?'x':'-')}).join('');
+const sz=n=>n.t=='d'?4096:n.d.length;
+const col=(nm,n,F)=>{const x=n.t=='d'?'d':(+n.m[0]&1?'x':'');const mkr=F?(n.t=='d'?'/':x?'*':''):'';return(x?`<b class="${x}">${esc(nm)}</b>`:esc(nm))+mkr};
+/* jaringan */
+const toInt=ip=>ip.split('.').reduce((a,b)=>(a<<8|+b)>>>0,0),fromInt=n=>[24,16,8,0].map(s=>n>>>s&255).join('.');
+const okIP=s=>typeof s=='string'&&/^(\d{1,3})(\.\d{1,3}){3}$/.test(s)&&s.split('.').every(x=>+x<256);
+const mInt=c=>c?(0xFFFFFFFF<<(32-c))>>>0:0;
+const cidrOf=nm=>{if(!okIP(nm))return null;const n=toInt(nm);let c=0;while(c<32&&(n>>>(31-c)&1))c++;return mInt(c)===n?c:null};
+function parseNet(t){const L=t.split('\n').map(x=>x.trim()),i=L.findIndex(x=>/^iface\s+eth0\s+inet\s+/.test(x));if(i<0)return{up:false};const m=L[i].split(/\s+/)[3];
+ if(m=='dhcp')return{up:true,ip:'192.168.1.50',cidr:24,gw:'192.168.1.1'};if(m!='static')return{up:false};
+ let ad,nm,gw;for(let j=i+1;j<L.length&&!/^(iface|auto|allow-)/.test(L[j]);j++){const[k,v]=L[j].split(/\s+/);if(k=='address')ad=v;if(k=='netmask')nm=v;if(k=='gateway')gw=v}
+ let c=24;if(ad&&ad.includes('/')){[ad,c]=ad.split('/');c=+c}else if(nm)c=cidrOf(nm);
+ if(!okIP(ad)||c==null||c<1||c>30||(gw&&!okIP(gw)))return{up:false};return{up:true,ip:ad,cidr:c,gw:gw||''}}
+const applyNet=()=>{net=parseNet(g('/etc/network/interfaces').d)};
+const sameNet=ip=>net.up&&((toInt(ip)&mInt(net.cidr))>>>0)===((toInt(net.ip)&mInt(net.cidr))>>>0);
+/* proses & layanan */
+const P=(pid,u,cpu,mem,cmd,x={})=>({pid,user:u,cpu,mem,cmd,vsz:Math.round(mem*40000+8000),rss:Math.round(mem*20000+2000),tty:'?',stat:'Ss',...x});
+const mkSvc=()=>({ssh:{d:'OpenBSD Secure Shell server',active:true,enabled:true},nginx:{d:'A high performance web server and a reverse proxy server',active:true,enabled:true},cron:{d:'Regular background program processing daemon',active:true,enabled:true},networking:{d:'Raise network interfaces',active:true,enabled:true}});
+function spawn(n){if(n=='ssh')procs.push(P(np++,'root',0,.3,'sshd: /usr/sbin/sshd -D [listener]',{svc:'ssh'}));
+ if(n=='nginx'){procs.push(P(np++,'root',0,.4,'nginx: master process /usr/sbin/nginx',{svc:'nginx'}),P(np++,'www-data',.1,.5,'nginx: worker process',{svc:'nginx',stat:'S'}))}
+ if(n=='cron')procs.push(P(np++,'root',0,.1,'/usr/sbin/cron -f',{svc:'cron'}))}
+function resetProcs(py){np=2200;procs=[P(1,'root',.1,.6,'/sbin/init'),P(SH,'siswa',0,.2,'-bash',{tty:'pts/0'})];if(py)procs.push(P(1342,'siswa',2.5,1.1,'python3 tugas.py',{tty:'pts/0',stat:'S'}));for(const k in svc)if(svc[k].active)spawn(k)}
+function initState(){root=mkfs();pw={root:'000',siswa:'1'};user='siswa';stack=[];sudoOk=false;eff=null;cwd=[...homeOf('siswa')];host='tkj-lab';svc=mkSvc();applyNet();resetProcs(true);ev=new Set()}
+/* input khusus */
+function ask(label,secret){return new Promise(r=>{askCb=r;askLab=label;document.getElementById('ps').textContent=label;IN.type=secret?'password':'text';IN.value='';IN.focus()})}
+function pager(L,name){return new Promise(r=>{let top=0;view('pg');const rows=Math.max(5,Math.floor((TERM.clientHeight-30)/22)-1),mx=Math.max(0,L.length-rows);
+ const draw=()=>{const sl=L.slice(top,top+rows);PG.innerHTML=sl.map(esc).join('\n')+'\n'.repeat(rows-sl.length)+`\n<span class="rev">${top+rows>=L.length?'(END)':esc(name)}  q keluar, spasi halaman berikutnya, b mundur</span>`};draw();
+ keyH=k=>{if(k=='q'||k=='C-c'){keyH=null;view('sh');r();return}
+  if(k==' '||k=='f'||k=='PageDown')top+=rows;else if(k=='b'||k=='PageUp')top-=rows;else if(k=='Enter'||k=='j'||k=='ArrowDown')top++;else if(k=='k'||k=='ArrowUp')top--;else if(k=='g'||k=='Home')top=0;else if(k=='G'||k=='End')top=mx;
+  top=Math.max(0,Math.min(top,mx));draw()}})}
+function live(draw){return new Promise(r=>{view('pg');const t=setInterval(()=>PG.innerHTML=draw(),1500);PG.innerHTML=draw();keyH=k=>{if(k=='q'||k=='C-c'){clearInterval(t);keyH=null;view('sh');r()}}})}
+function editor(p,txt,st){return new Promise(r=>{let mod=false,asking=false;const es=document.getElementById('es'),setSt=m=>es.textContent=m;
+ document.getElementById('eh').textContent=`  GNU nano 7.2          ${p}`;TA.value=txt;setSt(st);view('ed');
+ const quit=()=>{view('sh');r()};
+ const save=()=>{const n=g(p);let ok=true,x;if(n){if(!can(n,2))ok=false}else{x=par(p);if(!x.dir||!can(x.dir,2))ok=false}
+  if(!ok){setSt(`[ Gagal menyimpan ${p}: ${PD}. Coba buka dengan sudo ]`);return false}
+  const v=TA.value+(TA.value&&!TA.value.endsWith('\n')?'\n':'');if(n){n.d=v;n.mt=Date.now()}else x.dir.c[x.name]=F(v,'644',who(),grp(who()));
+  mod=false;setSt(`[ Tertulis ${v.split('\n').length-1} baris ]`);return true};
+ const exit=()=>{if(!mod)quit();else{asking=true;setSt('Simpan perubahan? Tekan Y = simpan, N = buang, Esc = batal')}};
+ TA.oninput=()=>mod=true;document.getElementById('eo').onclick=()=>{save();TA.focus()};document.getElementById('ex').onclick=exit;
+ TA.onkeydown=e=>{const k=e.key.toLowerCase();
+  if(asking){e.preventDefault();if(k=='y'){if(save())quit();else asking=false}else if(k=='n')quit();else if(k=='escape'||(e.ctrlKey&&k=='c')){asking=false;setSt('')}return}
+  if(e.ctrlKey&&k=='o'){e.preventDefault();save()}else if(e.ctrlKey&&k=='x'){e.preventDefault();exit()}}})}
+/* perintah */
+const C={
+ help:()=>'Daftar perintah ada di panel kamus. Ketik misi--latihan untuk mulai latihan.\nTips: Tab melengkapi nama, panah atas/bawah memanggil riwayat, | menyambung perintah, > menyimpan ke file.',
+ 'misi--latihan'(){initState();mission=true;mi=0;msx=hist.length;OUT.innerHTML='';print('<span class="dim">Mode latihan dimulai. Simulasi direset. Ketik sendiri semua perintahnya.</span>');setPS();render()},
+ 'misi--keluar'(){mission=false;render();return 'Kembali ke kamus perintah.'},
+ pwd:()=>pathStr(cwd),whoami:()=>who(),hostname:()=>host,date:()=>new Date().toString(),
+ uname:a=>a.includes('-a')?`Linux ${host} 6.1.0-18-amd64 #1 SMP Debian x86_64 GNU/Linux`:'Linux',
+ clear(){OUT.innerHTML=''},
+ history(a){const{f,r}=opts(a);if(f.c){hcut=hist.length;return}const L=hist.map((h,i)=>[i,h]).slice(hcut).map(([i,h])=>String(i+1).padStart(5)+'  '+h);return(r[0]?L.slice(-r[0]):L).join('\n')},
+ echo(a){let n=0,e=0;while(a[0]&&/^-[neE]+$/.test(a[0])){if(a[0].includes('n'))n=1;if(a[0].includes('e'))e=1;a=a.slice(1)}let s=a.join(' ');if(e)s=s.replace(/\\n/g,'\n').replace(/\\t/g,'\t');return n?{h:esc(s)}:s},
+ exit(){if(!stack.length)return 'logout';user=stack.pop();sudoOk=false;ev.add('exit');setPS()},
+ ls(a){const{f,v,r}=opts(a),T=r.length?r:['.'],o=[],one=v.n=='1';
+  const srt=L=>{L.sort((x,y)=>f.S?sz(y[1])-sz(x[1]):f.t?y[1].mt-x[1].mt:x[0].replace(/^\./,'').localeCompare(y[0].replace(/^\./,''),'id',{sensitivity:'base'}));if(f.r)L.reverse();return L};
+  const show=(L,tot)=>{if(!L.length)return '';if(f.l){const w=k=>Math.max(...L.map(e=>String(k(e)).length)),S=e=>f.h?hum(sz(e[1])):sz(e[1]),wo=w(e=>e[1].o),wg=w(e=>e[1].g),ws=w(S);
+    return(tot?`total ${L.length*4}\n`:'')+L.map(e=>{const n=e[1];return `${mstr(n)} ${n.t=='d'?2:1} ${esc(n.o.padEnd(wo))} ${esc(n.g.padEnd(wg))} ${String(S(e)).padStart(ws)} ${fd(n.mt)} ${col(e[0],n,f.F)}`}).join('\n')}
+   return L.map(e=>col(e[0],e[1],f.F)).join(one?'\n':'  ')};
+  const dir=(n,p,hd)=>{if(!can(n,4)){o.push(errh(`ls: tidak dapat membuka direktori '${p}': ${PD}`));return}
+   let k=Object.keys(n.c);if(!f.a&&!f.A)k=k.filter(x=>x[0]!='.');let L=srt(k.map(x=>[x,n.c[x]]));if(f.a)L=[['.',n],['..',n],...L];
+   if(o.length&&hd)o.push('');if(hd)o.push(esc(p)+':');o.push(show(L,true));
+   if(f.R)for(const[x,c] of L)if(c.t=='d'&&x!='.'&&x!='..')dir(c,(p=='.'?'.':p.replace(/\/$/,''))+'/'+x,true)};
+  for(const t of T){const n=g(t);if(!n){o.push(errh(`ls: tidak dapat mengakses '${t}': ${NE}`));continue}
+   if(n.t=='d'&&!f.d)dir(n,t,T.length>1||f.R);else o.push(show([[t,n]],false))}
+  return{h:o.join('\n')}},
+ cd(a){const t=a[0]||'~',n=g(t);if(!n)return err(`cd: ${t}: ${NE}`);if(n.t!='d')return err(`cd: ${t}: Bukan sebuah direktori`);if(!can(n,1))return err(`cd: ${t}: ${PD}`);cwd=res(t);setPS()},
+ mkdir(a){const{f,v,r}=opts(a,'m');if(!r.length)return err('mkdir: operand tidak ada');const o=[];
+  for(const p of r){const parts=res(p);let n=root;const cur=[];
+   for(let i=0;i<parts.length;i++){const s=parts[i],last=i==parts.length-1;cur.push(s);
+    if(n.c[s]){if(last&&!f.p)return err(`mkdir: tidak dapat membuat direktori '${p}': Berkas sudah ada`);if(n.c[s].t!='d')return err(`mkdir: tidak dapat membuat direktori '${p}': Bukan sebuah direktori`);n=n.c[s];continue}
+    if(!last&&!f.p)return err(`mkdir: tidak dapat membuat direktori '${p}': ${NE}`);
+    if(!can(n,2))return err(`mkdir: tidak dapat membuat direktori '${p}': ${PD}`);
+    n.c[s]=D({},/^[0-7]{3}$/.test(v.m||'')?v.m:'755',who(),grp(who()));n=n.c[s];if(f.v)o.push(`mkdir: membuat direktori '${pathStr(cur)}'`)}}
+  return o.join('\n')||undefined},
+ rmdir(a){const{f,r}=opts(a);if(!r.length)return err('rmdir: operand tidak ada');const o=[];
+  for(const p of r){let path=res(p);while(path.length){const n=get(path),pd=get(path.slice(0,-1)),nm=path[path.length-1];
+   if(!n)return err(`rmdir: gagal menghapus '${p}': ${NE}`);if(n.t!='d')return err(`rmdir: gagal menghapus '${p}': Bukan sebuah direktori`);
+   if(Object.keys(n.c).length)return err(`rmdir: gagal menghapus '${p}': Direktori tidak kosong`);if(!can(pd,2))return err(`rmdir: gagal menghapus '${p}': ${PD}`);
+   delete pd.c[nm];if(f.v)o.push(`rmdir: menghapus direktori '${p}'`);if(!f.p)break;path=path.slice(0,-1)}}
+  return o.join('\n')||undefined},
+ touch(a){const{f,r}=opts(a,'dtr');if(!r.length)return err('touch: operand berkas tidak ada');
+  for(const p of r){const n=g(p);if(n){if(!can(n,2))return err(`touch: tidak dapat men-touch '${p}': ${PD}`);n.mt=Date.now();continue}if(f.c)continue;
+   const{dir,name}=par(p);if(!dir)return err(`touch: tidak dapat men-touch '${p}': ${NE}`);if(!can(dir,2))return err(`touch: tidak dapat men-touch '${p}': ${PD}`);dir.c[name]=F('','644',who(),grp(who()))}},
+ cp(a){return cpmv(a,false)},mv(a){return cpmv(a,true)},
+ rm(a){const{f,r}=opts(a);if(!r.length)return f.f?undefined:err('rm: operand tidak ada');const R=f.r||f.R,o=[];
+  for(const p of r){const parts=res(p);if(!parts.length&&R)return err("rm: berbahaya melakukan operasi rekursif pada '/'\nrm: gunakan --no-preserve-root untuk menimpa pengaman ini");
+   const n=get(parts),pd=get(parts.slice(0,-1)),nm=parts[parts.length-1];
+   if(!n){if(f.f)continue;return err(`rm: tidak dapat menghapus '${p}': ${NE}`)}
+   if(n.t=='d'&&!R&&!f.d)return err(`rm: tidak dapat menghapus '${p}': Ini adalah sebuah direktori`);
+   if(n.t=='d'&&!R&&Object.keys(n.c).length)return err(`rm: tidak dapat menghapus '${p}': Direktori tidak kosong`);
+   if(!can(pd,2))return err(`rm: tidak dapat menghapus '${p}': ${PD}`);
+   if(pathStr(cwd).startsWith(pathStr(parts)))cwd=parts.slice(0,-1);delete pd.c[nm];if(f.v)o.push(`${n.t=='d'?'direktori':'berkas'} '${p}' dihapus`)}
+  setPS();return o.join('\n')||undefined},
+ cat(a,si){const{f,r}=opts(a);if(!r.length)return si??'';let o='';for(const p of r){const x=rf(p,'cat');if(x.e)return err(x.e);o+=x.n.d}
+  if(f.n||f.b||f.E){let k=0;const ls=o.split('\n');if(ls[ls.length-1]==='')ls.pop();o=ls.map(l=>{const num=f.b?l!='':!!f.n;if(num)k++;return(num?String(k).padStart(6)+'\t':'')+l+(f.E?'$':'')}).join('\n')+'\n'}return o},
+ head(a,si){return ht(a,si,false)},tail(a,si){return ht(a,si,true)},
+ async less(a,si){const nm=a.find(x=>x[0]!='-');let t=si;if(nm){const x=rf(nm,'less');if(x.e)return err(x.e);t=x.n.d}if(t==null)return err('less: tidak ada file yang dibaca');await pager(t.replace(/\n$/,'').split('\n'),nm||'(stdin)');ev.add('less')},
+ async nano(a){const p=a.find(x=>x[0]!='-');if(!p)return err('nano: tentukan nama file, contoh: nano catatan.txt');const n=g(p);if(n&&n.t=='d')return err(`nano: ${p} adalah sebuah direktori`);
+  let txt='',st='[ File baru ]';if(n){st='';if(can(n,4))txt=n.d;else st=`[ Error membaca ${p}: ${PD} ]`}await editor(p,txt,st)},
+ grep(a,si){const{f,v,r}=opts(a,'ABCm');if(!r.length)return err('grep: pola tidak ada');const pat=r.shift();let src=f.F?pat.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'):pat;if(f.w)src='\\b(?:'+src+')\\b';
+  let re;try{re=new RegExp(src,f.i?'gi':'g')}catch(e){return err('grep: ekspresi reguler tidak valid')}
+  const A=+(v.A??v.C??0),B=+(v.B??v.C??0),mx=v.m?+v.m:1e9;let files=r.slice();if(f.r&&!files.length)files=['.'];const T=[],er=[];
+  const walk=(p,n)=>{if(n.t=='d')for(const k of Object.keys(n.c).sort())walk(p+'/'+k,n.c[k]);else T.push([p,n])};
+  if(!files.length)T.push(['(standard input)',{d:si||''}]);
+  for(const p of files){const n=g(p);if(!n){er.push(`grep: ${p}: ${NE}`);continue}if(n.t=='d'){if(f.r)walk(p.replace(/\/$/,''),n);else er.push(`grep: ${p}: Ini adalah sebuah direktori`);continue}T.push([p,n])}
+  const multi=(files.length>1||f.r)&&!f.h,o=[];
+  for(const[lb,n] of T){if(n.t&&!can(n,4)){er.push(`grep: ${lb}: ${PD}`);continue}
+   const ls=n.d.split('\n');if(ls[ls.length-1]==='')ls.pop();let cnt=0;const hit=[];
+   ls.forEach((l,i)=>{re.lastIndex=0;let m=re.test(l);if(f.v)m=!m;if(m&&cnt<mx){cnt++;hit.push(i)}});
+   if(f.c){o.push((multi?esc(lb)+':':'')+cnt);continue}if(f.l){if(cnt)o.push(esc(lb));continue}
+   const sh=new Set();hit.forEach(i=>{for(let k=Math.max(0,i-B);k<=Math.min(ls.length-1,i+A);k++)sh.add(k)});let last=-2;
+   [...sh].sort((x,y)=>x-y).forEach(i=>{const m=hit.includes(i);if(last>=0&&i>last+1&&(A||B))o.push('--');last=i;
+    const pre=(multi?esc(lb)+(m?':':'-'):'')+(f.n?(i+1)+(m?':':'-'):'');const t=ls[i];
+    if(f.o){if(m&&!f.v)(t.match(re)||[]).forEach(x=>o.push(pre+esc(x)));return}
+    let h='',p=0;if(m&&!f.v){for(const x of t.matchAll(re)){if(!x[0])continue;h+=esc(t.slice(p,x.index))+`<b class="hl">${esc(x[0])}</b>`;p=x.index+x[0].length}}
+    o.push(pre+h+esc(t.slice(p)))})}
+  return{h:[...er.map(errh),...o].join('\n')}},
+ wc(a,si){const{f,r}=opts(a),cnt=t=>[(t.match(/\n/g)||[]).length,t.split(/\s+/).filter(Boolean).length,t.length],sel=f.l||f.w||f.c||f.m?[+!!f.l,+!!f.w,+!!(f.c||f.m)]:[1,1,1];
+  const fmt=(c,nm)=>c.filter((x,i)=>sel[i]).map(x=>String(x).padStart(r.length>1?6:1)).join(' ')+(nm?' '+nm:'');
+  if(!r.length)return fmt(cnt(si||''));const tot=[0,0,0],o=[];for(const p of r){const x=rf(p,'wc');if(x.e)return err(x.e);const c=cnt(x.n.d);c.forEach((k,i)=>tot[i]+=k);o.push(fmt(c,p))}
+  if(r.length>1)o.push(fmt(tot,'total'));return o.join('\n')},
+ chmod(a){let R=0,i=0;for(;i<a.length&&/^-[Rvcf]+$/.test(a[i]);i++)if(a[i].includes('R'))R=1;const mode=a[i],fl=a.slice(i+1);if(!mode||!fl.length)return err('chmod: operand tidak ada. Contoh: chmod 755 file');
+  let calc;if(/^[0-7]{3,4}$/.test(mode)){const m=mode.slice(-3);calc=()=>m}else{const ps=mode.split(',');if(!ps.every(x=>/^[ugoa]*[+\-=][rwx]*$/.test(x)))return err(`chmod: mode tidak valid: '${mode}'`);
+   calc=old=>{const d=old.split('').map(Number);for(const x of ps){const[,w,op,pm]=x.match(/^([ugoa]*)([+\-=])([rwx]*)$/),b=(pm.includes('r')?4:0)+(pm.includes('w')?2:0)+(pm.includes('x')?1:0);
+    for(const k of(w==''||w.includes('a')?[0,1,2]:[...w].map(c=>'ugo'.indexOf(c))))d[k]=op=='+'?d[k]|b:op=='-'?d[k]&~b:b}return d.join('')}}
+  const ap=(n,p)=>{if(who()!='root'&&n.o!=who())return `chmod: mengubah izin dari '${p}': Operasi tidak diizinkan`;n.m=calc(n.m);if(R&&n.t=='d')for(const k in n.c){const e=ap(n.c[k],p+'/'+k);if(e)return e}};
+  for(const p of fl){const n=g(p);if(!n)return err(`chmod: tidak dapat mengakses '${p}': ${NE}`);const e=ap(n,p);if(e)return err(e)}},
+ chown(a){const{f,r}=opts(a);if(r.length<2)return err('chown: operand tidak ada. Contoh: chown siswa:siswa file');const[sp,...fl]=r,[ou,og]=sp.split(':');
+  if(ou&&!['root','siswa','www-data'].includes(ou))return err(`chown: pengguna tidak valid: '${sp}'`);if(og&&!['root','siswa','adm','www-data','users'].includes(og))return err(`chown: grup tidak valid: '${sp}'`);
+  const ap=(n,p)=>{if(who()!='root')return `chown: mengubah pemilik dari '${p}': Operasi tidak diizinkan`;if(ou)n.o=ou;if(og)n.g=og;if(f.R&&n.t=='d')for(const k in n.c)ap(n.c[k],p+'/'+k)};
+  for(const p of fl){const n=g(p);if(!n)return err(`chown: tidak dapat mengakses '${p}': ${NE}`);const e=ap(n,p);if(e)return err(e)}},
+ async passwd(a){const t=a[0]||user;if(!pw[t])return err(`passwd: pengguna '${t}' tidak ada`);
+  if(t!=user&&who()!='root')return err(`passwd: Anda tidak boleh melihat atau mengubah informasi sandi untuk ${t}.`);
+  print(`Mengubah kata sandi untuk ${t}.`);
+  if(who()!='root'){const c=await ask('Kata sandi saat ini: ',true);if(c==null)return;if(c!==pw[t])return err('passwd: Otentikasi gagal\npasswd: kata sandi tidak diubah')}
+  const n1=await ask('Kata sandi baru: ',true);if(n1==null)return;if(!n1)return err('Tidak ada kata sandi yang diberikan\npasswd: kata sandi tidak diubah');
+  const n2=await ask('Ulangi kata sandi baru: ',true);if(n2==null)return;if(n1!==n2)return err('Kata sandi tidak cocok.\npasswd: kata sandi tidak diubah');
+  pw[t]=n1;ev.add('passwd');return 'passwd: kata sandi berhasil diperbarui'},
+ async sudo(a,si){const r=[...a];if(!r.length)return err('penggunaan: sudo [-i] perintah');if(r[0]=='-k'){sudoOk=false;return}
+  if(user!='root'&&!sudoOk){for(let i=0;i<3&&!sudoOk;i++){const p=await ask(`[sudo] sandi untuk ${user}: `,true);if(p==null)return;if(p===pw[user])sudoOk=true;else if(i<2)print('Maaf, coba lagi.')}if(!sudoOk)return err('sudo: 3 kali salah memasukkan kata sandi')}
+  ev.add('sudo');if(r[0]=='-i'||r[0]=='-s'||(r[0]=='su'&&r.length==1)){stack.push(user);user='root';cwd=['root'];setPS();return}
+  if(!C[r[0]])return err(`sudo: ${r[0]}: perintah tidak ditemukan`);const sv=eff;eff='root';try{return await C[r[0]](r.slice(1),si)}finally{eff=sv}},
+ async su(a){const t=a.find(x=>x[0]!='-')||'root',dash=a.some(x=>x=='-'||x=='-l');if(!pw[t])return err(`su: pengguna ${t} tidak ada`);if(t==user)return;
+  if(user!='root'){const p=await ask('Kata Sandi: ',true);if(p==null)return;if(p!==pw[t])return err('su: Otentikasi gagal')}
+  stack.push(user);user=t;sudoOk=false;if(dash)cwd=[...homeOf(t)];if(t=='root')ev.add('su');setPS()},
+ ps(a){const j=a.join(' '),all=[...procs,P(np+50,user,0,.1,'ps '+a.join(' '),{tty:'pts/0',stat:'R+'})];
+  if(/aux|ax|-e/.test(j)){if(/-ef/.test(j))return 'UID          PID    PPID  C STIME TTY          TIME CMD\n'+all.map(p=>`${p.user.padEnd(8)} ${String(p.pid).padStart(7)} ${String(p.pid==1?0:1).padStart(7)}  0 08:00 ${p.tty.padEnd(8)} 00:00:0${p.pid%9} ${p.cmd}`).join('\n');
+   return 'USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND\n'+all.map(p=>`${p.user.padEnd(8)} ${String(p.pid).padStart(7)} ${p.cpu.toFixed(1).padStart(4)} ${p.mem.toFixed(1).padStart(4)} ${String(p.vsz).padStart(7)} ${String(p.rss).padStart(5)} ${p.tty.padEnd(8)} ${p.stat.padEnd(4)} 08:00   0:0${p.pid%9} ${p.cmd}`).join('\n')}
+  return '    PID TTY          TIME CMD\n'+[all[1],all[all.length-1]].map(p=>`${String(p.pid).padStart(7)} pts/0    00:00:00 ${p.cmd.replace('-','')}`).join('\n')},
+ async top(a){const{f}=opts(a,'n');if(f.b){return topTxt().replace(/<[^>]+>/g,'')}ev.add('top');await live(topTxt)},
+ async htop(){ev.add('top');await live(htopTxt)},
+ kill(a){let sig='15';const ids=[];for(const t of a){if(/^-\w+$/.test(t)&&!ids.length)sig=t.slice(1);else ids.push(t)}if(!ids.length)return err('kill: penggunaan: kill [-sinyal] PID');const o=[];
+  for(const s of ids){if(!/^\d+$/.test(s)){o.push(`kill: ${s}: argumen harus berupa ID proses`);continue}const pid=+s,p=procs.find(x=>x.pid==pid);
+   if(!p){o.push(`kill: (${pid}) - Proses tidak ditemukan`);continue}if(who()!='root'&&p.user!=who()){o.push(`kill: (${pid}) - Operasi tidak diizinkan`);continue}
+   if(pid==1||pid==SH){o.push(`kill: (${pid}) - proses ini dilindungi oleh simulasi`);continue}
+   const gone=p.svc?procs.filter(x=>x.svc==p.svc):[p];procs=procs.filter(x=>!gone.includes(x));if(p.svc)svc[p.svc].active=false;if(/python/.test(p.cmd))ev.add('kill-py')}
+  return o.length?{h:o.map(errh).join('\n')}:undefined},
+ df(a){const{f}=opts(a);return f.h?'Filesystem      Size  Used Avail Use% Mounted on\ntmpfs           197M  1.1M  196M   1% /run\n/dev/sda1        20G  6.2G   13G  33% /\ntmpfs           982M     0  982M   0% /dev/shm\n/dev/sda15      105M  6.1M   99M   6% /boot/efi':'Filesystem     1K-blocks    Used Available Use% Mounted on\ntmpfs             201356    1124    200232   1% /run\n/dev/sda1       20480000 6502912  13977088  33% /\ntmpfs            1006776       0   1006776   0% /dev/shm\n/dev/sda15        106858    6186    100672   6% /boot/efi'},
+ free(a){const{f}=opts(a),M=[1966,412,1130,1,424,1402],S=[2047,0,2047],H=[['1.9Gi','412Mi','1.1Gi','1.0Mi','424Mi','1.4Gi'],['2.0Gi','0B','2.0Gi']],k=f.m?1:f.b?1048576:f.g?1/1024:1024,cv=x=>f.h?x:String(Math.round(x*k));
+  const rw=(n,a)=>n.padEnd(8)+a.map(x=>String(x).padStart(12)).join('');const A=f.h?H:[M,S];
+  return '              total        used        free      shared  buff/cache   available\n'+rw('Mem:',A[0].map(cv))+'\n'+rw('Swap:',A[1].map(cv))},
+ ip(a){const s=a[0]||'';if(/^(a|addr|address)$/.test(s)){const m=mInt(net.cidr),bc=net.up?fromInt((toInt(net.ip)|~m)>>>0):'';
+   return '1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP\n    link/ether 08:00:27:ab:cd:ef brd ff:ff:ff:ff:ff:ff'+(net.up?`\n    inet ${net.ip}/${net.cidr} brd ${bc} scope global eth0`:'')}
+  if(/^(r|route)$/.test(s))return net.up?(net.gw?`default via ${net.gw} dev eth0\n`:'')+`${fromInt((toInt(net.ip)&mInt(net.cidr))>>>0)}/${net.cidr} dev eth0 proto kernel scope link src ${net.ip}`:'';
+  return err('Penggunaan: ip a (alamat) atau ip r (rute)')},
+ async ping(a){const{v,r}=opts(a,'citWsI');if(!r.length)return err('ping: tujuan tidak ada. Contoh: ping -c 3 192.168.1.1');const h=r[0];let ip;
+  if(h=='localhost')ip='127.0.0.1';else if(okIP(h))ip=h;else{const l=g('/etc/hosts').d.split('\n').map(x=>x.replace(/#.*/,'').trim().split(/\s+/)).find(p=>p.slice(1).includes(h));if(!l)return err(`ping: ${h}: Sementara gagal melakukan resolusi nama`);ip=l[0]}
+  const loop=ip.startsWith('127.')||(net.up&&ip==net.ip);
+  if(!loop){const m=mInt(net.cidr||0);if(!sameNet(ip)||toInt(ip)==((toInt(net.ip)&m)>>>0)||toInt(ip)==((toInt(net.ip)|~m)>>>0))return err('ping: connect: Jaringan tidak terjangkau')}
+  const n=v.c?+v.c:Infinity,ttl=v.t?+v.t:64;print(`PING ${h} (${ip}) 56(84) bytes of data.`);
+  return new Promise(rs=>{let i=0;const T=[],fin=()=>{clearInterval(id);keyH=null;const mn=Math.min(...T),mx=Math.max(...T),av=T.reduce((x,y)=>x+y,0)/T.length;
+    print(`\n--- ${h} ping statistics ---\n${i} packets transmitted, ${i} received, 0% packet loss, time ${Math.max(0,i-1)*1000}ms\nrtt min/avg/max/mdev = ${mn.toFixed(3)}/${av.toFixed(3)}/${mx.toFixed(3)}/${((mx-mn)/2).toFixed(3)} ms`);
+    if(ip==net.gw&&v.c==3&&i==3)ev.add('ping-gw');rs()};
+   const tick=()=>{if(i>=n)return fin();i++;const t=loop?+(0.02+Math.random()*.04).toFixed(3):+(0.3+Math.random()*1.6).toFixed(3);T.push(t);print(`64 bytes from ${ip}: icmp_seq=${i} ttl=${ttl} time=${t} ms`);if(i>=n)setTimeout(fin,200)};
+   const id=setInterval(tick,1000*(v.i?+v.i:1));keyH=k=>{if(k=='C-c'){if(!T.length){T.push(0)}fin()}};tick()})},
+ async systemctl(a){const c=a[0],un=(a[1]||'').replace(/\.service$/,'');
+  if(!c)return 'Penggunaan: systemctl status|start|stop|restart|reload|enable|disable|is-active nama-layanan';
+  if(!['status','start','stop','restart','reload','enable','disable','is-active','is-enabled'].includes(c))return err(`Unknown command verb '${c}'.`);
+  if(!un)return err('Nama unit belum diberikan.');const s=svc[un];if(!s)return err(`Unit ${un}.service could not be found.`);
+  if(c=='is-active')return s.active?'active':'inactive';if(c=='is-enabled')return s.enabled?'enabled':'disabled';
+  if(c=='status'){const p=procs.find(x=>x.svc==un);return{h:`<span class="${s.active?'u':'dim'}">●</span> ${un}.service - ${esc(s.d)}\n     Loaded: loaded (/lib/systemd/system/${un}.service; ${s.enabled?'enabled':'disabled'}; preset: enabled)\n     Active: ${s.active?(un=='networking'?'<span class="u">active (exited)</span>':'<span class="u">active (running)</span>')+' since Sun 2026-12-20 08:00:12 WIB; 2h ago':'inactive (dead)'}`+(p?`\n   Main PID: ${p.pid} (${esc(p.cmd.split(/[ :]/)[0].replace(/.*\//,''))})`:'')}}
+  if(who()!='root')return err(`Failed to ${c} ${un}.service: Interactive authentication required.\nSee system logs and 'systemctl status ${un}.service' for details.`);
+  const stop=()=>{procs=procs.filter(x=>x.svc!=un);s.active=false;if(un=='networking')net={up:false}},start=()=>{if(s.active)return;s.active=true;if(un=='networking')applyNet();else spawn(un)};
+  if(c=='start')start();else if(c=='stop')stop();else if(c=='restart'){stop();start();if(un=='nginx')ev.add('restart-nginx')}
+  else if(c=='reload'){if(!s.active)return err(`Failed to reload ${un}.service: Unit ${un}.service is not active.`);if(un=='networking')applyNet()}
+  else if(c=='enable'){s.enabled=true;return `Created symlink /etc/systemd/system/multi-user.target.wants/${un}.service → /lib/systemd/system/${un}.service.`}
+  else{s.enabled=false;return `Removed /etc/systemd/system/multi-user.target.wants/${un}.service.`}},
+ service(a){return C.systemctl([a[1],a[0]])},
+ async reboot(){if(who()!='root')return err("Failed to reboot system via logind: Interactive authentication required.\nFailed to start reboot.target: Interactive authentication required.\nSee system logs and 'systemctl status reboot.target' for details.");
+  ev.add('reboot');print('Sistem akan di-reboot sekarang...');await sl(900);OUT.innerHTML='';
+  for(const s of['[  OK  ] Stopped target Multi-User System.','[  OK  ] Reached target Reboot.','Booting Linux 6.1.0-18-amd64 ...','[  OK  ] Mounted /boot/efi.','[  OK  ] Started networking.service.','[  OK  ] Started ssh.service.','[  OK  ] Reached target Multi-User System.']){print('<span class="dim">'+esc(s)+'</span>');await sl(260)}
+  host=(g('/etc/hostname').d||'').trim()||'tkj-lab';for(const k in svc)svc[k].active=svc[k].enabled;applyNet();resetProcs(false);user='siswa';stack=[];sudoOk=false;cwd=[...homeOf('siswa')];setPS();print(`\nDebian GNU/Linux 12 ${esc(host)} tty1`)}
+};
+function ht(a,si,tail){const c=tail?'tail':'head',{f,v,r}=opts(a,'nc');
+ const one=t=>{if(v.c!=null){const k=Math.abs(parseInt(v.c));return tail?t.slice(-k):t.slice(0,k)}const ls=t.split('\n');if(ls[ls.length-1]==='')ls.pop();const s=v.n==null?'10':String(v.n),k=Math.abs(parseInt(s))||0;
+  const sel=tail?(s[0]=='+'?ls.slice(Math.max(k-1,0)):(k?ls.slice(-k):[])):(s[0]=='-'?ls.slice(0,Math.max(ls.length-k,0)):ls.slice(0,k));return sel.join('\n')+(sel.length?'\n':'')};
+ if(!r.length)return one(si||'');let o='';
+ for(const p of r){const x=rf(p,c);if(x.e)return err(x.e);if((r.length>1&&!f.q)||f.v)o+=(o?'\n':'')+`==> ${p} <==\n`;o+=one(x.n.d)}
+ return o+(tail&&f.f?'\n(tail -f disimulasikan: file tidak berubah, jadi langsung selesai)':'')}
+function cpmv(a,mv){const cmd=mv?'mv':'cp',{f,r}=opts(a);if(r.length<2)return err(`${cmd}: operand ${r.length?'tujuan':'berkas'} tidak ada`);const dst=r.pop(),dn=g(dst);
+ if(r.length>1&&!(dn&&dn.t=='d'))return err(`${cmd}: target '${dst}' bukan sebuah direktori`);const o=[];
+ for(const src of r){const sp=res(src),sn=get(sp);if(!sn)return err(`${cmd}: tidak dapat men-stat '${src}': ${NE}`);
+  if(sn.t=='d'&&!mv&&!(f.r||f.R||f.a)){o.push(errh(`cp: -r tidak ditentukan; melewati direktori '${src}'`));continue}
+  if(!mv&&!can(sn,4))return err(`cp: tidak dapat membuka '${src}' untuk dibaca: ${PD}`);
+  let d,name;if(dn&&dn.t=='d'){d=dn;name=sp[sp.length-1]}else{const x=par(dst);d=x.dir;name=x.name;if(!d)return err(`${cmd}: tidak dapat membuat '${dst}': ${NE}`)}
+  const sd=get(sp.slice(0,-1));if(!can(d,2))return err(`${cmd}: tidak dapat membuat '${dst}': ${PD}`);if(mv&&!can(sd,2))return err(`mv: tidak dapat memindahkan '${src}': ${PD}`);
+  if(d.c[name]&&f.n)continue;const x=clone(sn);if(!mv){x.o=who();x.g=grp(who())}x.mt=Date.now();d.c[name]=x;if(mv&&!(sd===d&&sp[sp.length-1]==name))delete sd.c[sp[sp.length-1]];if(f.v)o.push(`'${src}' -> '${dst}'`)}
+ return{h:o.map(x=>x.startsWith('<')?x:esc(x)).join('\n')||''}}
+const jit=(x,r)=>Math.max(0,x+(Math.random()-.5)*r);
+function topTxt(){const rows=procs.map(p=>({...p,c:p.cpu?jit(p.cpu,p.cpu):0})).sort((a,b)=>b.c-a.c);
+ return `top - ${new Date().toTimeString().slice(0,8)} up 2:15,  1 user,  load average: 0.08, 0.05, 0.01\nTasks: ${procs.length+1} total,   1 running, ${procs.length} sleeping\n%Cpu(s):  ${jit(3,3).toFixed(1)} us,  ${jit(1,1).toFixed(1)} sy, 95.0 id\nMiB Mem :   1966.0 total,   1130.4 free,    412.0 used,    424.0 buff/cache\n\n<span class="rev">    PID USER       %CPU  %MEM COMMAND                                  </span>\n`+rows.map(p=>`${String(p.pid).padStart(7)} ${p.user.padEnd(9)} ${p.c.toFixed(1).padStart(5)} ${p.mem.toFixed(1).padStart(5)} ${esc(p.cmd.slice(0,44))}`).join('\n')+'\n\n(tekan q untuk keluar)'}
+function htopTxt(){const bar=(l,p,t)=>`${l}[<span class="u">${'|'.repeat(Math.round(p*.3)).padEnd(30)}</span>${t.padStart(8)}]`,c=jit(4,4);
+ return bar('  1  ',c,c.toFixed(1)+'%')+'\n'+bar('  Mem',21,'412M/1.92G')+'\n'+bar('  Swp',0,'0K/2.00G')+`\n  Tasks: ${procs.length}; load average: 0.08 0.05 0.01\n\n<span class="rev">  PID USER      CPU% MEM%  COMMAND                                  </span>\n`+procs.map(p=>`${String(p.pid).padStart(5)} ${p.user.padEnd(9)} ${(p.cpu?jit(p.cpu,p.cpu):0).toFixed(1).padStart(4)} ${p.mem.toFixed(1).padStart(4)}  ${esc(p.cmd.slice(0,44))}`).join('\n')+'\n\n(tekan q untuk keluar)'}
+/* shell */
+const tok=l=>[...l.matchAll(/"([^"]*)"|'([^']*)'|(>>|>|\||[^\s|>]+)/g)].map(m=>({v:m[1]??m[2]??m[3],q:m[3]===undefined}));
+async function run(line){const st=[[]];for(const t of tok(line)){if(!t.q&&t.v==='|')st.push([]);else st[st.length-1].push(t)}let input,out;
+ for(const s of st){let red=null;const args=[];for(let j=0;j<s.length;j++){const t=s[j];if(!t.q&&(t.v=='>'||t.v=='>>')){red={ap:t.v=='>>',to:s[j+1]&&s[j+1].v};j++}else args.push(t.v)}
+  if(!args.length)return;const nm=args.shift();out=C[nm]?await C[nm](args,input):err(`${nm}: perintah tidak ditemukan`);
+  if(red){if(!red.to)out=err('bash: error sintaks: nama file tujuan tidak ada');else{const n=g(red.to),x=par(red.to);
+    if(n&&n.t=='d')out=err(`bash: ${red.to}: Ini adalah sebuah direktori`);
+    else if((n&&!can(n,2))||(!n&&(!x.dir||!can(x.dir,2))))out=err(`bash: ${red.to}: ${x.dir||n?PD:NE}`);
+    else{const tx=out==null?'':plain(out),add=!tx||tx.endsWith('\n')?tx:tx+'\n';if(n){n.d=(red.ap?n.d:'')+add;n.mt=Date.now()}else x.dir.c[x.name]=F(add,'644',who(),grp(who()));out=undefined}}}
+  input=out==null?'':plain(out)}
+ if(out!=null&&out!=='')print(typeof out=='string'?esc(out.replace(/\n$/,'')):out.h)}
+async function submit(){const line=IN.value;IN.value='';print(psHTML()+' '+esc(line));if(!line.trim())return;hist.push(line.trim());hi=hist.length;busy=true;
+ try{await run(line)}catch(e){print(errh('terjadi kesalahan: '+e.message))}finally{busy=false;keyH=null;eff=null;view('sh');setPS();check();IN.focus()}}
+function complete(){const v=IN.value,ps=v.split(' '),w=ps[ps.length-1];let c=[];
+ if(ps.length==1)c=Object.keys(C).filter(x=>x.startsWith(w));
+ else{const i=w.lastIndexOf('/'),dp=i>=0?w.slice(0,i+1):'',b=w.slice(i+1),n=g(dp||'.');if(n&&n.t=='d')c=Object.keys(n.c).filter(x=>x.startsWith(b)).map(x=>dp+x+(n.c[x].t=='d'?'/':''))}
+ if(c.length==1){ps[ps.length-1]=c[0];IN.value=ps.join(' ')+(c[0].endsWith('/')?'':' ')}else if(c.length>1){print(psHTML()+' '+esc(v));print(c.map(esc).join('  '))}}
+function pressed(k){
+ if(keyH){keyH(k);return true}
+ if(askCb){const cb=askCb;if(k=='Enter'){const v=IN.value;askCb=null;IN.type='text';IN.value='';print(esc(askLab)+(IN.type=='text'&&askLab.startsWith('Kata sandi baru')?'':''));setPS();cb(v);return true}
+  if(k=='C-c'){askCb=null;IN.type='text';IN.value='';print(esc(askLab)+'^C');setPS();cb(null);return true}return false}
+ if(busy)return true;
+ if(k=='Enter'){submit();return true}if(k=='Tab'){complete();return true}
+ if(k=='ArrowUp'){if(hi>0)IN.value=hist[--hi];return true}
+ if(k=='ArrowDown'){hi=Math.min(hi+1,hist.length);IN.value=hist[hi]||'';return true}
+ if(k=='C-c'){print(psHTML()+' '+esc(IN.value)+'^C');IN.value='';return true}
+ if(k=='C-l'){OUT.innerHTML='';return true}return false}
+const kn=e=>{const k=e.key;if(e.ctrlKey&&!e.altKey){if(k=='c'&&!String(getSelection()))return'C-c';if(k=='l')return'C-l';return null}if(e.metaKey||e.altKey)return null;
+ if(k=='Escape')return'C-c';return k.length==1||['Enter','Tab','ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(k)?k:null};
+IN.addEventListener('keydown',e=>{const k=kn(e);if(k&&pressed(k))e.preventDefault()});
+IN.addEventListener('input',()=>{if(keyH&&IN.value){for(const ch of IN.value)keyH(ch=='\n'?'Enter':ch);IN.value=''}});
+document.querySelector('.keys').addEventListener('mousedown',e=>e.preventDefault());
+document.querySelector('.keys').addEventListener('click',e=>{const b=e.target.closest('.key');if(b){pressed(b.dataset.k);IN.focus()}});
+TERM.addEventListener('click',()=>{if(!String(getSelection()))IN.focus()});
+/* misi & panel */
+const P0='/home/siswa/praktikum/',H=re=>hist.slice(msx).map(h=>h.replace(/^sudo\s+/,'')).some(h=>re.test(h)),ex=p=>g(p),fil=p=>{const n=g(p);return n&&n.t=='f'?n:null};
+const MS=[
+ ['Lihat Anda sedang berada di folder mana.',()=>H(/^pwd\b/)],
+ ['Tampilkan isi folder saat ini secara detail, termasuk file tersembunyi.',()=>H(/^ls\b(?=.*\s-\w*l)(?=.*\s-\w*a)/)],
+ ['Buat folder bernama praktikum di home, lalu masuk ke dalamnya.',()=>pathStr(cwd)==P0.slice(0,-1)],
+ ['Buat file kosong bernama catatan.txt di folder ini.',()=>!!fil(P0+'catatan.txt')],
+ ['Isi catatan.txt dengan editor teks: tulis minimal 3 baris, salah satunya memuat kata Linux, lalu simpan.',()=>{const n=fil(P0+'catatan.txt');return n&&n.d.split('\n').filter(Boolean).length>=3&&/linux/i.test(n.d)}],
+ ['Tampilkan hanya 2 baris pertama catatan.txt.',()=>H(/^head\b(?=.*catatan)(?=.*(-n\s*2\b|-2\b))/)],
+ ['Tampilkan hanya 2 baris terakhir catatan.txt.',()=>H(/^tail\b(?=.*catatan)(?=.*(-n\s*2\b|-2\b))/)],
+ ['Cari baris yang memuat kata linux di catatan.txt, tanpa membedakan huruf besar dan kecil.',()=>H(/^grep\b(?=.*\s-\w*i)(?=.*catatan)/)],
+ ['Salin catatan.txt menjadi cadangan.txt.',()=>!!fil(P0+'cadangan.txt')],
+ ['Ganti nama cadangan.txt menjadi backup.txt.',()=>!!fil(P0+'backup.txt')&&!ex(P0+'cadangan.txt')],
+ ['Hapus backup.txt.',()=>!ex(P0+'backup.txt')],
+ ['Baca file /etc/hosts halaman demi halaman, lalu keluar dari pembaca.',()=>ev.has('less')&&H(/^less\s+\/etc\/hosts/)],
+ ['Ubah izin catatan.txt: pemilik boleh baca, tulis, dan eksekusi; pihak lain hanya boleh membaca.',()=>{const n=fil(P0+'catatan.txt');return n&&n.m=='744'}],
+ ['Pindah menjadi root. Sandi root: 000.',()=>ev.has('su')&&user=='root'],
+ ['Ganti kata sandi user siswa (boleh diisi 1 lagi).',()=>ev.has('passwd')],
+ ['Kembali menjadi user siswa.',()=>user=='siswa'&&ev.has('exit')],
+ ['Jadikan root pemilik catatan.txt, tanpa berpindah user. Sandi siswa: yang sedang berlaku.',()=>{const n=fil(P0+'catatan.txt');return ev.has('sudo')&&n&&n.o=='root'}],
+ ['Tampilkan semua proses yang berjalan beserta pemiliknya.',()=>H(/^ps\s+aux/)],
+ ['Buka monitor proses (top atau htop), lalu keluar dengan q.',()=>ev.has('top')],
+ ['Hentikan proses python3 tugas.py.',()=>ev.has('kill-py')],
+ ['Cek pemakaian disk dengan satuan yang mudah dibaca.',()=>H(/^df\b.*-\w*h/)],
+ ['Cek pemakaian memori dengan satuan yang mudah dibaca.',()=>H(/^free\b.*-\w*h/)],
+ ['Lihat alamat IP komputer ini.',()=>H(/^ip\s+(a|addr|address)\b/)],
+ ['Ubah IP menjadi 192.168.10.5 (netmask 255.255.255.0, gateway 192.168.10.1) lewat file konfigurasi jaringan, lalu terapkan perubahannya.',()=>net.up&&net.ip=='192.168.10.5'&&net.cidr==24&&net.gw=='192.168.10.1'],
+ ['Uji koneksi ke gateway tepat 3 kali.',()=>ev.has('ping-gw')],
+ ['Lihat status layanan ssh.',()=>H(/^systemctl\s+status\s+ssh/)||H(/^service\s+ssh\s+status/)],
+ ['Mulai ulang layanan nginx.',()=>ev.has('restart-nginx')],
+ ['Lihat riwayat perintah yang sudah diketik.',()=>H(/^history\b/)],
+ ['Bersihkan layar.',()=>H(/^clear\b/)],
+ ['Matikan ulang sistem (reboot).',()=>ev.has('reboot')]];
+const KAMUS=[['pwd','menampilkan folder tempat Anda berada'],['ls','melihat isi folder. -l detail, -a termasuk tersembunyi, -h ukuran mudah dibaca, -R sampai subfolder, -S urut ukuran, -t urut waktu, -r balik urutan'],['cd','masuk ke folder lain. cd .. naik satu tingkat, cd ~ ke home'],['mkdir','membuat folder. -p membuat bertingkat, -v tampilkan proses'],['rmdir','menghapus folder kosong'],['touch','membuat file kosong atau memperbarui waktunya'],['cp','menyalin file. -r untuk folder, -v, -n jangan timpa'],['mv','memindah atau mengganti nama file/folder'],['rm','menghapus. -r folder, -f paksa, -v tampilkan proses'],['cat','menampilkan isi file. -n beri nomor baris'],['less','membaca file panjang per halaman. q keluar'],['head / tail','baris awal / akhir file. -n jumlah baris, -c jumlah byte'],['grep','mencari teks. -i abaikan besar kecil, -n nomor baris, -v kebalikan, -c hitung, -r rekursif, -w kata utuh, -A/-B/-C konteks'],['nano','editor teks. Ctrl+O simpan, Ctrl+X keluar'],['echo','mencetak teks. echo halo > file menyimpan ke file'],['passwd','mengganti kata sandi'],['sudo','menjalankan satu perintah sebagai root'],['su','pindah user (root). exit untuk kembali'],['chmod','mengubah izin rwx. contoh 755 atau u+x'],['chown','mengubah pemilik file (butuh root)'],['ps aux','daftar semua proses'],['top / htop','monitor proses langsung. q keluar'],['kill','menghentikan proses lewat PID. -9 paksa'],['df -h','pemakaian disk'],['free -h','pemakaian memori'],['ip a','melihat alamat IP. ip r untuk rute'],['ping','menguji koneksi. -c jumlah paket'],['systemctl','mengelola layanan: status, start, stop, restart, enable, disable'],['history','riwayat perintah. -c menghapus tampilan'],['clear','membersihkan layar'],['reboot','menyalakan ulang sistem (butuh root)']];
+const FILES=[['/etc/passwd','daftar akun pengguna'],['/etc/hosts','pemetaan nama ke IP'],['/etc/hostname','nama komputer (berlaku setelah reboot)'],['/etc/resolv.conf','alamat server DNS'],['/etc/network/interfaces','pengaturan IP. Terapkan dengan systemctl restart networking']];
+function render(){const s=document.getElementById('side');
+ if(!mission){s.innerHTML='<h2>Kamus perintah</h2><dl>'+KAMUS.map(k=>`<dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd>`).join('')+'</dl><h2 style="margin-top:14px">File penting</h2><dl>'+FILES.map(k=>`<dt>${k[0]}</dt><dd>${esc(k[1])}</dd>`).join('')+'</dl><p class="note">Sandi: user siswa = 1, root = 000.</p><p class="note">Siap berlatih? Ketik <code>misi--latihan</code> di terminal.</p><button class="btn" id="rst">Mulai ulang simulasi</button>'}
+ else{s.innerHTML=`<h2>Misi latihan <span style="color:var(--mute);font-weight:400">${Math.min(mi,MS.length)}/${MS.length}</span></h2><ol>`+MS.map((m,i)=>`<li class="${i<mi?'ok':i==mi?'cur':''}"><span class="k">${i<mi?'✓':i==mi?'▸':'○'}</span><span>${esc(m[0])}</span></li>`).join('')+`</ol><p class="note">${mi>=MS.length?'Selamat, semua misi selesai!':'Ketik sendiri perintahnya. Sandi: siswa = 1, root = 000.'} Ketik <code>misi--keluar</code> untuk kembali ke kamus.</p><button class="btn" id="rst">Mulai ulang simulasi</button>`;const c=s.querySelector('li.cur');if(c)c.scrollIntoView({block:'nearest'})}
+ document.getElementById('rst').onclick=init}
+function check(){if(mission){while(mi<MS.length&&MS[mi][1]())mi++;render()}}
+function init(){initState();hist=[];hcut=0;hi=0;mission=false;mi=0;msx=0;busy=false;keyH=null;askCb=null;OUT.innerHTML='';view('sh');print('<span class="dim">Selamat datang di Terminal TKJ. Lihat kamus perintah di samping. Ketik <b>misi--latihan</b> untuk mulai latihan.</span>');setPS();render();IN.focus()}
+init();
+</script>
+</body>
+</html>
