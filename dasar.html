@@ -222,13 +222,13 @@ function $(i){return document.getElementById(i)}
 function go(){
  var p=(location.hash||'#beranda').slice(1);if(!GP[p]&&p!='kuis')p='beranda';
  CUR=GP[p]||'';
- $('home').innerHTML=Object.keys(GP).map(function(k){return '<a class=\"gc\" href=\"#'+k+'\"><span>'+GD[k][0]+'</span><div><b>'+GP[k]+'</b><br><small>'+GD[k][1]+'</small></div></a>'}).join('')+'<a class=\"gc\" href=\"#kuis\"><span>🎯</span><div><b>Kuis Cepat</b><br><small>Uji pemahamanmu</small></div></a>';
+ $('home').innerHTML=Object.keys(GP).map(function(k){return '<a class=\"gc\" href=\"#'+k+'\"><span>'+GD[k][0]+'</span><div><b>'+GP[k]+'</b><br><small>'+GD[k][1]+'</small></div></a>'}).join('')+'<a class=\"gc\" href=\"#kuis\"><span>🎯</span><div><b>Kuis Cepat</b><br><small>Uji pemahamanmu</small></div></a>'+'<a class="gc" href="https://zikri-169.github.io/tekaje/terminaludinnnnn.html" target="_blank" rel="noopener"><span>💻</span><div><b>Terminal</b><br><small>Buka halaman terminal di tab baru</small></div></a>';
  $('home').style.display=p=='beranda'?'':'none';
  ['mt','cari','mat'].forEach(function(i){$(i).style.display=CUR?'':'none'});
  Array.prototype.forEach.call(document.querySelectorAll('.pg'),function(e){e.style.display=e.dataset.pg==p?'':'none'});
  if(CUR){$('mt').textContent=GD[p][0]+' '+CUR;$('cari').value='';rend()}
  var it=[['beranda','🏠 Beranda']].concat(Object.keys(GP).map(function(k){return [k,GD[k][0]+' '+GP[k]]}),[['kuis','🎯 Kuis']]);
- $('nv').innerHTML=it.map(function(x){return '<a href=\"#'+x[0]+'\"'+(x[0]==p?' style=\"background:var(--ac);color:#fff\"':'')+'>'+x[1]+'</a>'}).join('');
+ $('nv').innerHTML=it.map(function(x){return '<a href=\"#'+x[0]+'\"'+(x[0]==p?' style=\"background:var(--ac);color:#fff\"':'')+'>'+x[1]+'</a>'}).join('')+'<a href="https://zikri-169.github.io/tekaje/terminaludinnnnn.html" target="_blank" rel="noopener">💻 Terminal ↗</a>';
  window.scrollTo(0,0);
 }
 function N(g,t,l,h){if(l)G.filter(function(x){return x[1]==g})[0][2].push([t,l,'x']);DEEP[t]=D(h)}
