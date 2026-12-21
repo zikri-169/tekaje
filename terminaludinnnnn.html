@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Terminal Linux Simulator</title>
-<meta name="claude:search" content="Simulator terminal Linux di browser untuk belajar perintah dasar sampai administrasi: ls, cd, grep, chmod, sudo, nano, systemctl, ping, ip. Ada kamus perintah dan mode misi latihan yang menuntut siswa mengetik sendiri. Mirip shell bash Debian.">
+<meta name="claude:search" content="Simulator terminal Linux di browser dengan dua menu: Penjelasan (kamus perintah, user dan root, struktur folder, hak akses) dan Terminal (shell bash Debian simulasi). Ada perintah ls, cd, grep, chmod, sudo, nano, adduser, usermod, groupadd, chgrp, systemctl, ping, serta mode misi latihan.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Instrument+Sans:wght@400;600;700&display=swap">
 <style>
@@ -12,14 +12,13 @@
 :root[data-theme="dark"]{--bg:#0e171d;--ink:#e4eef2;--mute:#9bb0ba;--panel:#16232b;--line:#263944;--acc:#5fc2d4;--ok:#5fcf93;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:20px 14px 40px}
-.hero{background:#12313b;color:#eaf4f6;border-radius:18px;padding:22px 24px;margin:0 0 14px}.hero h1{font-size:1.9rem;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}.hero .sub{margin:0;color:#b9d3d9;max-width:60ch}.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pill{font-size:.82rem;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
-
-.grid{display:grid;gap:16px}
-@media(min-width:900px){.grid{grid-template-columns:1fr 330px;align-items:start}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 14px 40px}
+.top{background:#12313b;color:#eaf4f6;border-radius:18px;padding:18px 22px;margin:0 0 14px}.top h1{font-size:1.6rem;line-height:1.15;margin:0 0 4px;letter-spacing:-.02em}.top p{margin:0;color:#b9d3d9;font-size:.92rem}
+.tabs{display:flex;gap:8px;margin-top:14px}.tabs a{flex:1;text-align:center;text-decoration:none;color:#eaf4f6;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);font-weight:600}.tabs a.cur{background:#eaf4f6;color:#12313b}
+.tabs a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .mono{font:14px/1.55 "JetBrains Mono",ui-monospace,monospace}
-.term,#ed{background:#0f131a;color:#d7dde8;border-radius:10px;height:min(70vh,560px);border:1px solid var(--line)}
+.term,#ed{background:#0f131a;color:#d7dde8;border-radius:10px;height:min(72vh,640px);border:1px solid var(--line)}
 .term{overflow:auto;padding:12px 14px;cursor:text}
 .term:focus-within{outline:2px solid var(--acc);outline-offset:2px}
 .ln{white-space:pre-wrap;word-break:break-word}
@@ -29,45 +28,183 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sa
 .row{display:flex}.row.mini{opacity:0;height:1px;overflow:hidden}
 .ps{white-space:pre}
 #in{flex:1;min-width:0;background:transparent;border:0;outline:0;color:inherit;font:inherit;padding:0 0 0 6px}
-.keys{display:flex;gap:6px;margin:10px 0 0}
-.key{font:13px "JetBrains Mono",monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-height:36px;cursor:pointer}
-.key:focus-visible,.btn:focus-visible,#ed button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mbar{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:.9rem}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.key{font:13px "JetBrains Mono",monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-height:38px;min-width:40px;cursor:pointer}
+.key.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.key:focus-visible,.btn:focus-visible,.chip:focus-visible,#ed button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #ed{display:flex;flex-direction:column;overflow:hidden}
 #ed .eh{background:#d7dde8;color:#0f131a;padding:2px 12px}
 #ta{flex:1;background:transparent;color:inherit;border:0;outline:0;resize:none;padding:10px 14px;font:inherit}
 #ed .es{padding:2px 12px;min-height:1.6em;color:#f0b35f}
 #ed .ef{display:flex;gap:8px;padding:6px 10px;border-top:1px solid #2c3442}
 #ed button{font:inherit;background:#d7dde8;color:#0f131a;border:0;border-radius:4px;padding:5px 10px;cursor:pointer}
-aside{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 1px 3px rgba(20,40,55,.08);max-height:min(70vh,560px);overflow:auto}
-@media(max-width:899px){aside{max-height:none}}
-aside h2{font-size:1.1rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--acc)}
-dl{margin:0}dt{font:600 13px "JetBrains Mono",monospace;margin-top:12px;color:var(--acc)}dd{margin:2px 0 0;color:var(--mute);font-size:.9rem;line-height:1.45}
-ol{margin:0;padding:0;list-style:none}
-li{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:.93rem;color:var(--mute)}
-li:first-child{border-top:0}li .k{flex:none;width:1.4em}
-li.cur{color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:8px;padding:8px 10px}li.ok{text-decoration:line-through}li.ok .k{color:var(--ok);font-weight:700;text-decoration:none}
-.note{font-size:.88rem;color:var(--mute);margin:10px 0 0}
-.notes{display:grid;gap:12px;margin:0 0 16px}@media(min-width:900px){.notes{grid-template-columns:1fr 1fr}}.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:14px;padding:14px 16px;font-size:.92rem;box-shadow:0 1px 3px rgba(20,40,55,.08)}.card.warn{border-left-color:#d9822b}.card h3{margin:0 0 6px;font-size:1rem}.card p{margin:0}.card p+p{margin-top:6px}.card ul{margin:6px 0;padding-left:18px}.card li{display:list-item;border:0;padding:2px 0;color:var(--ink);font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.chip{font:inherit;font-size:.86rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px;box-shadow:0 1px 3px rgba(20,40,55,.08)}
+.sec h2{font-size:1.2rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--acc)}
+.sec h3{font-size:1rem;margin:16px 0 6px;color:var(--acc)}
+.sec p{margin:6px 0}.sec ul{margin:6px 0;padding-left:20px}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--bg)}
+pre{background:#0f131a;color:#d7dde8;border-radius:10px;padding:12px 14px;overflow-x:auto;font:13px/1.5 "JetBrains Mono",monospace;margin:8px 0}
 code{font:13px "JetBrains Mono",monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--ink)}
-.btn{margin-top:12px;font:inherit;font-size:.9rem;background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:7px 12px;cursor:pointer}
+pre code{background:none;border:0;padding:0;color:inherit}
+.cg{display:grid;gap:10px}@media(min-width:760px){.cg{grid-template-columns:1fr 1fr}}
+.cc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}.cc p{margin:4px 0;font-size:.9rem;color:var(--mute)}.cc .op{color:var(--ink);font-size:.84rem}.cn{font:700 15px "JetBrains Mono",monospace;color:var(--acc)}.cc code{display:block;margin-top:6px;overflow-x:auto;white-space:pre}
+.card{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:12px 14px;font-size:.92rem;margin:8px 0}.card.warn{border-left-color:#d9822b}.card h3{margin:0 0 6px;color:var(--ink)}
+ol.ms{margin:0;padding:0;list-style:none}ol.ms li{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:.93rem;color:var(--mute)}ol.ms li:first-child{border-top:0}ol.ms .k{flex:none;width:1.4em}
+ol.ms li.cur{color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:8px;padding:8px 10px}ol.ms li.ok{text-decoration:line-through}ol.ms li.ok .k{color:var(--ok);font-weight:700;text-decoration:none}
+.btn{margin-top:10px;font:inherit;font-size:.9rem;background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:7px 12px;cursor:pointer}
+.note{font-size:.88rem;color:var(--mute)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="hero"><h1>Terminal Linux Simulator</h1>
-<p class="sub">Latihan perintah Linux langsung di browser. Semua file dan sistem di sini hanya simulasi, jadi aman untuk dicoba. Ketik semua perintah sendiri.</p><div class="pills"><span class="pill">Perintah dasar</span><span class="pill">30 misi latihan</span><span class="pill">Aman dicoba</span></div></header>
-<div class="notes"><div class="card" role="note"><h3>Catatan</h3><p>Simulator ini hanya memuat perintah dasar (basic), sehingga tidak tersedia perintah yang lebih mendalam. Perintah yang disediakan masih kurang lengkap, dan kami memohon maaf atas keterbatasan tersebut.</p><p>Masukan dan saran dapat disampaikan melalui nomor <b>+62 877-7596-0749</b>.</p></div><div class="card warn" role="note"><h3>Perhatian: perintah berbahaya</h3><p>Beberapa perintah tidak boleh dijalankan sembarangan karena pada Linux sungguhan dapat merusak data atau sistem. Contohnya:</p><ul><li><code>rm -rf /</code> menghapus seluruh isi sistem. Di simulator ini perintah tersebut diblokir.</li><li><code>chmod -R 777 /</code> membuka izin seluruh file dan berisiko bagi keamanan.</li><li><code>dd</code> dan <code>mkfs</code> dapat menimpa atau memformat disk (tidak tersedia di simulator).</li></ul><p>Jangan menjalankan perintah tersebut di komputer atau server sungguhan. Jika simulasi bermasalah, tekan Mulai ulang simulasi di panel samping.</p></div></div>
-<div class="grid">
-<div>
+<header class="top"><h1>Terminal Linux Simulator</h1>
+<p>Belajar Linux langsung di browser. Semua file dan sistem hanya simulasi, jadi aman dicoba.</p>
+<nav class="tabs" aria-label="Menu utama"><a href="#penjelasan" id="t-p">Penjelasan</a><a href="#terminal" id="t-t">Terminal</a></nav></header>
+
+<main id="p-penjelasan">
+<div class="chips" id="chips"><button class="chip" data-s="s-user">User dan root</button><button class="chip" data-s="s-folder">Struktur folder</button><button class="chip" data-s="s-izin">Hak akses</button><button class="chip" data-s="s-akun">Akun dan grup</button><button class="chip" data-s="s-pipa">Pipa dan redirect</button><button class="chip" data-s="s-cmd">Semua perintah</button><button class="chip" data-s="s-file">File penting</button><button class="chip" data-s="s-misi">Misi latihan</button><button class="chip" data-s="s-aman">Peringatan</button></div>
+
+<section class="sec" id="s-user"><h2>1. User biasa, root, dan grup</h2>
+<p>Linux adalah sistem multi-pengguna. Setiap orang atau layanan memakai akun sendiri. Setiap akun punya <b>UID</b> (nomor unik) dan hak akses berbeda.</p>
+<div class="tw"><table><tr><th>Jenis akun</th><th>UID</th><th>Prompt</th><th>Kemampuan</th></tr>
+<tr><td><b>root</b> (superuser)</td><td>0</td><td><code>#</code></td><td>Bebas melakukan apa saja: membaca, mengubah, menghapus file siapa pun, mengatur user, jaringan, dan layanan. Salah ketik bisa merusak sistem.</td></tr>
+<tr><td><b>User biasa</b> (contoh siswa)</td><td>1000 ke atas</td><td><code>$</code></td><td>Bebas hanya di folder home sendiri (<code>/home/siswa</code>). File sistem hanya bisa dibaca, tidak bisa diubah.</td></tr>
+<tr><td><b>User sistem</b> (contoh www-data)</td><td>1 sampai 999</td><td>tidak login</td><td>Dipakai layanan seperti web server. Shell-nya <code>/usr/sbin/nologin</code>.</td></tr></table></div>
+<p><b>Urutan tingkat kuasa</b> dari kecil ke besar: user biasa, lalu user biasa yang menjadi anggota grup <code>sudo</code> (boleh meminjam kuasa root), lalu root. Biasakan bekerja sebagai user biasa dan memakai root hanya saat perlu.</p>
+<h3>sudo dan su</h3>
+<ul><li><code>sudo perintah</code>: menjalankan <b>satu perintah</b> sebagai root. Meminta sandi <b>user sendiri</b>, dan hanya untuk anggota grup <code>sudo</code>. Jika bukan anggota, muncul pesan "tidak ada dalam berkas sudoers".</li>
+<li><code>su</code>: pindah penuh menjadi user lain (root jika tanpa nama). Meminta sandi <b>user tujuan</b>. Ketik <code>exit</code> untuk kembali.</li></ul>
+<h3>Grup</h3>
+<p>Grup adalah kumpulan user yang berbagi hak akses ke file yang sama. Setiap user punya <b>satu grup primer</b> (biasanya bernama sama dengan user) dan boleh punya banyak <b>grup tambahan</b>. Lihat dengan <code>id</code> atau <code>groups</code>.</p>
+<h3>Di mana datanya disimpan?</h3>
+<pre>/etc/passwd  nama:x:UID:GID:komentar:folder-home:shell
+siswa:x:1000:1000:Siswa TKJ:/home/siswa:/bin/bash
+
+/etc/group   namagrup:x:GID:anggota,anggota
+sudo:x:27:siswa</pre>
+<p>Sandi asli tidak disimpan di <code>/etc/passwd</code> tetapi di <code>/etc/shadow</code> dalam bentuk terenkripsi (tidak ada di simulator).</p></section>
+
+<section class="sec" id="s-folder"><h2>2. Struktur folder (dari paling atas)</h2>
+<p>Semua file Linux berada dalam <b>satu pohon</b> yang berawal dari <code>/</code> (disebut root directory atau akar). Tidak ada drive C: atau D:. Perhatikan: folder <code>/root</code> (home milik user root) berbeda dengan <code>/</code> (akar sistem).</p>
+<pre>/
+├── home/
+│   └── siswa/            home user siswa (disingkat ~)
+│       ├── Documents/
+│       ├── Downloads/
+│       ├── tugas.txt
+│       └── .bashrc       file tersembunyi (diawali titik)
+├── root/                 home milik root
+├── etc/                  konfigurasi sistem
+│   ├── passwd  group  hosts  hostname  resolv.conf
+│   └── network/interfaces
+├── var/
+│   └── log/syslog        catatan kejadian sistem
+└── tmp/                  file sementara</pre>
+<div class="tw"><table><tr><th>Folder</th><th>Isinya</th></tr>
+<tr><td><code>/</code></td><td>Akar seluruh sistem. Semua folder lain ada di bawahnya.</td></tr>
+<tr><td><code>/home</code></td><td>Folder pribadi tiap user biasa (<code>/home/siswa</code>, <code>/home/budi</code>). Tempat menyimpan tugas dan pengaturan pribadi.</td></tr>
+<tr><td><code>/root</code></td><td>Folder pribadi user root. Hanya root yang bisa masuk.</td></tr>
+<tr><td><code>/etc</code></td><td>File konfigurasi sistem: akun, nama komputer, DNS, IP jaringan. Biasanya hanya root yang boleh mengubah.</td></tr>
+<tr><td><code>/var</code></td><td>Data yang terus berubah. <code>/var/log</code> berisi log (catatan kejadian), misalnya <code>syslog</code> dan log login SSH.</td></tr>
+<tr><td><code>/tmp</code></td><td>File sementara. Semua user boleh menulis (izin 777) dan isinya dihapus saat reboot.</td></tr>
+<tr><td><code>/bin</code>, <code>/sbin</code></td><td>Program dasar sistem (ls, cp, mount). <code>/sbin</code> untuk program administrasi. (Hanya di Linux asli)</td></tr>
+<tr><td><code>/usr</code></td><td>Program dan pustaka yang terpasang, misalnya <code>/usr/bin</code>. (Linux asli)</td></tr>
+<tr><td><code>/dev</code></td><td>File perangkat keras, misalnya <code>/dev/sda</code> untuk harddisk. (Linux asli)</td></tr>
+<tr><td><code>/proc</code></td><td>Informasi proses dan kernel yang dibuat otomatis. (Linux asli)</td></tr>
+<tr><td><code>/boot</code></td><td>File untuk menyalakan sistem (kernel). (Linux asli)</td></tr>
+<tr><td><code>/mnt</code>, <code>/media</code></td><td>Tempat memasang flashdisk atau disk tambahan. (Linux asli)</td></tr></table></div>
+<h3>Cara menulis alamat (path)</h3>
+<ul><li><b>Absolut</b>: dimulai dari <code>/</code>, contoh <code>/etc/hosts</code>. Selalu sama dari folder mana pun.</li>
+<li><b>Relatif</b>: dihitung dari folder saat ini, contoh <code>Documents/laporan.txt</code>.</li>
+<li><code>.</code> folder saat ini, <code>..</code> satu tingkat di atas, <code>~</code> folder home user.</li>
+<li>Nama yang diawali titik (<code>.bashrc</code>) tersembunyi, tampilkan dengan <code>ls -a</code>. Huruf besar dan kecil dibedakan: <code>Tugas.txt</code> berbeda dari <code>tugas.txt</code>.</li></ul></section>
+
+<section class="sec" id="s-izin"><h2>3. Permission (hak akses)</h2>
+<p>Setiap file dan folder punya <b>pemilik</b>, <b>grup</b>, dan <b>izin</b>. Lihat dengan <code>ls -l</code>:</p>
+<pre>-rwxr-xr-- 1 siswa siswa 120 Des 20 10:00 skrip.sh
+│└┬┘└┬┘└┬┘   │     │
+│ │  │  │    │     └ grup pemilik
+│ │  │  │    └ user pemilik
+│ │  │  └ izin other (semua orang lain): r--
+│ │  └ izin grup: r-x
+│ └ izin pemilik (user): rwx
+└ jenis: - file, d folder</pre>
+<div class="tw"><table><tr><th>Huruf</th><th>Nilai</th><th>Pada file</th><th>Pada folder</th></tr>
+<tr><td><b>r</b> read</td><td>4</td><td>boleh dibaca (cat, less)</td><td>boleh melihat isi (ls)</td></tr>
+<tr><td><b>w</b> write</td><td>2</td><td>boleh diubah</td><td>boleh membuat, menghapus, mengganti nama isi</td></tr>
+<tr><td><b>x</b> execute</td><td>1</td><td>boleh dijalankan sebagai program</td><td>boleh masuk (cd)</td></tr></table></div>
+<h3>Mode angka</h3>
+<p>Jumlahkan nilainya untuk tiap tiga kelompok (pemilik, grup, other). Contoh <code>rwx</code> = 4+2+1 = 7, <code>r-x</code> = 5, <code>r--</code> = 4, <code>rw-</code> = 6, <code>---</code> = 0.</p>
+<div class="tw"><table><tr><th>Mode</th><th>Artinya</th><th>Cocok untuk</th></tr>
+<tr><td>755 (rwxr-xr-x)</td><td>pemilik penuh, lainnya baca dan jalankan</td><td>folder, program</td></tr>
+<tr><td>644 (rw-r--r--)</td><td>pemilik baca tulis, lainnya baca saja</td><td>file biasa</td></tr>
+<tr><td>600 (rw-------)</td><td>hanya pemilik</td><td>file rahasia</td></tr>
+<tr><td>700 (rwx------)</td><td>hanya pemilik, termasuk folder</td><td>folder pribadi (/root)</td></tr>
+<tr><td>664 (rw-rw-r--)</td><td>pemilik dan grup boleh mengubah</td><td>file kerja bersama grup</td></tr>
+<tr><td>777 (rwxrwxrwx)</td><td>semua orang boleh semuanya</td><td>hindari, berbahaya</td></tr></table></div>
+<h3>Mode huruf</h3>
+<p>Gunakan <code>u</code> (pemilik), <code>g</code> (grup), <code>o</code> (other), <code>a</code> (semua), dengan <code>+</code> tambah, <code>-</code> cabut, <code>=</code> tetapkan. Contoh: <code>chmod u+x skrip.sh</code>, <code>chmod go-w data.txt</code>, <code>chmod a=r info.txt</code>.</p>
+<h3>Bagaimana Linux memeriksa izin?</h3>
+<ul><li>Jika Anda <b>pemilik</b> file, yang berlaku hanya izin pemilik.</li>
+<li>Jika bukan pemilik tetapi <b>anggota grup</b> file itu, yang berlaku izin grup.</li>
+<li>Selain itu yang berlaku izin <b>other</b>.</li>
+<li><b>root</b> melewati semua pemeriksaan ini.</li></ul>
+<p>Untuk mengganti pemilik gunakan <code>chown</code> (hanya root), untuk mengganti grup gunakan <code>chgrp</code> (root, atau pemilik yang menjadi anggota grup tujuan). Untuk mengubah izin gunakan <code>chmod</code> (pemilik atau root). Jika muncul "Izin ditolak", periksa dengan <code>ls -l</code> dan <code>id</code>.</p></section>
+
+<section class="sec" id="s-akun"><h2>4. Mengelola akun dan grup</h2>
+<p>Semua perintah ini hanya boleh dijalankan root, jadi awali dengan <code>sudo</code>.</p>
+<pre>sudo adduser budi              buat user + folder home + sandi
+sudo groupadd praktik          buat grup baru
+sudo usermod -aG praktik budi  tambahkan budi ke grup praktik
+id budi                        cek keanggotaan grup
+sudo chgrp praktik tugas.txt   ubah grup pemilik file
+sudo passwd budi               ganti sandi budi
+sudo userdel -r budi           hapus user dan folder homenya</pre>
+<ul><li><b>adduser</b> ramah pemula: membuat folder home otomatis, grup primer, dan menanyakan sandi.</li>
+<li><b>useradd</b> perintah tingkat rendah: tanpa <code>-m</code> tidak ada folder home, shell bawaan <code>/bin/sh</code>, dan akun belum bisa dipakai sampai diberi sandi dengan <code>passwd</code>. Contoh lengkap: <code>sudo useradd -m -s /bin/bash -c "Budi" budi</code>.</li>
+<li><b>usermod -aG</b>: huruf <code>-a</code> (append) wajib. Tanpa <code>-a</code>, user akan dikeluarkan dari semua grup tambahan lain.</li>
+<li>Agar user boleh memakai sudo: <code>sudo usermod -aG sudo budi</code>.</li></ul></section>
+
+<section class="sec" id="s-pipa"><h2>5. Pipa dan redirect</h2>
+<ul><li><code>|</code> (pipa) mengirim keluaran perintah kiri sebagai masukan perintah kanan. Contoh: <code>ls -l /etc | grep host</code>, <code>cat /etc/passwd | wc -l</code>.</li>
+<li><code>&gt;</code> menyimpan keluaran ke file (menimpa isi lama). Contoh: <code>echo halo &gt; a.txt</code>.</li>
+<li><code>&gt;&gt;</code> menambahkan keluaran di akhir file. Contoh: <code>date &gt;&gt; log.txt</code>.</li>
+<li>Tombol <b>Tab</b> melengkapi nama perintah atau file, panah atas dan bawah memanggil riwayat, <b>Ctrl+C</b> membatalkan.</li></ul></section>
+
+<section class="sec" id="s-cmd"><h2>6. Semua perintah di terminal</h2><div id="cmds"></div></section>
+
+<section class="sec" id="s-file"><h2>7. File penting di simulator</h2>
+<div class="tw"><table><tr><th>File</th><th>Fungsi</th></tr>
+<tr><td><code>/etc/passwd</code></td><td>Daftar akun. Berubah otomatis saat Anda memakai adduser, usermod, dan sejenisnya.</td></tr>
+<tr><td><code>/etc/group</code></td><td>Daftar grup dan anggotanya.</td></tr>
+<tr><td><code>/etc/hosts</code></td><td>Pemetaan nama ke IP (dipakai ping).</td></tr>
+<tr><td><code>/etc/hostname</code></td><td>Nama komputer, berlaku setelah reboot.</td></tr>
+<tr><td><code>/etc/resolv.conf</code></td><td>Alamat server DNS.</td></tr>
+<tr><td><code>/etc/network/interfaces</code></td><td>Pengaturan IP. Terapkan dengan <code>systemctl restart networking</code>.</td></tr>
+<tr><td><code>/var/log/syslog</code></td><td>Log sistem.</td></tr></table></div>
+<p class="note">Sandi simulator: user siswa = <b>1</b>, root = <b>000</b>.</p></section>
+
+<section class="sec" id="s-misi"><h2>8. Misi latihan</h2>
+<p>Buka menu <b>Terminal</b>, lalu ketik <code>misi--latihan</code>. Misi aktif tampil di atas terminal dan daftar di bawah ini ikut bertambah centang. Ketik <code>misi--keluar</code> untuk berhenti.</p>
+<ol class="ms" id="misi"></ol></section>
+
+<section class="sec" id="s-aman"><h2>9. Peringatan dan catatan</h2>
+<div class="card warn"><h3>Perintah berbahaya</h3><p>Beberapa perintah tidak boleh dijalankan sembarangan karena pada Linux sungguhan dapat merusak data atau sistem:</p><ul><li><code>rm -rf /</code> menghapus seluruh isi sistem. Di simulator ini diblokir.</li><li><code>chmod -R 777 /</code> membuka izin seluruh file dan berisiko bagi keamanan.</li><li><code>dd</code> dan <code>mkfs</code> dapat menimpa atau memformat disk (tidak tersedia di simulator).</li><li><code>userdel -r</code> dan <code>rm -r</code> menghapus tanpa tempat sampah.</li></ul><p>Jangan menjalankan perintah tersebut di komputer atau server sungguhan. Jika simulasi bermasalah, tekan tombol Reset di menu Terminal.</p></div>
+<div class="card"><h3>Catatan</h3><p>Simulator ini hanya memuat perintah dasar (basic), sehingga tidak tersedia perintah yang lebih mendalam. Perintah yang disediakan masih kurang lengkap, dan kami memohon maaf atas keterbatasan tersebut.</p><p>Masukan dan saran dapat disampaikan melalui nomor <b>+62 877-7596-0749</b>.</p></div></section>
+</main>
+
+<main id="p-terminal" hidden>
+<div id="mbar" class="mbar" hidden></div>
 <div class="term mono" id="term"><div id="out"></div><div id="pg" hidden></div><div class="row"><span class="ps" id="ps"></span><input id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Ketik perintah"></div></div>
 <div id="ed" class="mono" hidden><div class="eh" id="eh"></div><textarea id="ta" spellcheck="false" aria-label="Isi file"></textarea><div class="es" id="es"></div><div class="ef"><button id="eo">Ctrl+O Simpan</button><button id="ex">Ctrl+X Keluar</button></div></div>
-<div class="keys"><button class="key" data-k="Tab">Tab</button><button class="key" data-k="ArrowUp">↑</button><button class="key" data-k="ArrowDown">↓</button><button class="key" data-k="C-c">Ctrl+C</button></div>
-</div>
-<aside id="side"></aside>
-</div>
+<div class="keys" id="keys"><button class="key" data-k="Tab">Tab</button><button class="key" data-k="Ctrl">Ctrl</button><button class="key" data-k="C-c">Ctrl+C</button><button class="key" data-k="C-l">Ctrl+L</button><button class="key" data-k="ArrowUp">↑</button><button class="key" data-k="ArrowDown">↓</button><button class="key" data-i="/">/</button><button class="key" data-i="-">-</button><button class="key" data-i="~">~</button><button class="key" data-i="|">|</button><button class="key" data-i="&gt;">&gt;</button><button class="key" data-i=".">.</button><button class="key" id="rst">Reset</button></div>
+</main>
 </div>
 <script>
-const IN=document.getElementById('in'),OUT=document.getElementById('out'),TERM=document.getElementById('term'),PG=document.getElementById('pg'),ED=document.getElementById('ed'),TA=document.getElementById('ta'),ROW=document.querySelector('.row');
+const IN=document.getElementById('in'),OUT=document.getElementById('out'),TERM=document.getElementById('term'),PG=document.getElementById('pg'),ED=document.getElementById('ed'),TA=document.getElementById('ta'),ROW=document.querySelector('.row'),KS=document.getElementById('keys');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const err=m=>({h:`<span class="err">${esc(m)}</span>`}),errh=m=>err(m).h;
 const sl=t=>new Promise(r=>setTimeout(r,t));
@@ -80,11 +217,15 @@ const SYSLOG='Dec 20 08:00:01 tkj-lab systemd[1]: Started cron.service.\nDec 20 
 const mkfs=()=>D({
  home:D({siswa:D({Documents:D({'laporan.txt':F('Laporan praktikum jaringan\nRouter, switch, dan kabel UTP\n','644','siswa')},'755','siswa'),Downloads:D({},'755','siswa'),'tugas.txt':F('Belajar Linux hari ini\nBelajar jaringan\nBelajar Linux lagi\n','644','siswa'),'tugas.py':F('print("halo dari tugas.py")\n','644','siswa'),'.bashrc':F('# konfigurasi bash\nalias ll="ls -l"\n','644','siswa')},'755','siswa')}),
  root:D({'catatan-admin.txt':F('Catatan rahasia administrator\n','600')},'700'),
- etc:D({passwd:F('root:x:0:0:root:/root:/bin/bash\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\nsiswa:x:1000:1000:Siswa TKJ:/home/siswa:/bin/bash\n'),hosts:F('127.0.0.1\tlocalhost\n127.0.1.1\ttkj-lab\n192.168.1.1\tgateway\n'),hostname:F('tkj-lab\n'),'resolv.conf':F('nameserver 8.8.8.8\nnameserver 1.1.1.1\n'),network:D({interfaces:F(IFACE)})}),
+ etc:D({passwd:F(''),group:F(''),hosts:F('127.0.0.1\tlocalhost\n127.0.1.1\ttkj-lab\n192.168.1.1\tgateway\n'),hostname:F('tkj-lab\n'),'resolv.conf':F('nameserver 8.8.8.8\nnameserver 1.1.1.1\n'),network:D({interfaces:F(IFACE)})}),
  var:D({log:D({syslog:F(SYSLOG,'640')})}),tmp:D({},'777')});
-let root,pw,user,stack,sudoOk,eff,cwd,host,svc,procs,net,ev,np,hist=[],hcut=0,hi=0,busy=false,keyH=null,askCb=null,askLab='',mission=false,mi=0,msx=0;
-const homeOf=u=>u=='root'?['root']:['home','siswa'],grp=u=>u=='root'?'root':'siswa',who=()=>eff||user;
-const can=(n,need,u=who())=>u=='root'||((+n.m[n.o==u?0:n.g==grp(u)?1:2])&need)==need;
+let root,pw,user,stack,sudoOk,eff,cwd,host,svc,procs,net,ev,np,users,groups,hist=[],hcut=0,hi=0,busy=false,keyH=null,askCb=null,askLab='',mission=false,mi=0,msx=0,ctrlOn=false;
+const who=()=>eff||user;
+const gn=gid=>Object.keys(groups).find(k=>groups[k].gid==gid);
+const homeOf=u=>users[u]?users[u].home.split('/').filter(Boolean):['home',u];
+const grp=u=>users[u]?(gn(users[u].gid)||String(users[u].gid)):u;
+const inG=(u,gp)=>grp(u)==gp||!!(groups[gp]&&groups[gp].m.includes(u));
+const can=(n,need,u=who())=>u=='root'||((+n.m[n.o==u?0:inG(u,n.g)?1:2])&need)==need;
 const pathStr=a=>'/'+a.join('/');
 const get=parts=>{let n=root;for(const p of parts){if(n.t!='d'||!n.c[p])return null;n=n.c[p]}return n};
 const res=p=>{let parts=p.startsWith('/')?[]:[...cwd];if(p==='~'||p.startsWith('~/')){parts=[...homeOf(user)];p=p.slice(2)}for(const s of p.split('/')){if(!s||s==='.')continue;if(s==='..')parts.pop();else parts.push(s)}return parts};
@@ -97,8 +238,8 @@ const psHTML=()=>`<span class="${user=='root'?'err':'u'}">${user}@${host}</span>
 const setPS=()=>document.getElementById('ps').innerHTML=psHTML();
 function print(h){const d=document.createElement('div');d.className='ln';d.innerHTML=h;OUT.appendChild(d);TERM.scrollTop=TERM.scrollHeight}
 const plain=o=>typeof o=='string'?o:o.h.replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
-function view(m){OUT.hidden=m!='sh';PG.hidden=m!='pg';ROW.classList.toggle('mini',m=='pg');ED.hidden=m!='ed';TERM.hidden=m=='ed';if(m=='ed')TA.focus();else{IN.focus();if(m=='sh')TERM.scrollTop=TERM.scrollHeight}}
-function opts(a,vo=''){const f={},v={},r=[],L={all:'a',recursive:'r',force:'f',verbose:'v',count:'c','ignore-case':'i','line-number':'n','invert-match':'v','human-readable':'h',parents:'p',reverse:'r',quiet:'q',lines:'n'};
+function view(m){OUT.hidden=m!='sh';PG.hidden=m!='pg';ROW.classList.toggle('mini',m=='pg');ED.hidden=m!='ed';TERM.hidden=m=='ed';KS.hidden=m=='ed';if(m=='ed')TA.focus();else{IN.focus();if(m=='sh')TERM.scrollTop=TERM.scrollHeight}}
+function opts(a,vo=''){const f={},v={},r=[],L={all:'a',recursive:'r',force:'f',verbose:'v',count:'c','ignore-case':'i','line-number':'n','invert-match':'v','human-readable':'h',parents:'p',reverse:'r',quiet:'q',lines:'n','remove-home':'r'};
  for(let i=0;i<a.length;i++){const t=a[i];if(t==='--'){r.push(...a.slice(i+1));break}
   if(t.startsWith('--')){const k=t.slice(2);if(L[k])f[L[k]]=1;continue}
   if(/^-\d+$/.test(t)){v.n=t.slice(1);continue}
@@ -110,6 +251,19 @@ const fd=t=>{const d=new Date(t);return `${mon[d.getMonth()]} ${String(d.getDate
 const mstr=n=>(n.t=='d'?'d':'-')+[0,1,2].map(i=>{const d=+n.m[i];return(d&4?'r':'-')+(d&2?'w':'-')+(d&1?'x':'-')}).join('');
 const sz=n=>n.t=='d'?4096:n.d.length;
 const col=(nm,n,F)=>{const x=n.t=='d'?'d':(+n.m[0]&1?'x':'');const mkr=F?(n.t=='d'?'/':x?'*':''):'';return(x?`<b class="${x}">${esc(nm)}</b>`:esc(nm))+mkr};
+/* akun & grup */
+const isRoot=()=>who()=='root';
+const okName=s=>/^[a-z_][a-z0-9_-]{0,30}$/.test(s||'');
+const nextId=o=>{let i=1000;const s=new Set(Object.values(o).map(x=>x.uid??x.gid));while(s.has(i))i++;return i};
+const addM=(u,gp)=>{if(!groups[gp].m.includes(u))groups[gp].m.push(u)};
+const walk=(fn,n=root)=>{fn(n);if(n.t=='d')for(const k in n.c)walk(fn,n.c[k])};
+function sync(){const e=get(['etc']);e.c.passwd.d=Object.entries(users).map(([k,v])=>`${k}:x:${v.uid}:${v.gid}:${v.c}:${v.home}:${v.sh}`).join('\n')+'\n';e.c.group.d=Object.entries(groups).map(([k,v])=>`${k}:x:${v.gid}:${v.m.join(',')}`).join('\n')+'\n'}
+function mkHome(n){const u=users[n],h=res(u.home),nm=h.pop(),d=get(h),gp=gn(u.gid)||n;if(d&&d.t=='d'&&nm&&!d.c[nm])d.c[nm]=D({'.bashrc':F('# konfigurasi bash\n','644',n,gp)},'755',n,gp)}
+function rmUser(n,rm,cmd){const u=users[n];if(!u)return `${cmd}: pengguna '${n}' tidak ada`;if(['root','www-data'].includes(n))return `${cmd}: pengguna '${n}' dilindungi oleh simulasi`;if(n==user||stack.includes(n))return `${cmd}: pengguna ${n} sedang digunakan`;
+ if(rm){const h=res(u.home),d=get(h.slice(0,-1));if(d&&d.t=='d'&&h.length)delete d.c[h[h.length-1]]}
+ const pg=gn(u.gid);delete users[n];delete pw[n];for(const k in groups)groups[k].m=groups[k].m.filter(x=>x!=n);
+ if(pg==n&&!Object.values(users).some(x=>x.gid==u.gid))delete groups[n];sync()}
+const gl=n=>{const u=users[n],pg=gn(u.gid);return[...(pg?[pg]:[]),...Object.keys(groups).filter(k=>k!=pg&&groups[k].m.includes(n))]};
 /* jaringan */
 const toInt=ip=>ip.split('.').reduce((a,b)=>(a<<8|+b)>>>0,0),fromInt=n=>[24,16,8,0].map(s=>n>>>s&255).join('.');
 const okIP=s=>typeof s=='string'&&/^(\d{1,3})(\.\d{1,3}){3}$/.test(s)&&s.split('.').every(x=>+x<256);
@@ -129,7 +283,9 @@ function spawn(n){if(n=='ssh')procs.push(P(np++,'root',0,.3,'sshd: /usr/sbin/ssh
  if(n=='nginx'){procs.push(P(np++,'root',0,.4,'nginx: master process /usr/sbin/nginx',{svc:'nginx'}),P(np++,'www-data',.1,.5,'nginx: worker process',{svc:'nginx',stat:'S'}))}
  if(n=='cron')procs.push(P(np++,'root',0,.1,'/usr/sbin/cron -f',{svc:'cron'}))}
 function resetProcs(py){np=2200;procs=[P(1,'root',.1,.6,'/sbin/init'),P(SH,'siswa',0,.2,'-bash',{tty:'pts/0'})];if(py)procs.push(P(1342,'siswa',2.5,1.1,'python3 tugas.py',{tty:'pts/0',stat:'S'}));for(const k in svc)if(svc[k].active)spawn(k)}
-function initState(){root=mkfs();pw={root:'000',siswa:'1'};user='siswa';stack=[];sudoOk=false;eff=null;cwd=[...homeOf('siswa')];host='tkj-lab';svc=mkSvc();applyNet();resetProcs(true);ev=new Set()}
+function initState(){users={root:{uid:0,gid:0,c:'root',home:'/root',sh:'/bin/bash'},'www-data':{uid:33,gid:33,c:'www-data',home:'/var/www',sh:'/usr/sbin/nologin'},siswa:{uid:1000,gid:1000,c:'Siswa TKJ',home:'/home/siswa',sh:'/bin/bash'}};
+ groups={root:{gid:0,m:[]},adm:{gid:4,m:[]},sudo:{gid:27,m:['siswa']},'www-data':{gid:33,m:[]},users:{gid:100,m:['siswa']},siswa:{gid:1000,m:[]}};
+ root=mkfs();sync();pw={root:'000',siswa:'1'};user='siswa';stack=[];sudoOk=false;eff=null;cwd=[...homeOf('siswa')];host='tkj-lab';svc=mkSvc();applyNet();resetProcs(true);ev=new Set()}
 /* input khusus */
 function ask(label,secret){return new Promise(r=>{askCb=r;askLab=label;document.getElementById('ps').textContent=label;IN.type=secret?'password':'text';IN.value='';IN.focus()})}
 function pager(L,name){return new Promise(r=>{let top=0;view('pg');const rows=Math.max(5,Math.floor((TERM.clientHeight-30)/22)-1),mx=Math.max(0,L.length-rows);
@@ -152,9 +308,9 @@ function editor(p,txt,st){return new Promise(r=>{let mod=false,asking=false;cons
   if(e.ctrlKey&&k=='o'){e.preventDefault();save()}else if(e.ctrlKey&&k=='x'){e.preventDefault();exit()}}})}
 /* perintah */
 const C={
- help:()=>'Daftar perintah ada di panel kamus. Ketik misi--latihan untuk mulai latihan.\nTips: Tab melengkapi nama, panah atas/bawah memanggil riwayat, | menyambung perintah, > menyimpan ke file.',
+ help:()=>'Penjelasan semua perintah ada di menu Penjelasan. Ketik misi--latihan untuk mulai latihan.\nTips: Tab melengkapi nama, panah atas/bawah memanggil riwayat, | menyambung perintah, > menyimpan ke file.',
  'misi--latihan'(){initState();mission=true;mi=0;msx=hist.length;OUT.innerHTML='';print('<span class="dim">Mode latihan dimulai. Simulasi direset. Ketik sendiri semua perintahnya.</span>');setPS();render()},
- 'misi--keluar'(){mission=false;render();return 'Kembali ke kamus perintah.'},
+ 'misi--keluar'(){mission=false;render();return 'Mode latihan dihentikan.'},
  pwd:()=>pathStr(cwd),whoami:()=>who(),hostname:()=>host,date:()=>new Date().toString(),
  uname:a=>a.includes('-a')?`Linux ${host} 6.1.0-18-amd64 #1 SMP Debian x86_64 GNU/Linux`:'Linux',
  clear(){OUT.innerHTML=''},
@@ -210,9 +366,9 @@ const C={
  grep(a,si){const{f,v,r}=opts(a,'ABCm');if(!r.length)return err('grep: pola tidak ada');const pat=r.shift();let src=f.F?pat.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'):pat;if(f.w)src='\\b(?:'+src+')\\b';
   let re;try{re=new RegExp(src,f.i?'gi':'g')}catch(e){return err('grep: ekspresi reguler tidak valid')}
   const A=+(v.A??v.C??0),B=+(v.B??v.C??0),mx=v.m?+v.m:1e9;let files=r.slice();if(f.r&&!files.length)files=['.'];const T=[],er=[];
-  const walk=(p,n)=>{if(n.t=='d')for(const k of Object.keys(n.c).sort())walk(p+'/'+k,n.c[k]);else T.push([p,n])};
+  const wk=(p,n)=>{if(n.t=='d')for(const k of Object.keys(n.c).sort())wk(p+'/'+k,n.c[k]);else T.push([p,n])};
   if(!files.length)T.push(['(standard input)',{d:si||''}]);
-  for(const p of files){const n=g(p);if(!n){er.push(`grep: ${p}: ${NE}`);continue}if(n.t=='d'){if(f.r)walk(p.replace(/\/$/,''),n);else er.push(`grep: ${p}: Ini adalah sebuah direktori`);continue}T.push([p,n])}
+  for(const p of files){const n=g(p);if(!n){er.push(`grep: ${p}: ${NE}`);continue}if(n.t=='d'){if(f.r)wk(p.replace(/\/$/,''),n);else er.push(`grep: ${p}: Ini adalah sebuah direktori`);continue}T.push([p,n])}
   const multi=(files.length>1||f.r)&&!f.h,o=[];
   for(const[lb,n] of T){if(n.t&&!can(n,4)){er.push(`grep: ${lb}: ${PD}`);continue}
    const ls=n.d.split('\n');if(ls[ls.length-1]==='')ls.pop();let cnt=0;const hit=[];
@@ -236,10 +392,51 @@ const C={
   const ap=(n,p)=>{if(who()!='root'&&n.o!=who())return `chmod: mengubah izin dari '${p}': Operasi tidak diizinkan`;n.m=calc(n.m);if(R&&n.t=='d')for(const k in n.c){const e=ap(n.c[k],p+'/'+k);if(e)return e}};
   for(const p of fl){const n=g(p);if(!n)return err(`chmod: tidak dapat mengakses '${p}': ${NE}`);const e=ap(n,p);if(e)return err(e)}},
  chown(a){const{f,r}=opts(a);if(r.length<2)return err('chown: operand tidak ada. Contoh: chown siswa:siswa file');const[sp,...fl]=r,[ou,og]=sp.split(':');
-  if(ou&&!['root','siswa','www-data'].includes(ou))return err(`chown: pengguna tidak valid: '${sp}'`);if(og&&!['root','siswa','adm','www-data','users'].includes(og))return err(`chown: grup tidak valid: '${sp}'`);
+  if(ou&&!users[ou])return err(`chown: pengguna tidak valid: '${sp}'`);if(og&&!groups[og])return err(`chown: grup tidak valid: '${sp}'`);
   const ap=(n,p)=>{if(who()!='root')return `chown: mengubah pemilik dari '${p}': Operasi tidak diizinkan`;if(ou)n.o=ou;if(og)n.g=og;if(f.R&&n.t=='d')for(const k in n.c)ap(n.c[k],p+'/'+k)};
   for(const p of fl){const n=g(p);if(!n)return err(`chown: tidak dapat mengakses '${p}': ${NE}`);const e=ap(n,p);if(e)return err(e)}},
- async passwd(a){const t=a[0]||user;if(!pw[t])return err(`passwd: pengguna '${t}' tidak ada`);
+ chgrp(a){const{f,r}=opts(a);if(r.length<2)return err('chgrp: operand tidak ada. Contoh: chgrp praktik file');const[gp,...fl]=r;if(!groups[gp])return err(`chgrp: grup tidak valid: '${gp}'`);
+  const ap=(n,p)=>{if(who()!='root'&&(n.o!=who()||!inG(who(),gp)))return `chgrp: mengubah grup dari '${p}' menjadi '${gp}': Operasi tidak diizinkan`;n.g=gp;if(f.R&&n.t=='d')for(const k in n.c)ap(n.c[k],p+'/'+k)};
+  for(const p of fl){const n=g(p);if(!n)return err(`chgrp: tidak dapat mengakses '${p}': ${NE}`);const e=ap(n,p);if(e)return err(e)}},
+ id(a){const n=a[0]||who();if(!users[n])return err(`id: '${n}': pengguna tidak ada`);const L=gl(n);return `uid=${users[n].uid}(${n}) gid=${users[n].gid}(${L[0]||users[n].gid}) grup=`+L.map(k=>groups[k].gid+'('+k+')').join(',')},
+ groups(a){const n=a[0]||who();if(!users[n])return err(`groups: '${n}': pengguna tidak ada`);return(a[0]?n+' : ':'')+gl(n).join(' ')},
+ async adduser(a){const{r}=opts(a);if(!isRoot())return err('adduser: Hanya root yang boleh menambah user atau grup ke sistem.');
+  if(r.length==2){const[u,gp]=r;if(!users[u])return err(`adduser: Pengguna '${u}' tidak ada.`);if(!groups[gp])return err(`adduser: Grup '${gp}' tidak ada.`);addM(u,gp);sync();return `Menambahkan pengguna '${u}' ke grup '${gp}' ...\nSelesai.`}
+  const n=r[0];if(!n)return err('Penggunaan: adduser nama   atau   adduser nama grup');if(!okName(n))return err(`adduser: Nama pengguna '${n}' tidak valid.`);if(users[n])return err(`adduser: Pengguna '${n}' sudah ada.`);if(groups[n])return err(`adduser: Grup '${n}' sudah ada.`);
+  print(`Menambahkan pengguna '${esc(n)}' ...`);
+  const p1=await ask('Kata sandi baru: ',true);if(p1==null)return;if(!p1)return err('Tidak ada kata sandi yang diberikan\nadduser: dibatalkan');
+  const p2=await ask('Ulangi kata sandi baru: ',true);if(p2==null)return;if(p1!==p2)return err('Kata sandi tidak cocok.\nadduser: dibatalkan');
+  const gid=nextId(groups),uid=nextId(users);groups[n]={gid,m:[]};users[n]={uid,gid,c:'',home:'/home/'+n,sh:'/bin/bash'};pw[n]=p1;mkHome(n);sync();ev.add('adduser');
+  return `Menambahkan grup baru '${n}' (${gid}) ...\nMenambahkan pengguna baru '${n}' (${uid}) dengan grup '${n}' ...\nMembuat direktori home '/home/${n}' ...\nkata sandi berhasil diperbarui\nSelesai.`},
+ useradd(a){if(!isRoot())return err(`useradd: ${PD}. Gunakan sudo`);const{f,v,r}=opts(a,'dgGscu');const n=r[0];if(!n)return err('Penggunaan: useradd [-m] [-d home] [-s shell] [-g grup] [-G grup2,grup3] [-c komentar] nama');
+  if(!okName(n))return err(`useradd: nama pengguna '${n}' tidak valid`);if(users[n])return err(`useradd: pengguna '${n}' sudah ada`);
+  let gid;if(v.g){if(!groups[v.g])return err(`useradd: grup '${v.g}' tidak ada`);gid=groups[v.g].gid}else{if(groups[n])return err(`useradd: grup '${n}' sudah ada`);gid=nextId(groups);groups[n]={gid,m:[]}}
+  const ex=(v.G||'').split(',').filter(Boolean);for(const x of ex)if(!groups[x])return err(`useradd: grup '${x}' tidak ada`);
+  users[n]={uid:+v.u||nextId(users),gid,c:v.c||'',home:v.d||'/home/'+n,sh:v.s||'/bin/sh'};ex.forEach(x=>addM(n,x));if(f.m)mkHome(n);sync();ev.add('useradd')},
+ usermod(a){if(!isRoot())return err(`usermod: ${PD}. Gunakan sudo`);const{f,v,r}=opts(a,'GglLdsc');const n=r[0];if(!n)return err('Penggunaan: usermod [-aG grup] [-g grup] [-l namabaru] [-d home -m] [-s shell] [-c komentar] [-L|-U] nama');const u=users[n];if(!u)return err(`usermod: pengguna '${n}' tidak ada`);
+  if(v.G!=null){const L=v.G.split(',').filter(Boolean);for(const x of L)if(!groups[x])return err(`usermod: grup '${x}' tidak ada`);if(!f.a)for(const k in groups)groups[k].m=groups[k].m.filter(x=>x!=n);L.forEach(x=>addM(n,x))}
+  if(v.g){if(!groups[v.g])return err(`usermod: grup '${v.g}' tidak ada`);u.gid=groups[v.g].gid}
+  if(v.s)u.sh=v.s;if(v.c!=null)u.c=v.c;if(f.L)u.lock=1;if(f.U)u.lock=0;
+  if(v.d){if(f.m){const o=res(u.home),nw=res(v.d),od=get(o.slice(0,-1)),nd=get(nw.slice(0,-1));if(get(o)&&nd&&nd.t=='d'){nd.c[nw[nw.length-1]]=get(o);delete od.c[o[o.length-1]]}}u.home=v.d}
+  if(v.l){if(!okName(v.l))return err(`usermod: nama pengguna '${v.l}' tidak valid`);if(users[v.l])return err(`usermod: pengguna '${v.l}' sudah ada`);if(n==user||stack.includes(n))return err(`usermod: pengguna ${n} sedang digunakan`);
+   users[v.l]=u;delete users[n];for(const k in groups)groups[k].m=groups[k].m.map(x=>x==n?v.l:x);walk(x=>{if(x.o==n)x.o=v.l});if(pw[n]!==undefined){pw[v.l]=pw[n];delete pw[n]}}
+  sync();ev.add('usermod')},
+ deluser(a){const{f,r}=opts(a);if(!isRoot())return err('deluser: Hanya root yang boleh menghapus user atau grup dari sistem.');
+  if(r.length==2){const[u,gp]=r;if(!users[u])return err(`deluser: Pengguna '${u}' tidak ada.`);if(!groups[gp])return err(`deluser: Grup '${gp}' tidak ada.`);if(!groups[gp].m.includes(u))return err(`deluser: Pengguna '${u}' bukan anggota grup '${gp}'.`);groups[gp].m=groups[gp].m.filter(x=>x!=u);sync();return `Menghapus pengguna '${u}' dari grup '${gp}' ...\nSelesai.`}
+  if(!r[0])return err('Penggunaan: deluser [--remove-home] nama   atau   deluser nama grup');const e=rmUser(r[0],f.r,'deluser');if(e)return err(e);return `Menghapus pengguna '${r[0]}' ...${f.r?'\nMenghapus direktori home ...':''}\nSelesai.`},
+ userdel(a){const{f,r}=opts(a);if(!isRoot())return err(`userdel: ${PD}. Gunakan sudo`);if(!r[0])return err('Penggunaan: userdel [-r] nama');const e=rmUser(r[0],f.r,'userdel');if(e)return err(e)},
+ groupadd(a){if(!isRoot())return err(`groupadd: ${PD}. Gunakan sudo`);const{v,r}=opts(a,'g');const n=r[0];if(!n)return err('Penggunaan: groupadd [-g gid] nama');if(!okName(n))return err(`groupadd: nama grup '${n}' tidak valid`);if(groups[n])return err(`groupadd: grup '${n}' sudah ada`);
+  const gid=v.g?+v.g:nextId(groups);if(Object.values(groups).some(x=>x.gid==gid))return err(`groupadd: GID '${gid}' sudah digunakan`);groups[n]={gid,m:[]};sync();ev.add('groupadd')},
+ addgroup(a){const{r}=opts(a,'g');if(!isRoot())return err('addgroup: Hanya root yang boleh menambah user atau grup ke sistem.');if(r.length==2)return C.adduser(r);
+  const n=r[0];if(!n)return err('Penggunaan: addgroup nama   atau   addgroup user grup');if(!okName(n))return err(`addgroup: Nama grup '${n}' tidak valid.`);if(groups[n])return err(`addgroup: Grup '${n}' sudah ada.`);const gid=nextId(groups);groups[n]={gid,m:[]};sync();return `Menambahkan grup '${n}' (GID ${gid}) ...\nSelesai.`},
+ groupmod(a){if(!isRoot())return err(`groupmod: ${PD}. Gunakan sudo`);const{v,r}=opts(a,'ng');const o=r[0];if(!o)return err('Penggunaan: groupmod [-n namabaru] [-g gid] grup');if(!groups[o])return err(`groupmod: grup '${o}' tidak ada`);
+  if(v.g){if(Object.entries(groups).some(([k,x])=>k!=o&&x.gid==+v.g))return err(`groupmod: GID '${v.g}' sudah digunakan`);const old=groups[o].gid;groups[o].gid=+v.g;for(const k in users)if(users[k].gid==old)users[k].gid=+v.g}
+  if(v.n){if(!okName(v.n))return err(`groupmod: nama grup '${v.n}' tidak valid`);if(groups[v.n])return err(`groupmod: grup '${v.n}' sudah ada`);groups[v.n]=groups[o];delete groups[o];walk(x=>{if(x.g==o)x.g=v.n})}
+  sync()},
+ groupdel(a){if(!isRoot())return err(`groupdel: ${PD}. Gunakan sudo`);const n=a[0];if(!n)return err('Penggunaan: groupdel nama');if(!groups[n])return err(`groupdel: grup '${n}' tidak ada`);
+  const pu=Object.keys(users).find(k=>users[k].gid==groups[n].gid);if(pu)return err(`groupdel: tidak dapat menghapus grup primer pengguna '${pu}'`);delete groups[n];sync()},
+ delgroup(a){return C.groupdel(a)},
+ async passwd(a){const t=a[0]||user;if(!users[t])return err(`passwd: pengguna '${t}' tidak ada`);
   if(t!=user&&who()!='root')return err(`passwd: Anda tidak boleh melihat atau mengubah informasi sandi untuk ${t}.`);
   print(`Mengubah kata sandi untuk ${t}.`);
   if(who()!='root'){const c=await ask('Kata sandi saat ini: ',true);if(c==null)return;if(c!==pw[t])return err('passwd: Otentikasi gagal\npasswd: kata sandi tidak diubah')}
@@ -247,11 +444,12 @@ const C={
   const n2=await ask('Ulangi kata sandi baru: ',true);if(n2==null)return;if(n1!==n2)return err('Kata sandi tidak cocok.\npasswd: kata sandi tidak diubah');
   pw[t]=n1;ev.add('passwd');return 'passwd: kata sandi berhasil diperbarui'},
  async sudo(a,si){const r=[...a];if(!r.length)return err('penggunaan: sudo [-i] perintah');if(r[0]=='-k'){sudoOk=false;return}
+  if(user!='root'&&!inG(user,'sudo'))return err(`${user} tidak ada dalam berkas sudoers. Kejadian ini akan dilaporkan.`);
   if(user!='root'&&!sudoOk){for(let i=0;i<3&&!sudoOk;i++){const p=await ask(`[sudo] sandi untuk ${user}: `,true);if(p==null)return;if(p===pw[user])sudoOk=true;else if(i<2)print('Maaf, coba lagi.')}if(!sudoOk)return err('sudo: 3 kali salah memasukkan kata sandi')}
   ev.add('sudo');if(r[0]=='-i'||r[0]=='-s'||(r[0]=='su'&&r.length==1)){stack.push(user);user='root';cwd=['root'];setPS();return}
   if(!C[r[0]])return err(`sudo: ${r[0]}: perintah tidak ditemukan`);const sv=eff;eff='root';try{return await C[r[0]](r.slice(1),si)}finally{eff=sv}},
- async su(a){const t=a.find(x=>x[0]!='-')||'root',dash=a.some(x=>x=='-'||x=='-l');if(!pw[t])return err(`su: pengguna ${t} tidak ada`);if(t==user)return;
-  if(user!='root'){const p=await ask('Kata Sandi: ',true);if(p==null)return;if(p!==pw[t])return err('su: Otentikasi gagal')}
+ async su(a){const t=a.find(x=>x[0]!='-')||'root',dash=a.some(x=>x=='-'||x=='-l');if(!users[t])return err(`su: pengguna ${t} tidak ada`);if(t==user)return;
+  if(user!='root'){const p=await ask('Kata Sandi: ',true);if(p==null)return;if(p!==pw[t]||users[t].lock)return err('su: Otentikasi gagal')}
   stack.push(user);user=t;sudoOk=false;if(dash)cwd=[...homeOf(t)];if(t=='root')ev.add('su');setPS()},
  ps(a){const j=a.join(' '),all=[...procs,P(np+50,user,0,.1,'ps '+a.join(' '),{tty:'pts/0',stat:'R+'})];
   if(/aux|ax|-e/.test(j)){if(/-ef/.test(j))return 'UID          PID    PPID  C STIME TTY          TIME CMD\n'+all.map(p=>`${p.user.padEnd(8)} ${String(p.pid).padStart(7)} ${String(p.pid==1?0:1).padStart(7)}  0 08:00 ${p.tty.padEnd(8)} 00:00:0${p.pid%9} ${p.cmd}`).join('\n');
@@ -340,7 +538,7 @@ function complete(){const v=IN.value,ps=v.split(' '),w=ps[ps.length-1];let c=[];
  if(c.length==1){ps[ps.length-1]=c[0];IN.value=ps.join(' ')+(c[0].endsWith('/')?'':' ')}else if(c.length>1){print(psHTML()+' '+esc(v));print(c.map(esc).join('  '))}}
 function pressed(k){
  if(keyH){keyH(k);return true}
- if(askCb){const cb=askCb;if(k=='Enter'){const v=IN.value;askCb=null;IN.type='text';IN.value='';print(esc(askLab)+(IN.type=='text'&&askLab.startsWith('Kata sandi baru')?'':''));setPS();cb(v);return true}
+ if(askCb){const cb=askCb;if(k=='Enter'){const v=IN.value;askCb=null;IN.type='text';IN.value='';print(esc(askLab));setPS();cb(v);return true}
   if(k=='C-c'){askCb=null;IN.type='text';IN.value='';print(esc(askLab)+'^C');setPS();cb(null);return true}return false}
  if(busy)return true;
  if(k=='Enter'){submit();return true}if(k=='Tab'){complete();return true}
@@ -351,11 +549,17 @@ function pressed(k){
 const kn=e=>{const k=e.key;if(e.ctrlKey&&!e.altKey){if(k=='c'&&!String(getSelection()))return'C-c';if(k=='l')return'C-l';return null}if(e.metaKey||e.altKey)return null;
  if(k=='Escape')return'C-c';return k.length==1||['Enter','Tab','ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(k)?k:null};
 IN.addEventListener('keydown',e=>{const k=kn(e);if(k&&pressed(k))e.preventDefault()});
-IN.addEventListener('input',()=>{if(keyH&&IN.value){for(const ch of IN.value)keyH(ch=='\n'?'Enter':ch);IN.value=''}});
-document.querySelector('.keys').addEventListener('mousedown',e=>e.preventDefault());
-document.querySelector('.keys').addEventListener('click',e=>{const b=e.target.closest('.key');if(b){pressed(b.dataset.k);IN.focus()}});
+IN.addEventListener('input',()=>{
+ if(ctrlOn&&IN.value){const ch=IN.value.slice(-1).toLowerCase();IN.value=IN.value.slice(0,-1);ctrlOn=false;document.querySelector('[data-k=Ctrl]').classList.remove('on');if(ch=='c'||ch=='l')pressed('C-'+ch);return}
+ if(keyH&&IN.value){for(const ch of IN.value)keyH(ch=='\n'?'Enter':ch);IN.value=''}});
+KS.addEventListener('mousedown',e=>e.preventDefault());
+KS.addEventListener('click',e=>{const b=e.target.closest('.key');if(!b)return;
+ if(b.id=='rst'){init();return}
+ if(b.dataset.k=='Ctrl'){ctrlOn=!ctrlOn;b.classList.toggle('on',ctrlOn)}
+ else if(b.dataset.i){if(!keyH)IN.value+=b.dataset.i}
+ else if(b.dataset.k)pressed(b.dataset.k);IN.focus()});
 TERM.addEventListener('click',()=>{if(!String(getSelection()))IN.focus()});
-/* misi & panel */
+/* misi */
 const P0='/home/siswa/praktikum/',H=re=>hist.slice(msx).map(h=>h.replace(/^sudo\s+/,'')).some(h=>re.test(h)),ex=p=>g(p),fil=p=>{const n=g(p);return n&&n.t=='f'?n:null};
 const MS=[
  ['Lihat Anda sedang berada di folder mana.',()=>H(/^pwd\b/)],
@@ -375,6 +579,11 @@ const MS=[
  ['Ganti kata sandi user siswa (boleh diisi 1 lagi).',()=>ev.has('passwd')],
  ['Kembali menjadi user siswa.',()=>user=='siswa'&&ev.has('exit')],
  ['Jadikan root pemilik catatan.txt, tanpa berpindah user. Sandi siswa: yang sedang berlaku.',()=>{const n=fil(P0+'catatan.txt');return ev.has('sudo')&&n&&n.o=='root'}],
+ ['Buat user baru bernama budi lengkap dengan folder home dan kata sandinya (pakai sudo).',()=>!!users.budi&&!!ex('/home/budi')&&pw.budi!=null],
+ ['Buat grup baru bernama praktik.',()=>!!groups.praktik],
+ ['Masukkan budi ke grup praktik tanpa melepas grup lainnya.',()=>!!groups.praktik&&groups.praktik.m.includes('budi')],
+ ['Ubah grup pemilik catatan.txt menjadi praktik.',()=>{const n=fil(P0+'catatan.txt');return !!n&&n.g=='praktik'}],
+ ['Hapus user budi beserta folder home-nya.',()=>!users.budi&&!ex('/home/budi')],
  ['Tampilkan semua proses yang berjalan beserta pemiliknya.',()=>H(/^ps\s+aux/)],
  ['Buka monitor proses (top atau htop), lalu keluar dengan q.',()=>ev.has('top')],
  ['Hentikan proses python3 tugas.py.',()=>ev.has('kill-py')],
@@ -388,15 +597,82 @@ const MS=[
  ['Lihat riwayat perintah yang sudah diketik.',()=>H(/^history\b/)],
  ['Bersihkan layar.',()=>H(/^clear\b/)],
  ['Matikan ulang sistem (reboot).',()=>ev.has('reboot')]];
-const KAMUS=[['pwd','menampilkan folder tempat Anda berada'],['ls','melihat isi folder. -l detail, -a termasuk tersembunyi, -h ukuran mudah dibaca, -R sampai subfolder, -S urut ukuran, -t urut waktu, -r balik urutan'],['cd','masuk ke folder lain. cd .. naik satu tingkat, cd ~ ke home'],['mkdir','membuat folder. -p membuat bertingkat, -v tampilkan proses'],['rmdir','menghapus folder kosong'],['touch','membuat file kosong atau memperbarui waktunya'],['cp','menyalin file. -r untuk folder, -v, -n jangan timpa'],['mv','memindah atau mengganti nama file/folder'],['rm','menghapus. -r folder, -f paksa, -v tampilkan proses'],['cat','menampilkan isi file. -n beri nomor baris'],['less','membaca file panjang per halaman. q keluar'],['head / tail','baris awal / akhir file. -n jumlah baris, -c jumlah byte'],['grep','mencari teks. -i abaikan besar kecil, -n nomor baris, -v kebalikan, -c hitung, -r rekursif, -w kata utuh, -A/-B/-C konteks'],['nano','editor teks. Ctrl+O simpan, Ctrl+X keluar'],['echo','mencetak teks. echo halo > file menyimpan ke file'],['passwd','mengganti kata sandi'],['sudo','menjalankan satu perintah sebagai root'],['su','pindah user (root). exit untuk kembali'],['chmod','mengubah izin rwx. contoh 755 atau u+x'],['chown','mengubah pemilik file (butuh root)'],['ps aux','daftar semua proses'],['top / htop','monitor proses langsung. q keluar'],['kill','menghentikan proses lewat PID. -9 paksa'],['df -h','pemakaian disk'],['free -h','pemakaian memori'],['ip a','melihat alamat IP. ip r untuk rute'],['ping','menguji koneksi. -c jumlah paket'],['systemctl','mengelola layanan: status, start, stop, restart, enable, disable'],['history','riwayat perintah. -c menghapus tampilan'],['clear','membersihkan layar'],['reboot','menyalakan ulang sistem (butuh root)']];
-const FILES=[['/etc/passwd','daftar akun pengguna'],['/etc/hosts','pemetaan nama ke IP'],['/etc/hostname','nama komputer (berlaku setelah reboot)'],['/etc/resolv.conf','alamat server DNS'],['/etc/network/interfaces','pengaturan IP. Terapkan dengan systemctl restart networking']];
-function render(){const s=document.getElementById('side');
- if(!mission){s.innerHTML='<h2>Kamus perintah</h2><dl>'+KAMUS.map(k=>`<dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd>`).join('')+'</dl><h2 style="margin-top:14px">File penting</h2><dl>'+FILES.map(k=>`<dt>${k[0]}</dt><dd>${esc(k[1])}</dd>`).join('')+'</dl><p class="note">Sandi: user siswa = 1, root = 000.</p><p class="note">Siap berlatih? Ketik <code>misi--latihan</code> di terminal.</p><button class="btn" id="rst">Mulai ulang simulasi</button>'}
- else{s.innerHTML=`<h2>Misi latihan <span style="color:var(--mute);font-weight:400">${Math.min(mi,MS.length)}/${MS.length}</span></h2><ol>`+MS.map((m,i)=>`<li class="${i<mi?'ok':i==mi?'cur':''}"><span class="k">${i<mi?'✓':i==mi?'▸':'○'}</span><span>${esc(m[0])}</span></li>`).join('')+`</ol><p class="note">${mi>=MS.length?'Selamat, semua misi selesai!':'Ketik sendiri perintahnya. Sandi: siswa = 1, root = 000.'} Ketik <code>misi--keluar</code> untuk kembali ke kamus.</p><button class="btn" id="rst">Mulai ulang simulasi</button>`;const c=s.querySelector('li.cur');if(c)c.scrollIntoView({block:'nearest'})}
- document.getElementById('rst').onclick=init}
+/* penjelasan perintah: [nama, fungsi, opsi, contoh] */
+const CMD=[
+['Navigasi dan file',[
+['pwd','Menampilkan alamat folder tempat Anda berada sekarang.','','pwd'],
+['ls','Melihat isi folder.','-l detail (izin, pemilik, grup, ukuran, waktu) · -a termasuk file tersembunyi · -h ukuran mudah dibaca · -R sampai subfolder · -S urut ukuran · -t urut waktu · -r balik urutan','ls -lah /etc'],
+['cd','Pindah folder. cd .. naik satu tingkat, cd ~ ke home, cd / ke akar.','','cd /var/log'],
+['mkdir','Membuat folder.','-p buat bertingkat · -v tampilkan proses · -m 755 atur izin','mkdir -p proyek/data'],
+['rmdir','Menghapus folder yang kosong.','-p hapus juga folder induk yang kosong','rmdir proyek'],
+['touch','Membuat file kosong, atau memperbarui waktu file yang sudah ada.','-c jangan buat file baru','touch catatan.txt'],
+['cp','Menyalin file atau folder.','-r untuk folder · -v tampilkan proses · -n jangan timpa','cp -r Documents cadangan'],
+['mv','Memindahkan atau mengganti nama file dan folder.','-v · -n jangan timpa','mv lama.txt baru.txt'],
+['rm','Menghapus file atau folder. Tidak ada tempat sampah, yang terhapus hilang.','-r folder beserta isinya · -f paksa · -v tampilkan proses','rm -r folderlama']]],
+['Membaca dan mengolah teks',[
+['cat','Menampilkan seluruh isi file.','-n beri nomor baris · -E tandai akhir baris','cat -n tugas.txt'],
+['less','Membaca file panjang halaman demi halaman. Spasi maju, b mundur, q keluar.','','less /etc/hosts'],
+['head','Menampilkan baris awal file (bawaan 10 baris).','-n jumlah baris · -c jumlah byte','head -n 2 tugas.txt'],
+['tail','Menampilkan baris akhir file.','-n jumlah baris · -c jumlah byte','tail -n 3 /var/log/syslog'],
+['wc','Menghitung isi file.','-l baris · -w kata · -c karakter','wc -l /etc/passwd'],
+['echo','Mencetak teks. Dengan > atau >> bisa menulis ke file.','-n tanpa baris baru · -e artikan \\n dan \\t','echo halo > a.txt'],
+['nano','Editor teks. Ctrl+O simpan, Ctrl+X keluar. File sistem butuh sudo.','','sudo nano /etc/hostname'],
+['grep','Mencari baris yang memuat pola tertentu.','-i abaikan besar kecil · -n nomor baris · -v kebalikan · -c hitung · -r semua file dalam folder · -w kata utuh · -A/-B/-C baris konteks','grep -in linux tugas.txt']]],
+['Pengguna dan grup (butuh root, awali dengan sudo)',[
+['whoami','Menampilkan nama user yang sedang aktif.','','whoami'],
+['id','Menampilkan UID, grup primer, dan semua grup milik user.','','id siswa'],
+['groups','Menampilkan daftar grup milik user.','','groups siswa'],
+['su','Pindah menjadi user lain (bawaan root). Sandi yang diminta adalah sandi user tujuan. exit untuk kembali.','- pindah sekaligus ke home user tujuan','su - budi'],
+['sudo','Menjalankan satu perintah sebagai root. Hanya untuk anggota grup sudo. Sandi yang diminta adalah sandi sendiri.','-i jadi root penuh · -k lupakan sandi yang tersimpan','sudo adduser budi'],
+['passwd','Mengganti kata sandi. User biasa hanya untuk dirinya, root untuk siapa saja.','','sudo passwd budi'],
+['adduser','Membuat user baru dengan mudah: folder home, grup primer, dan sandi dibuat otomatis. Dengan dua nama, menambahkan user ke grup.','','sudo adduser budi\nsudo adduser budi sudo'],
+['useradd','Membuat user (tingkat rendah). Tanpa -m tidak ada folder home dan akun belum punya sandi.','-m buat folder home · -d folder home · -s shell · -g grup primer · -G grup tambahan · -c komentar · -u UID','sudo useradd -m -s /bin/bash budi'],
+['usermod','Mengubah akun yang sudah ada.','-aG tambah ke grup tanpa melepas yang lain · -G ganti seluruh grup tambahan · -g grup primer · -l nama baru · -d home (dengan -m dipindah) · -s shell · -c komentar · -L kunci · -U buka kunci','sudo usermod -aG sudo budi'],
+['deluser','Menghapus user, atau dengan dua nama, mengeluarkan user dari grup.','--remove-home hapus folder home juga','sudo deluser --remove-home budi\nsudo deluser budi praktik'],
+['userdel','Menghapus user.','-r hapus folder home juga','sudo userdel -r budi'],
+['addgroup','Membuat grup baru (versi ramah). Dengan dua nama, menambah user ke grup.','','sudo addgroup praktik'],
+['groupadd','Membuat grup baru.','-g tentukan GID','sudo groupadd -g 2000 praktik'],
+['groupmod','Mengubah grup.','-n nama baru · -g GID baru','sudo groupmod -n lab praktik'],
+['groupdel','Menghapus grup. Grup primer milik user tidak bisa dihapus. delgroup sama fungsinya.','','sudo groupdel praktik']]],
+['Hak akses',[
+['chmod','Mengubah izin file atau folder (pemilik atau root). Mode angka 755 atau huruf u+x.','-R termasuk isi folder','chmod 644 a.txt\nchmod u+x skrip.sh'],
+['chown','Mengubah pemilik dan grup (hanya root). Format pemilik:grup.','-R termasuk isi folder','sudo chown budi:praktik a.txt'],
+['chgrp','Mengubah grup pemilik file. Root, atau pemilik file yang juga anggota grup tujuan.','-R termasuk isi folder','sudo chgrp praktik a.txt']]],
+['Proses dan sistem',[
+['ps','Melihat proses. ps aux menampilkan semua proses beserta pemilik, CPU, dan memori.','aux semua proses · -ef format lain','ps aux'],
+['top / htop','Monitor proses secara langsung. Tekan q untuk keluar.','','htop'],
+['kill','Menghentikan proses berdasarkan PID (lihat dengan ps aux).','-9 paksa berhenti','kill 1342'],
+['df','Melihat pemakaian disk.','-h satuan mudah dibaca','df -h'],
+['free','Melihat pemakaian memori.','-h mudah dibaca · -m MB','free -h'],
+['uname','Info sistem. uname -a untuk lengkap.','-a','uname -a'],
+['hostname','Menampilkan nama komputer.','','hostname'],
+['date','Menampilkan tanggal dan jam.','','date'],
+['history','Riwayat perintah yang sudah diketik.','-c bersihkan tampilan','history'],
+['clear','Membersihkan layar (juga Ctrl+L).','','clear'],
+['reboot','Menyalakan ulang sistem (butuh root).','','sudo reboot'],
+['exit','Keluar dari user hasil su atau sudo -i, kembali ke user sebelumnya.','','exit']]],
+['Jaringan dan layanan',[
+['ip','ip a melihat alamat IP, ip r melihat tabel rute.','','ip a'],
+['ping','Menguji koneksi ke alamat IP atau nama host (hanya berhasil ke jaringan yang sama). Ctrl+C untuk berhenti.','-c jumlah paket · -i jeda detik','ping -c 3 192.168.1.1'],
+['systemctl','Mengelola layanan (butuh root kecuali status).','status · start · stop · restart · reload · enable · disable · is-active','sudo systemctl restart nginx'],
+['service','Cara lama mengelola layanan: service nama aksi.','','sudo service ssh status']]],
+['Bantuan',[
+['help','Menampilkan bantuan singkat.','','help'],
+['misi--latihan','Mulai mode misi latihan. Simulasi direset.','','misi--latihan'],
+['misi--keluar','Menghentikan mode misi.','','misi--keluar']]]];
+document.getElementById('cmds').innerHTML=CMD.map(([t,L])=>`<h3>${esc(t)}</h3><div class="cg">`+L.map(c=>`<div class="cc"><span class="cn">${esc(c[0])}</span><p>${esc(c[1])}</p>${c[2]?`<p class="op">${esc(c[2])}</p>`:''}<code>${esc(c[3])}</code></div>`).join('')+'</div>').join('');
+function render(){
+ document.getElementById('misi').innerHTML=MS.map((m,i)=>{const s=mission?(i<mi?'ok':i==mi?'cur':''):'';return `<li class="${s}"><span class="k">${s=='ok'?'✓':s=='cur'?'▸':'○'}</span><span>${esc(m[0])}</span></li>`}).join('');
+ const mb=document.getElementById('mbar');mb.hidden=!mission;mb.textContent=mi>=MS.length?'Semua misi selesai! Ketik misi--keluar untuk berhenti.':`Misi ${mi+1}/${MS.length}: ${MS[mi][0]}`}
 function check(){if(mission){while(mi<MS.length&&MS[mi][1]())mi++;render()}}
-function init(){initState();hist=[];hcut=0;hi=0;mission=false;mi=0;msx=0;busy=false;keyH=null;askCb=null;OUT.innerHTML='';view('sh');print('<span class="dim">Selamat datang di Terminal TKJ. Lihat kamus perintah di samping. Ketik <b>misi--latihan</b> untuk mulai latihan.</span>');setPS();render();IN.focus()}
-init();
+function init(){initState();hist=[];hcut=0;hi=0;mission=false;mi=0;msx=0;busy=false;keyH=null;askCb=null;ctrlOn=false;IN.type='text';IN.value='';document.querySelector('[data-k=Ctrl]').classList.remove('on');OUT.innerHTML='';view('sh');print('<span class="dim">Selamat datang di Terminal TKJ. Penjelasan perintah ada di menu Penjelasan. Ketik <b>misi--latihan</b> untuk mulai latihan.</span>');setPS();render()}
+/* menu */
+function route(){const t=location.hash=='#terminal';document.getElementById('p-penjelasan').hidden=t;document.getElementById('p-terminal').hidden=!t;
+ const a=document.getElementById('t-p'),b=document.getElementById('t-t');a.classList.toggle('cur',!t);b.classList.toggle('cur',t);a.setAttribute('aria-current',t?'false':'page');b.setAttribute('aria-current',t?'page':'false');
+ window.scrollTo(0,0);if(t){IN.focus();TERM.scrollTop=TERM.scrollHeight}}
+addEventListener('hashchange',route);
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)document.getElementById(b.dataset.s).scrollIntoView({behavior:'smooth',block:'start'})});
+init();route();
 </script>
 </body>
 </html>
