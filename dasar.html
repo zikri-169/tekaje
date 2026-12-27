@@ -93,6 +93,7 @@ h2{margin-top:22px}
 
 <div id="home"></div>
 <h2 id="mt"></h2>
+<div id="arti" class="card kt"></div>
 <input id="cari" placeholder="Cari di halaman ini…" aria-label="Cari materi">
 <div id="mat"></div>
 
@@ -219,14 +220,22 @@ G=G.filter(function(g){return g[1]!="Pemrograman"});
 var GP={jaringan:"Jaringan",hardware:"Hardware",software:"Software",ip:"IP Address",port:"Port dan Protokol",server:"Server"},CUR="";
 var GD={jaringan:["🌐","Topologi, OSI, routing, VLAN, Wi-Fi"],hardware:["🖥️","Komponen PC, perangkat jaringan, kabel, fiber"],software:["⚙️","OS, arsitektur 32/64 bit, partisi, BIOS/UEFI, driver, virtualisasi"],ip:["🔢","IPv4, kelas, publik/privat, gateway, DNS, subnetting, IPv6, MAC"],port:["🚪","Port, TCP/UDP, firewall"],server:["🗄️","Web, DNS, Mikrotik, mail, database, proxy"]};
 function $(i){return document.getElementById(i)}
+var ARTI={
+jaringan:"<b>Jaringan komputer</b> adalah kumpulan dua atau lebih perangkat (komputer, HP, printer, server) yang saling terhubung lewat kabel atau nirkabel, sehingga dapat bertukar data dan berbagi sumber daya seperti file, printer, dan koneksi internet.",
+hardware:"<b>Hardware</b> (perangkat keras) adalah semua bagian fisik komputer yang bisa dilihat dan disentuh. Hardware menerima masukan, memproses data, menyimpan data, dan menampilkan hasilnya.",
+software:"<b>Software</b> (perangkat lunak) adalah kumpulan program, instruksi, dan data yang memberi tahu hardware apa yang harus dikerjakan. Software tidak bisa disentuh, tetapi tanpanya hardware tidak bisa digunakan.",
+ip:"<b>IP Address</b> (Internet Protocol Address) adalah alamat berupa angka, atau angka dan huruf pada IPv6, yang diberikan kepada setiap perangkat di jaringan sebagai identitas, supaya data dikirim ke tujuan yang benar.",
+port:"<b>Port</b> adalah nomor yang menunjuk aplikasi atau layanan tertentu di dalam sebuah perangkat. <b>Protokol</b> adalah aturan yang disepakati agar perangkat dapat berkomunikasi dan saling memahami data yang dikirim.",
+server:"<b>Server</b> adalah komputer atau program yang menyediakan layanan, data, atau sumber daya untuk perangkat lain yang memintanya, yang disebut klien, melalui jaringan."
+};
 function go(){
  var p=(location.hash||'#beranda').slice(1);if(!GP[p]&&p!='kuis')p='beranda';
  CUR=GP[p]||'';
  $('home').innerHTML=Object.keys(GP).map(function(k){return '<a class=\"gc\" href=\"#'+k+'\"><span>'+GD[k][0]+'</span><div><b>'+GP[k]+'</b><br><small>'+GD[k][1]+'</small></div></a>'}).join('')+'<a class=\"gc\" href=\"#kuis\"><span>🎯</span><div><b>Kuis Cepat</b><br><small>Uji pemahamanmu</small></div></a>'+'<a class="gc" href="https://zikri-169.github.io/tekaje/terminaludinnnnn.html" target="_blank" rel="noopener"><span>💻</span><div><b>Terminal</b><br><small>Buka halaman terminal di tab baru</small></div></a>';
  $('home').style.display=p=='beranda'?'':'none';
- ['mt','cari','mat'].forEach(function(i){$(i).style.display=CUR?'':'none'});
+ ['mt','arti','cari','mat'].forEach(function(i){$(i).style.display=CUR?'':'none'});
  Array.prototype.forEach.call(document.querySelectorAll('.pg'),function(e){e.style.display=e.dataset.pg==p?'':'none'});
- if(CUR){$('mt').textContent=GD[p][0]+' '+CUR;$('cari').value='';rend()}
+ if(CUR){$('mt').textContent=GD[p][0]+' '+CUR;$('arti').innerHTML=ARTI[p];$('cari').value='';rend()}
  var it=[['beranda','🏠 Beranda']].concat(Object.keys(GP).map(function(k){return [k,GD[k][0]+' '+GP[k]]}),[['kuis','🎯 Kuis']]);
  $('nv').innerHTML=it.map(function(x){return '<a href=\"#'+x[0]+'\"'+(x[0]==p?' style=\"background:var(--ac);color:#fff\"':'')+'>'+x[1]+'</a>'}).join('')+'<a href="https://zikri-169.github.io/tekaje/terminaludinnnnn.html" target="_blank" rel="noopener">💻 Terminal ↗</a>';
  window.scrollTo(0,0);
@@ -464,24 +473,82 @@ var GN=[
 [5,5,function(){var h=[5,20,50,100,200,500,1000][rnd(7)]+rnd(5),b=Math.ceil(Math.log(h+2)/Math.LN2),p=32-b;return {q:"Subnet harus menampung "+h+" host. Prefix terbesar (subnet terkecil) yang cukup adalah...",l:5,c:"/"+p,w:["/"+(p+1),"/"+(p-1),"/"+(p+2)]}}]
 ];
 var QS={n:0,i:0,sc:0,list:[],used:{},ok:{},tot:{}},kz=document.getElementById("kz");
-function lvlFor(i,n){var s=Math.min(1,Math.log(n)/Math.log(1000)),t=n>1?i/(n-1):0,v=1+4*s*(0.2+0.8*t)+(Math.random()-0.5)*1.2;return Math.max(1,Math.min(5,Math.round(v)))}
-function pick(l){
- for(var d=0;d<5;d++){var ls=d==0?[l]:[l-d,l+d];
-  for(var k=0;k<ls.length;k++){var L=ls[k];if(L<1||L>5)continue;
-   var c=QB.filter(function(x,ix){return x[0]==L&&!QS.used["b"+ix]});
-   var g=GN.filter(function(x){return L>=x[0]&&L<=x[1]});
-   if(c.length&&(!g.length||Math.random()<0.6)){var x=c[rnd(c.length)];QS.used["b"+QB.indexOf(x)]=1;return mk({q:x[1],l:x[0],c:x[2],w:shuf(x.slice(3))})}
-   if(g.length){for(var t=0;t<30;t++){var r=mk(g[rnd(g.length)][2]());r.l=L;if(!QS.used[r.q]||t==29){QS.used[r.q]=1;return r}}}
-  }}
- return mk(GN[0][2]());
+/* bank fakta per materi: istilah~penjelasan */
+var FK={
+"LAN, MAN, WAN":"PAN~jaringan perangkat pribadi berjarak beberapa meter;LAN~jaringan di satu gedung atau sekolah;MAN~jaringan seluas satu kota;WAN~jaringan antarkota hingga antarnegara;Internet~jaringan publik terbesar di dunia;Intranet~jaringan privat khusus anggota organisasi",
+"Topologi jaringan (bus, star, ring, mesh, tree)":"Topologi bus~semua perangkat menempel pada satu kabel utama;Topologi star~semua perangkat terhubung ke perangkat pusat;Topologi ring~perangkat tersambung melingkar;Topologi mesh~perangkat punya banyak jalur langsung ke perangkat lain;Topologi tree~beberapa star disusun bertingkat;Topologi hybrid~gabungan dua topologi atau lebih",
+"Model OSI dan TCP/IP":"Physical~mengirim bit sebagai sinyal;Data Link~mengirim frame memakai MAC address;Network~memilih jalur paket memakai IP;Transport~mengantar segment memakai port;Session~membuka dan menutup sesi;Presentation~mengatur format, kompresi, dan enkripsi",
+"Routing statis dan dinamis":"Routing statis~rute diisi manual oleh admin;Routing dinamis~rute dipelajari otomatis antar router;RIP~protokol routing yang memakai jumlah hop;OSPF~protokol link-state dengan metrik cost;BGP~protokol routing antar autonomous system;Default route~rute untuk tujuan yang tidak ada di tabel",
+"VLAN dan trunking":"VLAN~pemisahan satu switch menjadi beberapa jaringan logis;Access port~port yang membawa satu VLAN untuk perangkat akhir;Trunk port~port yang membawa banyak VLAN;802.1Q~standar penandaan VLAN pada frame;Inter-VLAN routing~cara agar VLAN berbeda bisa berkomunikasi;VLAN ID~nomor pengenal sebuah VLAN",
+"Wi-Fi dan keamanan nirkabel":"SSID~nama jaringan nirkabel;WEP~pengamanan lama yang mudah dibobol;WPA3~standar pengamanan Wi-Fi terbaru;Band 2.4 GHz~frekuensi berjangkauan luas tetapi rawan interferensi;Band 5 GHz~frekuensi lebih cepat dengan jangkauan lebih pendek;IEEE 802.11~keluarga standar jaringan nirkabel",
+"Komponen utama PC":"CPU~otak yang memproses instruksi;RAM~memori sementara yang hilang saat mati;SSD~penyimpanan permanen tanpa bagian berputar;Motherboard~papan yang menghubungkan semua komponen;PSU~pemasok daya listrik ke komponen;GPU~pemroses tampilan grafis",
+"Perangkat jaringan":"Hub~mengulang sinyal ke semua port;Switch~meneruskan frame berdasarkan tabel MAC;Router~menghubungkan jaringan yang berbeda;Access point~memancarkan Wi-Fi dari jaringan kabel;Modem~mengubah sinyal untuk terhubung ke ISP;Repeater~menguatkan sinyal agar menjangkau lebih jauh",
+"Kabel UTP dan crimping":"RJ45~konektor kabel UTP;Tang crimping~alat untuk memasang konektor;LAN tester~alat memeriksa sambungan tiap pin;Kabel straight~urutan kedua ujung kabel sama;Kabel crossover~satu ujung T568A dan ujung lain T568B;100 meter~batas panjang satu tarikan UTP",
+"Fiber optik":"Core~inti kaca tempat cahaya merambat;Cladding~lapisan pemantul cahaya di sekeliling inti;Single-mode~serat berinti sangat kecil untuk jarak jauh;Multi-mode~serat berinti besar untuk jarak pendek;Splicing~penyambungan dua serat optik;OTDR~alat pencari titik gangguan pada serat",
+"Sistem operasi":"Kernel~inti OS yang mengatur hardware;Shell~antarmuka penerjemah perintah pengguna;GUI~tampilan grafis dengan ikon dan jendela;CLI~antarmuka berbasis teks;Linux~kernel sumber terbuka yang dipakai banyak server;Multitasking~kemampuan menjalankan banyak program sekaligus",
+"Arsitektur 32 bit dan 64 bit":"32 bit~arsitektur dengan batas alamat memori 4 GB;64 bit~arsitektur yang mendukung RAM jauh di atas 4 GB;x86~sebutan umum prosesor PC 32 bit;x64~perluasan 64 bit dari keluarga x86;ARM~arsitektur hemat daya yang umum di ponsel;Register~penyimpanan sangat kecil dan cepat di dalam CPU",
+"Partisi dan sistem file":"Partisi~pembagian logis pada satu disk;NTFS~sistem file bawaan Windows;ext4~sistem file yang umum di Linux;FAT32~sistem file dengan batas ukuran file 4 GB;MBR~skema partisi lama dengan maksimal 4 partisi primer;GPT~skema partisi modern untuk disk besar",
+"BIOS, UEFI, dan instalasi OS":"BIOS~firmware lama yang berjalan saat komputer dinyalakan;UEFI~firmware modern pengganti BIOS;POST~pemeriksaan hardware saat awal menyala;Boot priority~urutan media yang dipakai untuk memulai;Bootloader~program yang memuat kernel OS;Secure Boot~fitur yang menolak bootloader tanpa tanda tangan sah",
+"Driver":"Driver~penerjemah antara OS dan perangkat keras;Device Manager~alat Windows untuk melihat status perangkat;Update driver~memperbarui versi penerjemah perangkat;Rollback driver~kembali ke versi penerjemah sebelumnya;Plug and Play~perangkat dikenali otomatis saat dipasang;Driver chipset~pendukung komunikasi komponen motherboard",
+"Virtualisasi":"Hypervisor~lapisan yang menjalankan mesin virtual;Host~mesin fisik tempat mesin virtual berjalan;Guest~sistem operasi di dalam mesin virtual;Snapshot~rekaman keadaan mesin virtual untuk dikembalikan;Container~isolasi aplikasi dengan kernel bersama;VirtualBox~aplikasi virtualisasi yang berjalan di atas OS",
+"MAC address dan bedanya dengan IP":"MAC address~alamat fisik 48 bit pada kartu jaringan;OUI~24 bit awal penanda pabrikan;NIC~kartu antarmuka jaringan;ARP~pencari alamat fisik dari alamat IP;Heksadesimal~bilangan basis 16 untuk menulis alamat fisik;Broadcast MAC~alamat FF:FF:FF:FF:FF:FF",
+"IPv4 dan kelas IP":"IPv4~alamat sepanjang 32 bit;Oktet~kelompok 8 bit dalam alamat;Kelas A~oktet pertama 1 sampai 126;Kelas B~oktet pertama 128 sampai 191;Kelas C~oktet pertama 192 sampai 223;Loopback~alamat 127.0.0.1 untuk menguji diri sendiri",
+"IP publik dan IP privat":"IP publik~alamat unik yang dijangkau dari internet;IP privat~alamat khusus jaringan lokal;NAT~penerjemah alamat lokal saat keluar ke internet;10.0.0.0/8~blok lokal kelas A;172.16.0.0/12~blok lokal kelas B;192.168.0.0/16~blok lokal kelas C",
+"Gateway dan DNS":"Default gateway~pintu keluar menuju jaringan lain;DNS~penerjemah nama domain menjadi IP;DHCP~pemberi konfigurasi alamat otomatis;Subnet mask~penentu bagian network dan host;APIPA~alamat 169.254 saat gagal mendapat konfigurasi;8.8.8.8~server nama publik milik Google",
+"Subnetting dan CIDR":"Subnetting~memecah jaringan besar menjadi kecil;CIDR~penulisan prefix dengan garis miring;Network address~alamat pertama sebuah subnet;Broadcast address~alamat terakhir sebuah subnet;VLSM~subnet dengan ukuran mask berbeda-beda;/24~prefix dengan 254 host terpakai",
+"IPv6":"IPv6~alamat sepanjang 128 bit;::1~alamat loopback versi baru;Link-local~alamat berawalan fe80;SLAAC~pembuatan alamat otomatis dari prefix router;Dual stack~menjalankan dua versi IP bersamaan;Global unicast~alamat yang dapat dirutekan di internet",
+"Apa itu port":"Port~nomor penunjuk aplikasi dalam perangkat;Well-known port~rentang 0 sampai 1023;Registered port~rentang 1024 sampai 49151;Dynamic port~rentang 49152 sampai 65535;Socket~gabungan alamat IP dan nomor port;netstat~perintah melihat koneksi dan port aktif",
+"TCP vs UDP":"TCP~protokol andal berorientasi koneksi;UDP~protokol cepat tanpa jaminan sampai;Three-way handshake~pembukaan koneksi SYN, SYN-ACK, ACK;ACK~konfirmasi bahwa data diterima;Segment~satuan data milik TCP;Datagram~satuan data milik UDP",
+"Firewall dan filtering":"Firewall~penyaring lalu lintas berdasarkan aturan;Accept~aksi meloloskan paket;Drop~aksi membuang paket tanpa balasan;Reject~aksi menolak paket disertai pemberitahuan;Stateful firewall~penyaring yang mengingat status koneksi;Default deny~menutup semua kecuali yang diizinkan",
+"Web server":"Apache~server halaman modular dengan .htaccess;Nginx~server halaman ringan yang sering jadi reverse proxy;IIS~server halaman buatan Microsoft;HTTPS~protokol web terenkripsi di port 443;Virtual host~banyak situs dalam satu mesin;Kode 404~status halaman tidak ditemukan",
+"DNS server":"Record A~pemetaan nama ke IPv4;Record AAAA~pemetaan nama ke IPv6;Record CNAME~nama alias;Record MX~penunjuk tujuan email;Record PTR~pemetaan IP kembali ke nama;Resolver~penerima pertanyaan klien yang mencarikan jawaban",
+"Mail server":"SMTP~protokol pengiriman email;IMAP~membaca email yang tetap tersinkron di server;POP3~mengunduh email ke satu perangkat;Postfix~perangkat lunak pengirim dan penerus email;SPF~daftar pengirim sah suatu domain;DKIM~tanda tangan digital pada email",
+"File server":"Samba~berbagi file Linux dengan Windows;NFS~berbagi file antar Linux atau Unix;FTP~transfer file tanpa enkripsi;SFTP~transfer file lewat SSH;NAS~perangkat penyimpanan berbagi di jaringan;Hak akses~aturan siapa boleh membaca atau menulis",
+"Database server":"MySQL~DBMS relasional populer di port 3306;PostgreSQL~DBMS relasional di port 5432;SELECT~perintah mengambil data;INSERT~perintah menambah baris;UPDATE~perintah mengubah data;Primary key~kolom pengenal unik tiap baris",
+"Proxy, reverse proxy, load balancer":"Forward proxy~perantara yang mewakili klien;Reverse proxy~perantara yang mewakili server;Load balancer~pembagi beban ke beberapa server;Cache~salinan sementara untuk mempercepat akses;Squid~perangkat lunak proxy di port 3128;Round robin~pembagian permintaan bergiliran",
+"Keamanan server":"SSH key~login memakai pasangan kunci;Fail2ban~pemblokir IP yang berulang gagal login;Backup~salinan data untuk pemulihan;Patch~pembaruan penutup celah;Least privilege~hak akses seminimal mungkin;DDoS~serangan banjir permintaan dari banyak sumber"
+};
+var GM={"IPv4 dan kelas IP":[0,1,2,3],"IP publik dan IP privat":[4],"Apa itu port":[5,6],"Subnetting dan CIDR":[7,8,9,10,11,12,13]};
+function lvlFor(i,n){var s=Math.min(1,Math.log(n)/Math.log(1000)),t=n>1?i/(n-1):0,v=1+4*s*(0.2+0.8*t)+(Math.random()-0.5);return Math.max(1,Math.min(5,Math.round(v)))}
+function facts(m){return (FK[m]||"").split(";").filter(Boolean).map(function(s){return s.split("~")})}
+function pern(F){var i=rnd(F.length),ok=Math.random()<0.5,j=i;if(!ok)while(j==i)j=rnd(F.length);return {i:i,ok:ok,t:F[i][0]+": "+F[j][1]}}
+function make(m,l){
+ var F=facts(m),g=GM[m];
+ if(g&&Math.random()<0.5){var f=GN[g[rnd(g.length)]];if(l>=f[0]&&l<=f[1])return mk(f[2]())}
+ var i=rnd(F.length),o=F.filter(function(x,k){return k!=i});
+ if(l==1)return mk({q:"["+m+"] Apa yang dimaksud dengan "+F[i][0]+"?",c:F[i][1],w:shuf(o.map(function(x){return x[1]}))});
+ if(l==2)return mk({q:"["+m+"] Istilah untuk \""+F[i][1]+"\" adalah...",c:F[i][0],w:shuf(o.map(function(x){return x[0]}))});
+ if(l==3){var s=pern(F);return mk({q:"["+m+"] Benar atau salah? "+s.t,c:s.ok?"Benar":"Salah",w:[s.ok?"Salah":"Benar"]})}
+ var a=[],used={},k=l==4?2:3;
+ while(a.length<k){var x=pern(F);if(!used[x.i]){used[x.i]=1;a.push(x)}}
+ var q="["+m+"] Perhatikan pernyataan berikut.<br>"+a.map(function(x,n){return "("+(n+1)+") "+x.t}).join("<br>")+"<br>";
+ if(k==2){var O=["Keduanya benar","Hanya (1) yang benar","Hanya (2) yang benar","Keduanya salah"],c=O[a[0].ok?(a[1].ok?0:1):(a[1].ok?2:3)];return mk({q:q+"Kesimpulan yang tepat adalah...",c:c,w:O.filter(function(y){return y!=c})})}
+ var b=a.filter(function(x){return x.ok}).length;
+ return mk({q:q+"Berapa pernyataan yang benar?",c:""+b,w:["0","1","2","3"].filter(function(y){return y!=""+b})});
 }
+function pick(l){
+ var m=QS.m[QS.i%QS.m.length];
+ for(var d=0;d<5;d++){var ls=d?[l+d,l-d]:[l];
+  for(var k=0;k<ls.length;k++){var L=ls[k];if(L<1||L>5)continue;
+   for(var t=0;t<60;t++){var r=make(m,L);if(!QS.used[r.q]){QS.used[r.q]=1;r.l=L;return r}}}}
+ for(;;){var z=make(m,5);if(!QS.used[z.q]){QS.used[z.q]=1;z.l=5;return z}}
+}
+function boxes(){return Array.prototype.slice.call(kz.querySelectorAll(".mt"))}
 function start(){
+ var m=boxes().filter(function(c){return c.checked}).map(function(c){return c.value});
+ if(!m.length){document.getElementById("er").textContent="Centang minimal satu materi dulu.";return}
  var n=parseInt(document.getElementById("kn").value,10);
  if(!(n>=1))n=10;if(n>1000)n=1000;
- QS={n:n,i:0,sc:0,used:{},ok:{},tot:{}};QS.cur=null;showQ();
+ QS={n:n,i:0,sc:0,used:{},ok:{},tot:{},m:shuf(m)};showQ();
 }
 function home(){
- kz.innerHTML='<div class="q">Berapa soal yang kamu mau?</div><input id="kn" type="number" min="1" max="1000" value="10" inputmode="numeric" style="width:100%;margin:8px 0" aria-label="Jumlah soal"><div style="color:var(--mu);font-size:.85rem;margin-bottom:10px">Isi 1 sampai 1000. Soal diacak dan makin banyak soal yang kamu pilih, makin sulit (level 1 sampai 5), dan di dalam satu sesi soal bergerak dari mudah ke sulit.</div><button id="mu">Mulai</button>';
+ var L='display:block;padding:4px 0',C='style="width:auto;margin-right:8px"';
+ kz.innerHTML='<div class="q">Pilih materi yang mau diuji</div><label style="'+L+'"><input type="checkbox" id="all" '+C+'><b>Semua materi</b></label>'+
+ G.map(function(g,gi){return '<details><summary>'+g[0]+' '+g[1]+'</summary><div class="p"><label style="'+L+'"><input type="checkbox" class="gp" data-g="'+gi+'" '+C+'><b>Semua '+g[1]+'</b></label>'+g[2].filter(function(x){return FK[x[0]]}).map(function(x){return '<label style="'+L+'"><input type="checkbox" class="mt" data-g="'+gi+'" value="'+x[0]+'" '+C+'>'+x[0]+'</label>'}).join("")+'</div></details>'}).join("")+
+ '<div class="q">Berapa soal? (1 sampai 1000)</div><input id="kn" type="number" min="1" max="1000" value="10" inputmode="numeric" aria-label="Jumlah soal"><p style="color:var(--mu);font-size:.85rem">Makin banyak soal, makin sulit. Soal tidak diulang dalam satu sesi.</p><div id="er" role="alert" style="color:var(--ac)"></div><button id="mu">Mulai</button>';
+ kz.onchange=function(e){var t=e.target;
+  if(t.id=="all")Array.prototype.forEach.call(kz.querySelectorAll("[type=checkbox]"),function(c){c.checked=t.checked});
+  if(t.className=="gp")boxes().forEach(function(c){if(c.dataset.g==t.dataset.g)c.checked=t.checked})};
  document.getElementById("mu").onclick=start;
 }
 function showQ(){
