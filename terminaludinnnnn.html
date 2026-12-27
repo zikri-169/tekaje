@@ -56,13 +56,6 @@ ol.ms{margin:0;padding:0;list-style:none}ol.ms li{display:flex;gap:8px;padding:6
 ol.ms li.cur{color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:8px;padding:8px 10px}ol.ms li.ok{text-decoration:line-through}ol.ms li.ok .k{color:var(--ok);font-weight:700;text-decoration:none}
 .btn{margin-top:10px;font:inherit;font-size:.9rem;background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:7px 12px;cursor:pointer}
 .note{font-size:.88rem;color:var(--mute)}
-details.sec{padding:0 20px}details.sec[open]{padding-bottom:18px}
-.sec summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:14px 0}.sec summary::-webkit-details-marker{display:none}
-.sec summary h2{flex:1;margin:0;padding:0;border:0}.sec summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--acc)}
-.sec[open]>summary{border-bottom:2px solid var(--acc);margin-bottom:10px}.sec[open]>summary::after{content:"−"}
-.sec summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.sec pre{overflow-x:auto;font-size:.82rem;border:1px solid var(--line);border-radius:8px;padding:10px}
-.sub{border-top:1px solid var(--line)}.sec .sub summary{padding:8px 0}.sec .sub h3{flex:1;margin:0}.sub[open]{padding-bottom:8px}
 </style>
 </head>
 <body>
@@ -72,9 +65,9 @@ details.sec{padding:0 20px}details.sec[open]{padding-bottom:18px}
 <nav class="tabs" aria-label="Menu utama"><a href="#penjelasan" id="t-p">Penjelasan</a><a href="#terminal" id="t-t">Terminal</a></nav></header>
 
 <main id="p-penjelasan">
-<div class="chips" id="chips"><button class="chip" data-s="s-user">User dan root</button><button class="chip" data-s="s-folder">Struktur folder</button><button class="chip" data-s="s-izin">Hak akses</button><button class="chip" data-s="s-akun">Akun dan grup</button><button class="chip" data-s="s-pipa">Pipa dan redirect</button><button class="chip" data-s="s-cmd">Semua perintah</button><button class="chip" data-s="s-file">File penting</button><button class="chip" data-s="s-dns">DNS dan BIND9</button><button class="chip" data-s="s-misi">Misi latihan</button><button class="chip" data-s="s-aman">Peringatan</button></div>
+<div class="chips" id="chips"><button class="chip" data-s="s-user">User dan root</button><button class="chip" data-s="s-folder">Struktur folder</button><button class="chip" data-s="s-izin">Hak akses</button><button class="chip" data-s="s-akun">Akun dan grup</button><button class="chip" data-s="s-pipa">Pipa dan redirect</button><button class="chip" data-s="s-cmd">Semua perintah</button><button class="chip" data-s="s-file">File penting</button><button class="chip" data-s="s-misi">Misi latihan</button><button class="chip" data-s="s-aman">Peringatan</button></div>
 
-<details class="sec" id="s-user"><summary><h2>1. User biasa, root, dan grup</h2></summary>
+<section class="sec" id="s-user"><h2>1. User biasa, root, dan grup</h2>
 <p>Linux adalah sistem multi-pengguna. Setiap orang atau layanan memakai akun sendiri. Setiap akun punya <b>UID</b> (nomor unik) dan hak akses berbeda.</p>
 <div class="tw"><table><tr><th>Jenis akun</th><th>UID</th><th>Prompt</th><th>Kemampuan</th></tr>
 <tr><td><b>root</b> (superuser)</td><td>0</td><td><code>#</code></td><td>Bebas melakukan apa saja: membaca, mengubah, menghapus file siapa pun, mengatur user, jaringan, dan layanan. Salah ketik bisa merusak sistem.</td></tr>
@@ -92,9 +85,9 @@ siswa:x:1000:1000:Siswa TKJ:/home/siswa:/bin/bash
 
 /etc/group   namagrup:x:GID:anggota,anggota
 sudo:x:27:siswa</pre>
-<p>Sandi asli tidak disimpan di <code>/etc/passwd</code> tetapi di <code>/etc/shadow</code> dalam bentuk terenkripsi (tidak ada di simulator).</p></details>
+<p>Sandi asli tidak disimpan di <code>/etc/passwd</code> tetapi di <code>/etc/shadow</code> dalam bentuk terenkripsi (tidak ada di simulator).</p></section>
 
-<details class="sec" id="s-folder"><summary><h2>2. Struktur folder (dari paling atas)</h2></summary>
+<section class="sec" id="s-folder"><h2>2. Struktur folder (dari paling atas)</h2>
 <p>Semua file Linux berada dalam <b>satu pohon</b> yang berawal dari <code>/</code> (disebut root directory atau akar). Tidak ada drive C: atau D:. Perhatikan: folder <code>/root</code> (home milik user root) berbeda dengan <code>/</code> (akar sistem).</p>
 <pre>/
 ├── home/
@@ -127,9 +120,9 @@ sudo:x:27:siswa</pre>
 <ul><li><b>Absolut</b>: dimulai dari <code>/</code>, contoh <code>/etc/hosts</code>. Selalu sama dari folder mana pun.</li>
 <li><b>Relatif</b>: dihitung dari folder saat ini, contoh <code>Documents/laporan.txt</code>.</li>
 <li><code>.</code> folder saat ini, <code>..</code> satu tingkat di atas, <code>~</code> folder home user.</li>
-<li>Nama yang diawali titik (<code>.bashrc</code>) tersembunyi, tampilkan dengan <code>ls -a</code>. Huruf besar dan kecil dibedakan: <code>Tugas.txt</code> berbeda dari <code>tugas.txt</code>.</li></ul></details>
+<li>Nama yang diawali titik (<code>.bashrc</code>) tersembunyi, tampilkan dengan <code>ls -a</code>. Huruf besar dan kecil dibedakan: <code>Tugas.txt</code> berbeda dari <code>tugas.txt</code>.</li></ul></section>
 
-<details class="sec" id="s-izin"><summary><h2>3. Permission (hak akses)</h2></summary>
+<section class="sec" id="s-izin"><h2>3. Permission (hak akses)</h2>
 <p>Setiap file dan folder punya <b>pemilik</b>, <b>grup</b>, dan <b>izin</b>. Lihat dengan <code>ls -l</code>:</p>
 <pre>-rwxr-xr-- 1 siswa siswa 120 Des 20 10:00 skrip.sh
 │└┬┘└┬┘└┬┘   │     │
@@ -159,9 +152,9 @@ sudo:x:27:siswa</pre>
 <li>Jika bukan pemilik tetapi <b>anggota grup</b> file itu, yang berlaku izin grup.</li>
 <li>Selain itu yang berlaku izin <b>other</b>.</li>
 <li><b>root</b> melewati semua pemeriksaan ini.</li></ul>
-<p>Untuk mengganti pemilik gunakan <code>chown</code> (hanya root), untuk mengganti grup gunakan <code>chgrp</code> (root, atau pemilik yang menjadi anggota grup tujuan). Untuk mengubah izin gunakan <code>chmod</code> (pemilik atau root). Jika muncul "Izin ditolak", periksa dengan <code>ls -l</code> dan <code>id</code>.</p></details>
+<p>Untuk mengganti pemilik gunakan <code>chown</code> (hanya root), untuk mengganti grup gunakan <code>chgrp</code> (root, atau pemilik yang menjadi anggota grup tujuan). Untuk mengubah izin gunakan <code>chmod</code> (pemilik atau root). Jika muncul "Izin ditolak", periksa dengan <code>ls -l</code> dan <code>id</code>.</p></section>
 
-<details class="sec" id="s-akun"><summary><h2>4. Mengelola akun dan grup</h2></summary>
+<section class="sec" id="s-akun"><h2>4. Mengelola akun dan grup</h2>
 <p>Semua perintah ini hanya boleh dijalankan root, jadi awali dengan <code>sudo</code>.</p>
 <pre>sudo adduser budi              buat user + folder home + sandi
 sudo groupadd praktik          buat grup baru
@@ -173,17 +166,17 @@ sudo userdel -r budi           hapus user dan folder homenya</pre>
 <ul><li><b>adduser</b> ramah pemula: membuat folder home otomatis, grup primer, dan menanyakan sandi.</li>
 <li><b>useradd</b> perintah tingkat rendah: tanpa <code>-m</code> tidak ada folder home, shell bawaan <code>/bin/sh</code>, dan akun belum bisa dipakai sampai diberi sandi dengan <code>passwd</code>. Contoh lengkap: <code>sudo useradd -m -s /bin/bash -c "Budi" budi</code>.</li>
 <li><b>usermod -aG</b>: huruf <code>-a</code> (append) wajib. Tanpa <code>-a</code>, user akan dikeluarkan dari semua grup tambahan lain.</li>
-<li>Agar user boleh memakai sudo: <code>sudo usermod -aG sudo budi</code>.</li></ul></details>
+<li>Agar user boleh memakai sudo: <code>sudo usermod -aG sudo budi</code>.</li></ul></section>
 
-<details class="sec" id="s-pipa"><summary><h2>5. Pipa dan redirect</h2></summary>
+<section class="sec" id="s-pipa"><h2>5. Pipa dan redirect</h2>
 <ul><li><code>|</code> (pipa) mengirim keluaran perintah kiri sebagai masukan perintah kanan. Contoh: <code>ls -l /etc | grep host</code>, <code>cat /etc/passwd | wc -l</code>.</li>
 <li><code>&gt;</code> menyimpan keluaran ke file (menimpa isi lama). Contoh: <code>echo halo &gt; a.txt</code>.</li>
 <li><code>&gt;&gt;</code> menambahkan keluaran di akhir file. Contoh: <code>date &gt;&gt; log.txt</code>.</li>
-<li>Tombol <b>Tab</b> melengkapi nama perintah atau file, panah atas dan bawah memanggil riwayat, <b>Ctrl+C</b> membatalkan.</li></ul></details>
+<li>Tombol <b>Tab</b> melengkapi nama perintah atau file, panah atas dan bawah memanggil riwayat, <b>Ctrl+C</b> membatalkan.</li></ul></section>
 
-<details class="sec" id="s-cmd"><summary><h2>6. Semua perintah di terminal</h2></summary><div id="cmds"></div></details>
+<section class="sec" id="s-cmd"><h2>6. Semua perintah di terminal</h2><div id="cmds"></div></section>
 
-<details class="sec" id="s-file"><summary><h2>7. File penting di simulator</h2></summary>
+<section class="sec" id="s-file"><h2>7. File penting di simulator</h2>
 <div class="tw"><table><tr><th>File</th><th>Fungsi</th></tr>
 <tr><td><code>/etc/passwd</code></td><td>Daftar akun. Berubah otomatis saat Anda memakai adduser, usermod, dan sejenisnya.</td></tr>
 <tr><td><code>/etc/group</code></td><td>Daftar grup dan anggotanya.</td></tr>
@@ -192,52 +185,15 @@ sudo userdel -r budi           hapus user dan folder homenya</pre>
 <tr><td><code>/etc/resolv.conf</code></td><td>Alamat server DNS.</td></tr>
 <tr><td><code>/etc/network/interfaces</code></td><td>Pengaturan IP. Terapkan dengan <code>systemctl restart networking</code>.</td></tr>
 <tr><td><code>/var/log/syslog</code></td><td>Log sistem.</td></tr></table></div>
-<p class="note">Sandi simulator: user siswa = <b>1</b>, root = <b>000</b>.</p></details>
+<p class="note">Sandi simulator: user siswa = <b>1</b>, root = <b>000</b>.</p></section>
 
-<details class="sec" id="s-dns"><summary><h2>8. Domain, DNS, dan BIND9</h2></summary>
-<h3>Apa itu domain?</h3><p><b>Domain</b> adalah nama untuk sebuah alamat di jaringan, supaya kita tidak perlu menghafal IP. Domain dibaca dari kanan ke kiri, contoh <code>www.tkj.sch.id.</code></p><ul><li><code>.</code> (titik paling akhir): <b>root</b>, puncak semua domain.</li><li><code>id</code>: <b>TLD</b> (Top Level Domain), kode Indonesia.</li><li><code>sch</code>: domain tingkat dua untuk sekolah.</li><li><code>tkj</code>: nama domain milik kita.</li><li><code>www</code>: <b>subdomain</b> atau nama host, biasanya untuk web.</li></ul><p><b>FQDN</b> (Fully Qualified Domain Name) adalah nama lengkap yang diakhiri titik.</p>
-<p><b>Contoh sehari-hari:</b> tanpa domain, kamu harus mengetik 192.168.1.10 untuk membuka web sekolah. Dengan domain, cukup www.tkj.sch.id. Jika IP server berganti, pemilik tinggal mengubah data DNS dan pengunjung tetap memakai nama yang sama.</p><p>TLD lain yang sering ditemui: <code>.com</code> (komersial), <code>.org</code> (organisasi), <code>.ac.id</code> (perguruan tinggi), <code>.co.id</code> (perusahaan), dan <code>.go.id</code> (pemerintah).</p><h3>Apa itu DNS dan cara kerjanya?</h3><p><b>DNS</b> (Domain Name System) adalah sistem penerjemah nama menjadi IP, seperti daftar kontak di HP. DNS memakai port <b>53</b>.</p><ol><li>Komputer (klien) membaca <code>/etc/resolv.conf</code> untuk tahu server DNS yang harus ditanya.</li><li>Klien bertanya: "berapa IP www.tkj.sch.id?"</li><li>Jika server memegang zonanya, ia langsung menjawab (<b>authoritative</b>).</li><li>Di internet asli, jika tidak tahu, server bertanya ke root, lalu TLD, lalu server pemilik domain (<b>recursive</b>), dan menyimpan hasilnya di <b>cache</b>.</li></ol><p>Simulator hanya menjawab dari zona buatanmu.</p>
-<p><b>Istilah:</b> <b>resolver</b> adalah pihak yang mencarikan jawaban untuk klien. <b>Authoritative server</b> adalah pemegang data asli sebuah zona. <b>Cache</b> adalah simpanan jawaban sementara agar pertanyaan yang sama dijawab lebih cepat. <b>Forward lookup</b> berarti mencari IP dari nama, sedangkan <b>reverse lookup</b> mencari nama dari IP.</p><h3>Apa itu zona?</h3><p><b>Zona</b> adalah bagian dari nama domain yang datanya dikelola oleh sebuah server DNS. Ibaratnya, domain adalah nama wilayah, zona adalah buku catatan penduduk wilayah itu, dan record adalah tiap baris catatannya.</p><ul><li><b>Zona forward:</b> mencari IP dari nama. Contoh <code>tkj.sch.id</code>.</li><li><b>Zona reverse:</b> mencari nama dari IP. Contoh <code>1.168.192.in-addr.arpa</code>.</li><li><b>Master (primary):</b> server pemegang file zona asli, tempat data diubah.</li><li><b>Slave (secondary):</b> server cadangan yang menyalin zona dari master. Di simulator hanya tersedia master.</li></ul><p>Nama zona reverse dibuat dari bagian network IP yang <b>dibalik</b>, lalu ditambah <code>.in-addr.arpa</code>. Untuk jaringan 192.168.1.x (/24): 192.168.1 menjadi <b>1.168.192</b>.in-addr.arpa. Angka terakhir IP (10) ditulis di dalam file sebagai record PTR.</p>
-<p><b>Beda domain dan zona:</b> domain adalah nama beserta semua yang ada di bawahnya, sedangkan zona adalah bagian yang datanya benar-benar diurus satu server. Misalnya <code>lab.tkj.sch.id</code> tetap bagian dari domain tkj.sch.id. Jika datanya diserahkan ke server lain (disebut <b>delegasi</b>, memakai record NS), ia menjadi zona tersendiri.</p><p><b>Deklarasi dan file zona:</b> deklarasi di <code>named.conf.local</code> memberi tahu BIND nama zona dan letak datanya. File zona menyimpan isinya. Keduanya harus ada dan namanya harus cocok. <code>type master</code> berarti server ini pemegang data asli, <code>file</code> menunjuk lokasi file zona, setiap baris diakhiri titik koma, dan blok ditutup dengan <code>};</code></p><h3>Jenis record</h3><p><b>Record</b> adalah satu data di dalam zona. Formatnya: <code>nama  IN  jenis  nilai</code> (IN berarti internet).</p><ul><li><b>SOA</b> (Start of Authority): data induk zona, wajib ada.</li><li><b>NS</b> (Name Server): server DNS yang bertanggung jawab atas zona, wajib ada.</li><li><b>A</b>: nama ke IPv4. <code>www IN A 192.168.1.10</code></li><li><b>AAAA</b>: nama ke IPv6.</li><li><b>CNAME</b>: alias ke nama lain. <code>web IN CNAME www</code></li><li><b>PTR</b>: IP ke nama, dipakai di zona reverse. <code>10 IN PTR www.tkj.sch.id.</code></li><li><b>MX</b>: server email. <code>@ IN MX 10 mail</code> (angka 10 adalah prioritas). Di simulator boleh ditulis, tetapi belum bisa ditanyakan lewat nslookup.</li></ul>
-<h3>Isi file zona, baris demi baris</h3><pre>$TTL 604800
-@   IN  SOA  ns1.tkj.sch.id. admin.tkj.sch.id. (
-            2        ; Serial
-            604800   ; Refresh
-            86400    ; Retry
-            2419200  ; Expire
-            604800 ) ; Negative Cache TTL
-@   IN  NS   ns1.tkj.sch.id.</pre><ul><li><b>$TTL:</b> berapa detik jawaban boleh disimpan di cache (604800 = 7 hari).</li><li><b>@:</b> singkatan untuk nama zona itu sendiri.</li><li><b>ns1.tkj.sch.id.:</b> server DNS utama.</li><li><b>admin.tkj.sch.id.:</b> email pengelola, yaitu admin@tkj.sch.id (tanda @ ditulis titik).</li><li><b>Serial:</b> nomor versi zona. Naikkan setiap mengubah file agar slave tahu ada data baru.</li><li><b>Refresh:</b> seberapa sering slave mengecek master.</li><li><b>Retry:</b> jeda mencoba lagi jika pengecekan gagal.</li><li><b>Expire:</b> batas slave memakai data lama jika master tidak bisa dihubungi.</li><li><b>Negative Cache TTL:</b> lama jawaban "nama tidak ada" disimpan.</li><li><b>;</b> awal komentar.</li></ul><p><b>Titik di akhir sangat penting.</b> <code>www.tkj.sch.id.</code> sudah lengkap. Tanpa titik, BIND menambahkan nama zona sehingga menjadi <code>www.tkj.sch.id.tkj.sch.id</code>.</p>
-<p><b>Nama yang diisi otomatis:</b> di zona tkj.sch.id, tulisan <code>www</code> dibaca www.tkj.sch.id. Baris yang diawali spasi memakai nama dari baris sebelumnya.</p><p><b>Nameserver (ns1):</b> nama untuk server DNS itu sendiri. Karena record NS menyebut sebuah nama, nama itu juga harus punya record A supaya bisa ditemukan.</p><h3>File-file BIND9</h3><p><b>BIND9</b> adalah program server DNS. Layanannya bernama <code>named</code> (bisa dipanggil <code>bind9</code>). Semua konfigurasinya ada di <code>/etc/bind/</code>.</p><ul><li><code>named.conf</code>: file utama yang memanggil dua file di bawah.</li><li><code>named.conf.options</code>: pengaturan umum, misalnya siapa yang boleh bertanya.</li><li><code>named.conf.local</code>: tempat mendaftarkan zona buatan kita.</li><li><code>db.local</code>: contoh zona forward untuk disalin.</li><li><code>db.127</code>: contoh zona reverse untuk disalin.</li></ul><pre>zone "tkj.sch.id" {        // nama zona
-    type master;           // server ini pemegang data asli
-    file "/etc/bind/db.tkj";  // lokasi file zona
-};                         // jangan lupa titik koma</pre>
-<h3>Praktik lengkap dari awal</h3><p><b>1. Instal.</b></p><pre>sudo apt update
-sudo apt install bind9 dnsutils</pre><p><b>2. Daftarkan dua zona</b> dengan <code>sudo nano /etc/bind/named.conf.local</code>.</p><pre>zone "tkj.sch.id" {
-    type master;
-    file "/etc/bind/db.tkj";
-};
-zone "1.168.192.in-addr.arpa" {
-    type master;
-    file "/etc/bind/db.192";
-};</pre><p><b>3. Buat zona forward.</b> Salin contoh, lalu edit.</p><pre>sudo cp /etc/bind/db.local /etc/bind/db.tkj
-sudo nano /etc/bind/db.tkj</pre><p>Ganti <code>localhost.</code> di baris SOA menjadi <code>ns1.tkj.sch.id.</code>, hapus record lama di bawah SOA, lalu tulis:</p><pre>@    IN  NS  ns1.tkj.sch.id.
-@    IN  A   192.168.1.10
-ns1  IN  A   192.168.1.10
-www  IN  A   192.168.1.10</pre><p><b>4. Buat zona reverse.</b></p><pre>sudo cp /etc/bind/db.127 /etc/bind/db.192
-sudo nano /etc/bind/db.192</pre><pre>@    IN  NS   ns1.tkj.sch.id.
-10   IN  PTR  www.tkj.sch.id.</pre><p><b>5. Periksa, lalu restart.</b></p><pre>named-checkconf
-named-checkzone tkj.sch.id /etc/bind/db.tkj
-sudo systemctl restart bind9</pre><p><b>6. Arahkan klien ke server DNS kita</b> dengan <code>sudo nano /etc/resolv.conf</code>, isi <code>nameserver 192.168.1.10</code> (sama dengan IP terminal).</p><p><b>7. Uji.</b></p><pre>nslookup www.tkj.sch.id
-nslookup 192.168.1.10</pre>
-<h3>Kalau gagal, cek ini</h3><ul><li><b>timed out:</b> nameserver di resolv.conf tidak sama dengan IP terminal.</li><li><b>connection refused:</b> bind9 belum terpasang atau tidak aktif.</li><li><b>NXDOMAIN:</b> nama tidak ada di zona, atau bind9 belum di-restart setelah diubah.</li><li><b>Job for named.service failed:</b> ada salah tulis. Jalankan named-checkconf dan named-checkzone, periksa titik koma, kurung, dan titik di akhir nama.</li></ul>
-</details>
-<details class="sec" id="s-misi"><summary><h2>9. Misi latihan</h2></summary>
-<p>Buka menu <b>Terminal</b>, lalu ketik <code>misi_latihan_1</code> sampai <code>misi_latihan_7</code> sesuai materi. Soal aktif tampil di atas terminal, dan latihan yang selesai diberi centang. Ketik <code>misi--keluar</code> untuk berhenti.</p>
-<ol class="ms" id="misi"></ol></details>
+<section class="sec" id="s-misi"><h2>8. Misi latihan</h2>
+<p>Buka menu <b>Terminal</b>, lalu ketik <code>misi--latihan</code>. Misi aktif tampil di atas terminal dan daftar di bawah ini ikut bertambah centang. Ketik <code>misi--keluar</code> untuk berhenti.</p>
+<ol class="ms" id="misi"></ol></section>
 
-<details class="sec" id="s-aman"><summary><h2>10. Peringatan dan catatan</h2></summary>
+<section class="sec" id="s-aman"><h2>9. Peringatan dan catatan</h2>
 <div class="card warn"><h3>Perintah berbahaya</h3><p>Beberapa perintah tidak boleh dijalankan sembarangan karena pada Linux sungguhan dapat merusak data atau sistem:</p><ul><li><code>rm -rf /</code> menghapus seluruh isi sistem. Di simulator ini diblokir.</li><li><code>chmod -R 777 /</code> membuka izin seluruh file dan berisiko bagi keamanan.</li><li><code>dd</code> dan <code>mkfs</code> dapat menimpa atau memformat disk (tidak tersedia di simulator).</li><li><code>userdel -r</code> dan <code>rm -r</code> menghapus tanpa tempat sampah.</li></ul><p>Jangan menjalankan perintah tersebut di komputer atau server sungguhan. Jika simulasi bermasalah, tekan tombol Reset di menu Terminal.</p></div>
-<div class="card"><h3>Catatan</h3><p>Simulator ini hanya memuat perintah dasar (basic), sehingga tidak tersedia perintah yang lebih mendalam. Perintah yang disediakan masih kurang lengkap, dan kami memohon maaf atas keterbatasan tersebut.</p><p>Masukan dan saran dapat disampaikan melalui nomor <b>+62 877-7596-0749</b>.</p></div></details>
+<div class="card"><h3>Catatan</h3><p>Simulator ini hanya memuat perintah dasar (basic), sehingga tidak tersedia perintah yang lebih mendalam. Perintah yang disediakan masih kurang lengkap, dan kami memohon maaf atas keterbatasan tersebut.</p><p>Masukan dan saran dapat disampaikan melalui nomor <b>+62 877-7596-0749</b>.</p></div></section>
 </main>
 
 <main id="p-terminal" hidden>
@@ -325,7 +281,6 @@ const P=(pid,u,cpu,mem,cmd,x={})=>({pid,user:u,cpu,mem,cmd,vsz:Math.round(mem*40
 const mkSvc=()=>({ssh:{d:'OpenBSD Secure Shell server',active:true,enabled:true},nginx:{d:'A high performance web server and a reverse proxy server',active:true,enabled:true},cron:{d:'Regular background program processing daemon',active:true,enabled:true},networking:{d:'Raise network interfaces',active:true,enabled:true}});
 function spawn(n){if(n=='ssh')procs.push(P(np++,'root',0,.3,'sshd: /usr/sbin/sshd -D [listener]',{svc:'ssh'}));
  if(n=='nginx'){procs.push(P(np++,'root',0,.4,'nginx: master process /usr/sbin/nginx',{svc:'nginx'}),P(np++,'www-data',.1,.5,'nginx: worker process',{svc:'nginx',stat:'S'}))}
- if(n=='named')procs.push(P(np++,'bind',0,.8,'/usr/sbin/named -f -u bind',{svc:'named'}));
  if(n=='cron')procs.push(P(np++,'root',0,.1,'/usr/sbin/cron -f',{svc:'cron'}))}
 function resetProcs(py){np=2200;procs=[P(1,'root',.1,.6,'/sbin/init'),P(SH,'siswa',0,.2,'-bash',{tty:'pts/0'})];if(py)procs.push(P(1342,'siswa',2.5,1.1,'python3 tugas.py',{tty:'pts/0',stat:'S'}));for(const k in svc)if(svc[k].active)spawn(k)}
 function initState(){users={root:{uid:0,gid:0,c:'root',home:'/root',sh:'/bin/bash'},'www-data':{uid:33,gid:33,c:'www-data',home:'/var/www',sh:'/usr/sbin/nologin'},siswa:{uid:1000,gid:1000,c:'Siswa TKJ',home:'/home/siswa',sh:'/bin/bash'}};
@@ -353,7 +308,8 @@ function editor(p,txt,st){return new Promise(r=>{let mod=false,asking=false;cons
   if(e.ctrlKey&&k=='o'){e.preventDefault();save()}else if(e.ctrlKey&&k=='x'){e.preventDefault();exit()}}})}
 /* perintah */
 const C={
- help:()=>'Penjelasan semua perintah ada di menu Penjelasan. Ketik misi_latihan_1 untuk mulai latihan.\nTips: Tab melengkapi nama, panah atas/bawah memanggil riwayat, | menyambung perintah, > menyimpan ke file.',
+ help:()=>'Penjelasan semua perintah ada di menu Penjelasan. Ketik misi--latihan untuk mulai latihan.\nTips: Tab melengkapi nama, panah atas/bawah memanggil riwayat, | menyambung perintah, > menyimpan ke file.',
+ 'misi--latihan'(){initState();mission=true;mi=0;msx=hist.length;OUT.innerHTML='';print('<span class="dim">Mode latihan dimulai. Simulasi direset. Ketik sendiri semua perintahnya.</span>');setPS();render()},
  'misi--keluar'(){mission=false;render();return 'Mode latihan dihentikan.'},
  pwd:()=>pathStr(cwd),whoami:()=>who(),hostname:()=>host,date:()=>new Date().toString(),
  uname:a=>a.includes('-a')?`Linux ${host} 6.1.0-18-amd64 #1 SMP Debian x86_64 GNU/Linux`:'Linux',
@@ -516,7 +472,7 @@ const C={
   if(/^(r|route)$/.test(s))return net.up?(net.gw?`default via ${net.gw} dev eth0\n`:'')+`${fromInt((toInt(net.ip)&mInt(net.cidr))>>>0)}/${net.cidr} dev eth0 proto kernel scope link src ${net.ip}`:'';
   return err('Penggunaan: ip a (alamat) atau ip r (rute)')},
  async ping(a){const{v,r}=opts(a,'citWsI');if(!r.length)return err('ping: tujuan tidak ada. Contoh: ping -c 3 192.168.1.1');const h=r[0];let ip;
-  if(h=='localhost')ip='127.0.0.1';else if(okIP(h))ip=h;else{const l=g('/etc/hosts').d.split('\n').map(x=>x.replace(/#.*/,'').trim().split(/\s+/)).find(p=>p.slice(1).includes(h));const d=!l&&dnsA(h);if(!l&&!d)return err(`ping: ${h}: Sementara gagal melakukan resolusi nama`);ip=l?l[0]:d}
+  if(h=='localhost')ip='127.0.0.1';else if(okIP(h))ip=h;else{const l=g('/etc/hosts').d.split('\n').map(x=>x.replace(/#.*/,'').trim().split(/\s+/)).find(p=>p.slice(1).includes(h));if(!l)return err(`ping: ${h}: Sementara gagal melakukan resolusi nama`);ip=l[0]}
   const loop=ip.startsWith('127.')||(net.up&&ip==net.ip);
   if(!loop){const m=mInt(net.cidr||0);if(!sameNet(ip)||toInt(ip)==((toInt(net.ip)&m)>>>0)||toInt(ip)==((toInt(net.ip)|~m)>>>0))return err('ping: connect: Jaringan tidak terjangkau')}
   const n=v.c?+v.c:Infinity,ttl=v.t?+v.t:64;print(`PING ${h} (${ip}) 56(84) bytes of data.`);
@@ -525,7 +481,7 @@ const C={
     if(ip==net.gw&&v.c==3&&i==3)ev.add('ping-gw');rs()};
    const tick=()=>{if(i>=n)return fin();i++;const t=loop?+(0.02+Math.random()*.04).toFixed(3):+(0.3+Math.random()*1.6).toFixed(3);T.push(t);print(`64 bytes from ${ip}: icmp_seq=${i} ttl=${ttl} time=${t} ms`);if(i>=n)setTimeout(fin,200)};
    const id=setInterval(tick,1000*(v.i?+v.i:1));keyH=k=>{if(k=='C-c'){if(!T.length){T.push(0)}fin()}};tick()})},
- async systemctl(a){const c=a[0],un=(a[1]||'').replace(/\.service$/,'').replace(/^bind9$/,'named');
+ async systemctl(a){const c=a[0],un=(a[1]||'').replace(/\.service$/,'');
   if(!c)return 'Penggunaan: systemctl status|start|stop|restart|reload|enable|disable|is-active nama-layanan';
   if(!['status','start','stop','restart','reload','enable','disable','is-active','is-enabled'].includes(c))return err(`Unknown command verb '${c}'.`);
   if(!un)return err('Nama unit belum diberikan.');const s=svc[un];if(!s)return err(`Unit ${un}.service could not be found.`);
@@ -533,7 +489,6 @@ const C={
   if(c=='status'){const p=procs.find(x=>x.svc==un);return{h:`<span class="${s.active?'u':'dim'}">●</span> ${un}.service - ${esc(s.d)}\n     Loaded: loaded (/lib/systemd/system/${un}.service; ${s.enabled?'enabled':'disabled'}; preset: enabled)\n     Active: ${s.active?(un=='networking'?'<span class="u">active (exited)</span>':'<span class="u">active (running)</span>')+' since Sun 2026-12-20 08:00:12 WIB; 2h ago':'inactive (dead)'}`+(p?`\n   Main PID: ${p.pid} (${esc(p.cmd.split(/[ :]/)[0].replace(/.*\//,''))})`:'')}}
   if(who()!='root')return err(`Failed to ${c} ${un}.service: Interactive authentication required.\nSee system logs and 'systemctl status ${un}.service' for details.`);
   const stop=()=>{procs=procs.filter(x=>x.svc!=un);s.active=false;if(un=='networking')net={up:false}},start=()=>{if(s.active)return;s.active=true;if(un=='networking')applyNet();else spawn(un)};
-  if(un=='named'&&(c=='restart'||c=='reload'||(c=='start'&&!s.active))){const r=loadDns();if(r.e.length){stop();return err('Job for named.service failed.\n'+r.e.join('\n'))}s.z=r.z}
   if(c=='start')start();else if(c=='stop')stop();else if(c=='restart'){stop();start();if(un=='nginx')ev.add('restart-nginx')}
   else if(c=='reload'){if(!s.active)return err(`Failed to reload ${un}.service: Unit ${un}.service is not active.`);if(un=='networking')applyNet()}
   else if(c=='enable'){s.enabled=true;return `Created symlink /etc/systemd/system/multi-user.target.wants/${un}.service → /lib/systemd/system/${un}.service.`}
@@ -542,7 +497,7 @@ const C={
  async reboot(){if(who()!='root')return err("Failed to reboot system via logind: Interactive authentication required.\nFailed to start reboot.target: Interactive authentication required.\nSee system logs and 'systemctl status reboot.target' for details.");
   ev.add('reboot');print('Sistem akan di-reboot sekarang...');await sl(900);OUT.innerHTML='';
   for(const s of['[  OK  ] Stopped target Multi-User System.','[  OK  ] Reached target Reboot.','Booting Linux 6.1.0-18-amd64 ...','[  OK  ] Mounted /boot/efi.','[  OK  ] Started networking.service.','[  OK  ] Started ssh.service.','[  OK  ] Reached target Multi-User System.']){print('<span class="dim">'+esc(s)+'</span>');await sl(260)}
-  host=(g('/etc/hostname').d||'').trim()||'tkj-lab';for(const k in svc)svc[k].active=svc[k].enabled;if(svc.named&&svc.named.active){const r=loadDns();svc.named.z=r.z;svc.named.active=!r.e.length}applyNet();resetProcs(false);user='siswa';stack=[];sudoOk=false;cwd=[...homeOf('siswa')];setPS();print(`\nDebian GNU/Linux 12 ${esc(host)} tty1`)}
+  host=(g('/etc/hostname').d||'').trim()||'tkj-lab';for(const k in svc)svc[k].active=svc[k].enabled;applyNet();resetProcs(false);user='siswa';stack=[];sudoOk=false;cwd=[...homeOf('siswa')];setPS();print(`\nDebian GNU/Linux 12 ${esc(host)} tty1`)}
 };
 function ht(a,si,tail){const c=tail?'tail':'head',{f,v,r}=opts(a,'nc');
  const one=t=>{if(v.c!=null){const k=Math.abs(parseInt(v.c));return tail?t.slice(-k):t.slice(0,k)}const ls=t.split('\n');if(ls[ls.length-1]==='')ls.pop();const s=v.n==null?'10':String(v.n),k=Math.abs(parseInt(s))||0;
@@ -604,112 +559,31 @@ KS.addEventListener('click',e=>{const b=e.target.closest('.key');if(!b)return;
  else if(b.dataset.i){if(!keyH)IN.value+=b.dataset.i}
  else if(b.dataset.k)pressed(b.dataset.k);IN.focus()});
 TERM.addEventListener('click',()=>{if(!String(getSelection()))IN.focus()});
-/* DNS / BIND9 */
-const ZT=(h,x)=>`;\n$TTL\t604800\n@\tIN\tSOA\t${h}. root.${h}. (\n\t\t\t2\t; Serial\n\t\t\t604800\t; Refresh\n\t\t\t86400\t; Retry\n\t\t\t2419200\t; Expire\n\t\t\t604800 )\t; Negative Cache TTL\n;\n@\tIN\tNS\t${h}.\n${x}\n`;
-const bindFiles=()=>D({'named.conf':F('include "/etc/bind/named.conf.options";\ninclude "/etc/bind/named.conf.local";\n'),'named.conf.options':F('options {\n\tdirectory "/var/cache/bind";\n\tlisten-on { any; };\n\tallow-query { any; };\n};\n'),'named.conf.local':F('//\n// Tulis zona Anda di bawah ini\n//\n'),'db.local':F(ZT('localhost','@\tIN\tA\t127.0.0.1')),'db.127':F(ZT('localhost','1.0.0\tIN\tPTR\tlocalhost.'))});
-function parseZone(file,zone){const e=[],rr=[],n=g(file);if(!n||n.t!='f')return{rr,e:[`zone ${zone}: file ${file} tidak ditemukan`]};
- let t=n.d.replace(/;.*$/gm,'').replace(/\([^)]*\)/g,m=>m.replace(/[()\n]/g,' '));if(/[()]/.test(t))e.push(`${file}: tanda kurung SOA tidak lengkap`);
- const full=x=>(x=='@'?zone+'.':x.endsWith('.')?x:x+'.'+zone+'.').toLowerCase().slice(0,-1);let last=zone;
- t.split('\n').forEach((L,i)=>{if(!L.trim()||L[0]=='$')return;const k=L.trim().split(/\s+/),name=/^\s/.test(L)?last:full(k.shift());last=name;while(k[0]&&/^(\d+|IN)$/i.test(k[0]))k.shift();
-  const ty=(k.shift()||'').toUpperCase(),bad=m=>e.push(`${file}:${i+1}: ${m}`);let v=k[k.length-1];
-  if(!/^(SOA|NS|A|AAAA|CNAME|PTR|MX)$/.test(ty)||!v)return bad('baris record tidak valid');
-  if(ty=='SOA'){if(k.length!=7)bad('SOA harus berisi 2 nama dan 5 angka')}else if(ty=='A'){if(!okIP(v))bad(`IP '${v}' tidak valid`)}else if(ty!='AAAA')v=full(v);
-  rr.push({name,ty,v})});
- if(!rr.some(r=>r.ty=='SOA'&&r.name==zone))e.push(`zone ${zone}: tidak ada record SOA`);
- const ns=rr.filter(r=>r.ty=='NS'&&r.name==zone);if(!ns.length)e.push(`zone ${zone}: tidak ada record NS`);
- for(const r of ns)if(r.v.endsWith('.'+zone)&&!rr.some(x=>x.name==r.v&&x.ty=='A'))e.push(`zone ${zone}: NS '${r.v}' belum punya record A`);
- return{rr,e}}
-function parseConf(){const e=[],z={},n=g('/etc/bind/named.conf.local');if(!n)return{z,e:['named.conf.local tidak ada']};
- const rest=n.d.replace(/(\/\/|#).*$/gm,'').replace(/zone\s+"([^"]+)"\s*(?:IN\s*)?\{((?:\s*[\w-]+\s+[^;{}]+;)*)\s*\}\s*;/g,(m,name,b)=>{const f=/\bfile\s+"([^"]+)"\s*;/.exec(b);if(!/\btype\s+(master|primary)\s*;/.test(b)||!f)e.push(`zona "${name}": wajib ada type master; dan file "...";`);else z[name.toLowerCase()]=f[1];return''});
- if(rest.trim())e.push('/etc/bind/named.conf.local: salah penulisan (cek { } " dan ;) dekat: '+rest.trim().split('\n')[0]);return{z,e}}
-function loadDns(){const c=parseConf(),z={},e=c.e;for(const k in c.z){const r=parseZone(c.z[k],k);e.push(...r.e);z[k]=r.rr}return{z,e}}
-function lookup(q){const s=svc.named,ptr=okIP(q),name=ptr?q.split('.').reverse().join('.')+'.in-addr.arpa':q.toLowerCase().replace(/\.$/,'');
- const all=Object.values(s&&s.z||{}).flat();let r=all.filter(x=>x.name==name&&x.ty==(ptr?'PTR':'A'));
- if(!r.length&&!ptr){const c=all.find(x=>x.name==name&&x.ty=='CNAME');if(c)r=all.filter(x=>x.name==c.v&&x.ty=='A')}return{name,ptr,r}}
-const nsIP=()=>(/^\s*nameserver\s+(\S+)/m.exec(g('/etc/resolv.conf').d)||[])[1];
-const dnsA=h=>{if(!net.up||nsIP()!=net.ip||!svc.named||!svc.named.active)return;const x=lookup(h);return x.r[0]&&x.r[0].v};
-C.apt=async a=>{const k=a.filter(x=>x[0]!='-'),c=k.shift();if(!['update','install'].includes(c))return err('Penggunaan: apt update  atau  apt install bind9 dnsutils');if(!isRoot())return err('E: Izin ditolak. Gunakan sudo');if(!net.up)return err('E: Jaringan tidak aktif');
- if(c=='update'){print('Get:1 http://deb.debian.org/debian bookworm InRelease');await sl(500);return 'Reading package lists... Done'}
- const bad=k.find(x=>!/^(bind9|bind9utils|bind9-utils|dnsutils)$/.test(x));if(bad||!k.length)return err(`E: Unable to locate package ${bad||''}`);
- print('Reading package lists... Done\nUnpacking '+k.join(', ')+' ...');await sl(700);
- if(k.includes('bind9')&&!svc.named){g('/etc').c.bind=bindFiles();svc.named={d:'BIND Domain Name Server',active:true,enabled:true,z:{}};spawn('named')}return 'Setting up '+k.join(', ')+' ... selesai'};
-C['apt-get']=a=>C.apt(a);
-C['named-checkconf']=()=>{if(!svc.named)return err('named-checkconf: command not found (instal bind9 dulu)');const e=parseConf().e;if(e.length)return err(e.join('\n'))};
-C['named-checkzone']=a=>{if(!svc.named)return err('named-checkzone: command not found (instal bind9 dulu)');if(a.length<2)return err('Penggunaan: named-checkzone nama-zona file');const f=a[1],r=parseZone(f,a[0]);if(r.e.length)return err(r.e.join('\n'));ev.add('zona-ok');return `zone ${a[0]}/IN: loaded\nOK`};
-C.nslookup=a=>{const q=a[0];if(!q)return err('Penggunaan: nslookup nama-domain atau IP');const ip=nsIP();
- if(!net.up||!ip)return err(';; no servers could be reached');
- if(ip!=net.ip)return err(`;; communications error to ${ip}#53: timed out\n;; DNS di /etc/resolv.conf harus sama dengan IP terminal (${net.ip})`);
- if(!svc.named||!svc.named.active)return err(`;; communications error to ${ip}#53: connection refused`);
- const x=lookup(q),h=`Server:\t\t${ip}\nAddress:\t${ip}#53\n\n`;if(!x.r.length)return err(h+`** server can't find ${x.name}: NXDOMAIN`);
- ev.add(x.ptr?'ptr-ok':'ns-ok');return h+x.r.map(r=>x.ptr?`${x.name}\tname = ${r.v}.`:`Name:\t${r.name}\nAddress: ${r.v}`).join('\n')};
 /* misi */
-function mulai(k){initState();MS=SET[k][1];aktif=k+1;mission=true;mi=0;msx=hist.length;OUT.innerHTML='';print('<span class="dim">Latihan '+aktif+': '+SET[k][0]+'. Simulasi direset.</span>');setPS();render()}
 const P0='/home/siswa/praktikum/',H=re=>hist.slice(msx).map(h=>h.replace(/^sudo\s+/,'')).some(h=>re.test(h)),ex=p=>g(p),fil=p=>{const n=g(p);return n&&n.t=='f'?n:null};
-const R=re=>hist.slice(msx).some(h=>re.test(h)),M='/home/siswa/',di=p=>pathStr(cwd)==p,md=(p,m)=>{const n=g(M+p);return !!n&&n.m==m},isi=p=>(fil(M+p)||{d:''}).d.trim();
-const SET=[['User, root, dan grup',[
-['Tampilkan nama user yang sedang aktif.',()=>R(/^whoami$/)],
-['Lihat UID, GID, dan grup Anda.',()=>R(/^id$/)],
-['Tampilkan daftar grup Anda.',()=>R(/^groups\b/)],
-['Baca file daftar akun /etc/passwd.',()=>H(/^cat\b.*\/etc\/passwd/)],
-['Cari baris yang memuat siswa di /etc/group.',()=>H(/^grep\b.*siswa.*\/etc\/group/)],
-['Jalankan whoami sebagai root tanpa pindah user. Sandi siswa: 1.',()=>ev.has('sudo')&&R(/^sudo\s+whoami/)],
-['Pindah penuh menjadi root. Sandi root: 000.',()=>ev.has('su')&&user=='root'],
-['Buktikan sekarang Anda root (tanpa sudo).',()=>user=='root'&&R(/^whoami$/)],
-['Kembali menjadi user siswa.',()=>ev.has('exit')&&user=='siswa'],
-['Lihat UID dan grup milik root dari user siswa.',()=>R(/^id\s+root/)]]],
-['Struktur folder dan path',[
-['Lihat Anda berada di folder mana.',()=>R(/^pwd$/)],
-['Tampilkan isi akar sistem (/).',()=>R(/^ls\b.*\s\/$/)],
-['Pindah ke /etc memakai path absolut.',()=>di('/etc')],
-['Naik satu tingkat.',()=>di('/')],
-['Kembali ke folder home.',()=>di('/home/siswa')],
-['Tampilkan file tersembunyi di home.',()=>H(/^ls\b.*\s-\w*a/)],
-['Buat folder proyek/data sekaligus (bertingkat).',()=>!!ex(M+'proyek/data')],
-['Masuk ke proyek/data memakai path relatif.',()=>di(M+'proyek/data')],
-['Buat file kosong a.txt di folder ini.',()=>!!fil(M+'proyek/data/a.txt')],
-['Salin a.txt menjadi b.txt.',()=>!!fil(M+'proyek/data/b.txt')],
-['Ganti nama b.txt menjadi c.txt.',()=>!!fil(M+'proyek/data/c.txt')&&!ex(M+'proyek/data/b.txt')],
-['Hapus a.txt dan c.txt.',()=>!ex(M+'proyek/data/a.txt')&&!ex(M+'proyek/data/c.txt')],
-['Kembali ke home, lalu hapus folder kosong proyek/data.',()=>di('/home/siswa')&&!ex(M+'proyek/data')],
-['Hapus folder proyek dengan rm.',()=>!ex(M+'proyek')&&H(/^rm\b/)]]],
-['Hak akses (permission)',[
-['Buat file skrip.sh di home.',()=>!!fil(M+'skrip.sh')],
-['Lihat izin file dengan tampilan detail.',()=>H(/^ls\b.*\s-\w*l/)],
-['Tambahkan izin eksekusi untuk pemilik (mode huruf).',()=>md('skrip.sh','744')],
-['Ubah izin skrip.sh menjadi 755 (mode angka).',()=>md('skrip.sh','755')],
-['Cabut izin baca dan eksekusi dari grup dan other.',()=>md('skrip.sh','700')],
-['Tetapkan semua pihak hanya boleh membaca (a=r).',()=>md('skrip.sh','444')],
-['Ubah izin skrip.sh agar hanya pemilik yang bisa baca tulis.',()=>md('skrip.sh','600')],
-['Ubah grup file skrip.sh menjadi sudo.',()=>(fil(M+'skrip.sh')||{}).g=='sudo'],
-['Jadikan root pemilik skrip.sh.',()=>(fil(M+'skrip.sh')||{}).o=='root'],
-['Coba baca skrip.sh sebagai siswa (akan ditolak).',()=>R(/^cat\s+.*skrip\.sh/)]]],
-['Akun dan grup',[
-['Buat user budi dengan adduser.',()=>!!users.budi&&pw.budi!=null],
-['Buat user andi dengan useradd, lengkap dengan folder home dan shell bash.',()=>!!users.andi&&!!ex('/home/andi')&&users.andi.sh=='/bin/bash'],
-['Beri andi kata sandi.',()=>pw.andi!=null&&R(/passwd\s+andi/)],
-['Buat grup praktik dengan groupadd.',()=>!!groups.praktik],
-['Buat grup lab dengan addgroup.',()=>!!groups.lab],
-['Tambahkan budi ke grup praktik tanpa melepas grup lain.',()=>!!groups.praktik&&groups.praktik.m.includes('budi')],
-['Cek keanggotaan grup budi.',()=>R(/^(id|groups)\s+budi/)],
-['Keluarkan budi dari grup praktik.',()=>!!groups.praktik&&!groups.praktik.m.includes('budi')],
-['Ganti nama grup praktik menjadi praktikum.',()=>!!groups.praktikum],
-['Hapus grup lab.',()=>!groups.lab],
-['Hapus user andi beserta home dengan userdel.',()=>!users.andi&&!ex('/home/andi')],
-['Hapus user budi beserta home dengan deluser.',()=>!users.budi&&!ex('/home/budi')]]],
-['Pipa dan redirect',[
-['Simpan kata halo ke file pipa.txt dengan echo.',()=>isi('pipa.txt')=='halo'],
-['Tambahkan satu baris lagi ke pipa.txt tanpa menimpa.',()=>isi('pipa.txt').split('\n').length>=2],
-['Tampilkan isi pipa.txt dengan nomor baris.',()=>R(/^cat\b.*-n.*pipa/)],
-['Tambahkan hasil date ke file log.txt.',()=>R(/^date\s*>>\s*\S*log\.txt/)&&!!fil(M+'log.txt')],
-['Saring daftar isi /etc yang memuat kata host.',()=>R(/^ls\b.*\/etc.*\|\s*grep\b.*host/)],
-['Hitung jumlah baris /etc/passwd memakai pipa.',()=>R(/passwd.*\|\s*wc\s+-l/)],
-['Tampilkan 3 baris pertama /etc/passwd.',()=>R(/^head\b(?=.*3)(?=.*passwd)/)],
-['Tampilkan 2 baris terakhir /etc/passwd.',()=>R(/^tail\b(?=.*2)(?=.*passwd)/)]]],
-['Editor, proses, sistem, dan jaringan',[
-['Buat catatan.txt di home dengan editor nano, isi bebas, lalu simpan.',()=>!!isi('catatan.txt')&&R(/^nano\b/)],
-['Baca /etc/hosts halaman demi halaman, lalu keluar.',()=>ev.has('less')],
-['Tampilkan nama komputer.',()=>R(/^hostname$/)],
-['Tampilkan informasi kernel lengkap.',()=>R(/^uname\s+-a/)],
+const MS=[
+ ['Lihat Anda sedang berada di folder mana.',()=>H(/^pwd\b/)],
+ ['Tampilkan isi folder saat ini secara detail, termasuk file tersembunyi.',()=>H(/^ls\b(?=.*\s-\w*l)(?=.*\s-\w*a)/)],
+ ['Buat folder bernama praktikum di home, lalu masuk ke dalamnya.',()=>pathStr(cwd)==P0.slice(0,-1)],
+ ['Buat file kosong bernama catatan.txt di folder ini.',()=>!!fil(P0+'catatan.txt')],
+ ['Isi catatan.txt dengan editor teks: tulis minimal 3 baris, salah satunya memuat kata Linux, lalu simpan.',()=>{const n=fil(P0+'catatan.txt');return n&&n.d.split('\n').filter(Boolean).length>=3&&/linux/i.test(n.d)}],
+ ['Tampilkan hanya 2 baris pertama catatan.txt.',()=>H(/^head\b(?=.*catatan)(?=.*(-n\s*2\b|-2\b))/)],
+ ['Tampilkan hanya 2 baris terakhir catatan.txt.',()=>H(/^tail\b(?=.*catatan)(?=.*(-n\s*2\b|-2\b))/)],
+ ['Cari baris yang memuat kata linux di catatan.txt, tanpa membedakan huruf besar dan kecil.',()=>H(/^grep\b(?=.*\s-\w*i)(?=.*catatan)/)],
+ ['Salin catatan.txt menjadi cadangan.txt.',()=>!!fil(P0+'cadangan.txt')],
+ ['Ganti nama cadangan.txt menjadi backup.txt.',()=>!!fil(P0+'backup.txt')&&!ex(P0+'cadangan.txt')],
+ ['Hapus backup.txt.',()=>!ex(P0+'backup.txt')],
+ ['Baca file /etc/hosts halaman demi halaman, lalu keluar dari pembaca.',()=>ev.has('less')&&H(/^less\s+\/etc\/hosts/)],
+ ['Ubah izin catatan.txt: pemilik boleh baca, tulis, dan eksekusi; pihak lain hanya boleh membaca.',()=>{const n=fil(P0+'catatan.txt');return n&&n.m=='744'}],
+ ['Pindah menjadi root. Sandi root: 000.',()=>ev.has('su')&&user=='root'],
+ ['Ganti kata sandi user siswa (boleh diisi 1 lagi).',()=>ev.has('passwd')],
+ ['Kembali menjadi user siswa.',()=>user=='siswa'&&ev.has('exit')],
+ ['Jadikan root pemilik catatan.txt, tanpa berpindah user. Sandi siswa: yang sedang berlaku.',()=>{const n=fil(P0+'catatan.txt');return ev.has('sudo')&&n&&n.o=='root'}],
+ ['Buat user baru bernama budi lengkap dengan folder home dan kata sandinya (pakai sudo).',()=>!!users.budi&&!!ex('/home/budi')&&pw.budi!=null],
+ ['Buat grup baru bernama praktik.',()=>!!groups.praktik],
+ ['Masukkan budi ke grup praktik tanpa melepas grup lainnya.',()=>!!groups.praktik&&groups.praktik.m.includes('budi')],
+ ['Ubah grup pemilik catatan.txt menjadi praktik.',()=>{const n=fil(P0+'catatan.txt');return !!n&&n.g=='praktik'}],
+ ['Hapus user budi beserta folder home-nya.',()=>!users.budi&&!ex('/home/budi')],
  ['Tampilkan semua proses yang berjalan beserta pemiliknya.',()=>H(/^ps\s+aux/)],
  ['Buka monitor proses (top atau htop), lalu keluar dengan q.',()=>ev.has('top')],
  ['Hentikan proses python3 tugas.py.',()=>ev.has('kill-py')],
@@ -722,22 +596,7 @@ const SET=[['User, root, dan grup',[
  ['Mulai ulang layanan nginx.',()=>ev.has('restart-nginx')],
  ['Lihat riwayat perintah yang sudah diketik.',()=>H(/^history\b/)],
  ['Bersihkan layar.',()=>H(/^clear\b/)],
- ['Matikan ulang sistem (reboot).',()=>ev.has('reboot')]]],
-['DNS dengan BIND9',[
-['Perbarui daftar paket (sudo apt update).',()=>R(/apt(-get)?\s+update/)],
-['Instal bind9 dan dnsutils.',()=>!!svc.named],
-['Lihat isi folder /etc/bind.',()=>H(/^ls\b.*\/etc\/bind/)],
-['Di named.conf.local, buat zona master tkj.sch.id dengan file /etc/bind/db.tkj.',()=>parseConf().z['tkj.sch.id']=='/etc/bind/db.tkj'],
-['Salin db.local ke db.tkj, lalu isi: NS ns1.tkj.sch.id. serta record A untuk ns1 dan www ke IP terminal.',()=>{const r=parseZone('/etc/bind/db.tkj','tkj.sch.id');return !r.e.length&&['ns1','www'].every(h=>r.rr.some(x=>x.name==h+'.tkj.sch.id'&&x.ty=='A'&&x.v==net.ip))}],
-['Tambahkan zona reverse 1.168.192.in-addr.arpa dengan file /etc/bind/db.192.',()=>parseConf().z['1.168.192.in-addr.arpa']=='/etc/bind/db.192'],
-['Salin db.127 ke db.192, lalu buat PTR 10 ke www.tkj.sch.id. (NS: ns1.tkj.sch.id.)',()=>{const r=parseZone('/etc/bind/db.192','1.168.192.in-addr.arpa');return !r.e.length&&r.rr.some(x=>x.ty=='PTR'&&x.name=='10.1.168.192.in-addr.arpa'&&x.v=='www.tkj.sch.id')}],
-['Periksa konfigurasi dengan named-checkconf.',()=>R(/named-checkconf/)&&!parseConf().e.length],
-['Periksa zona: named-checkzone tkj.sch.id /etc/bind/db.tkj',()=>ev.has('zona-ok')],
-['Mulai ulang bind9.',()=>R(/(restart\s+(bind9|named))|(service\s+(bind9|named)\s+restart)/)&&svc.named.active],
-['Arahkan nameserver di /etc/resolv.conf ke IP terminal.',()=>nsIP()==net.ip],
-['Uji nslookup www.tkj.sch.id.',()=>ev.has('ns-ok')],
-['Uji nslookup 192.168.1.10.',()=>ev.has('ptr-ok')]]]];
-let MS=SET[0][1],aktif=0;const tamat=new Set();
+ ['Matikan ulang sistem (reboot).',()=>ev.has('reboot')]];
 /* penjelasan perintah: [nama, fungsi, opsi, contoh] */
 const CMD=[
 ['Navigasi dan file',[
@@ -799,14 +658,21 @@ const CMD=[
 ['service','Cara lama mengelola layanan: service nama aksi.','','sudo service ssh status']]],
 ['Bantuan',[
 ['help','Menampilkan bantuan singkat.','','help'],
-['apt','Memperbarui daftar paket dan memasang program (pakai sudo).','update · install','sudo apt install bind9 dnsutils'],
-['nslookup','Mencari IP dari nama domain, atau sebaliknya.','','nslookup www.tkj.sch.id'],
-['named-checkconf','Memeriksa penulisan konfigurasi BIND.','','named-checkconf'],
-['named-checkzone','Memeriksa file zona.','nama-zona file','named-checkzone tkj.sch.id /etc/bind/db.tkj'],
-['misi_latihan_1','Mulai latihan per materi (angka 1 sampai 7). Simulasi direset.','','misi_latihan_1'],
+['misi--latihan','Mulai mode misi latihan. Simulasi direset.','','misi--latihan'],
 ['misi--keluar','Menghentikan mode misi.','','misi--keluar']]]];
 document.getElementById('cmds').innerHTML=CMD.map(([t,L])=>`<h3>${esc(t)}</h3><div class="cg">`+L.map(c=>`<div class="cc"><span class="cn">${esc(c[0])}</span><p>${esc(c[1])}</p>${c[2]?`<p class="op">${esc(c[2])}</p>`:''}<code>${esc(c[3])}</code></div>`).join('')+'</div>').join('');
 function render(){
- document.getElementById('misi').innerHTML=SET.map(([t,L],k)=>`<li><span class="k">${tamat.has(k+1)?'✓':mission&&aktif==k+1?'▸':'○'}</span><span><code>misi_latihan_${k+1}</code> ${esc(t)} (${L.length} soal)</span></li>`).join('');
- const mb=document.getElementById('mbar');mb.hidden=!mission;if(mission)mb.textContent=mi>=MS.length?`Latihan ${aktif} selesai! Ketik ${aktif<SET.length?'misi_latihan_'+(aktif+1):'misi--keluar'}.`:`Latihan ${aktif}, soal ${mi+1}/${MS.length}: ${MS[mi][0]}`}
-function check(){if(mission){while(mi<MS.length&&MS[mi][1]()){mi++;msx=hist.length;ev.clear()}if(mi>=MS.length)tamat.add(aktif);rende
+ document.getElementById('misi').innerHTML=MS.map((m,i)=>{const s=mission?(i<mi?'ok':i==mi?'cur':''):'';return `<li class="${s}"><span class="k">${s=='ok'?'✓':s=='cur'?'▸':'○'}</span><span>${esc(m[0])}</span></li>`}).join('');
+ const mb=document.getElementById('mbar');mb.hidden=!mission;mb.textContent=mi>=MS.length?'Semua misi selesai! Ketik misi--keluar untuk berhenti.':`Misi ${mi+1}/${MS.length}: ${MS[mi][0]}`}
+function check(){if(mission){while(mi<MS.length&&MS[mi][1]())mi++;render()}}
+function init(){initState();hist=[];hcut=0;hi=0;mission=false;mi=0;msx=0;busy=false;keyH=null;askCb=null;ctrlOn=false;IN.type='text';IN.value='';document.querySelector('[data-k=Ctrl]').classList.remove('on');OUT.innerHTML='';view('sh');print('<span class="dim">Selamat datang di Terminal TKJ. Penjelasan perintah ada di menu Penjelasan. Ketik <b>misi--latihan</b> untuk mulai latihan.</span>');setPS();render()}
+/* menu */
+function route(){const t=location.hash=='#terminal';document.getElementById('p-penjelasan').hidden=t;document.getElementById('p-terminal').hidden=!t;
+ const a=document.getElementById('t-p'),b=document.getElementById('t-t');a.classList.toggle('cur',!t);b.classList.toggle('cur',t);a.setAttribute('aria-current',t?'false':'page');b.setAttribute('aria-current',t?'page':'false');
+ window.scrollTo(0,0);if(t){IN.focus();TERM.scrollTop=TERM.scrollHeight}}
+addEventListener('hashchange',route);
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)document.getElementById(b.dataset.s).scrollIntoView({behavior:'smooth',block:'start'})});
+init();route();
+</script>
+</body>
+</html>
