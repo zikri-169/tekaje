@@ -1069,5 +1069,10 @@ const cmd1=cmd;cmd=function(line){const out=cmd1(line),c=line.trim().split(/\s+/
  if(c=='ping'&&/Received = 4/.test(out))ev.add('pc-ping');if(c=='nslookup'&&/Server:/.test(out)&&!/can't find/.test(out))ev.add('pc-ns');setTimeout(()=>check());return out};
 $('ok').addEventListener('click',()=>check());
 </script>
+<script>
+const nanoTab=()=>{TA.setRangeText('\t',TA.selectionStart,TA.selectionEnd,'end');TA.dispatchEvent(new Event('input'));TA.focus()};
+TA.addEventListener('keydown',e=>{if(e.key=='Tab'&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){e.preventDefault();nanoTab()}});
+KS.addEventListener('click',e=>{if(!ED.hidden&&e.target.closest('[data-k=Tab]')){e.stopImmediatePropagation();nanoTab()}},true);
+</script>
 </body>
 </html>
