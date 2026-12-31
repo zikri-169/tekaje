@@ -63,16 +63,32 @@ details.sec{padding:0 20px}details.sec[open]{padding-bottom:18px}
 .sec summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .sec pre{overflow-x:auto;font-size:.82rem;border:1px solid var(--line);border-radius:8px;padding:10px}
 .sub{border-top:1px solid var(--line)}.sec .sub summary{padding:8px 0}.sec .sub h3{flex:1;margin:0}.sub[open]{padding-bottom:8px}
+.win{background:linear-gradient(160deg,#0a5fb4,#2b9ad6);color:#111;border-radius:10px;height:min(76vh,620px);min-height:440px;position:relative;overflow:hidden}
+.wd{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px}.wd button{width:92px;background:none;border:0;color:#fff;font:13px system-ui;cursor:pointer;padding:6px}.wd b{display:block;font-size:30px}
+.wn{position:absolute;inset:8px 8px 44px;background:#f3f3f3;border-radius:8px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 24px #0006}
+.wn header{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 4px 12px;background:#e4e4e4;font-weight:600}.wn header button{border:0;background:none;color:#111;min-width:40px;min-height:32px;cursor:pointer}
+#w-cmd{background:#0c0c0c;color:#ddd}#co{flex:1;overflow:auto;white-space:pre-wrap;padding:8px}.cl{display:flex;padding:8px}#ci{flex:1;min-width:0;background:none;border:0;color:inherit;font:inherit}
+.bar{display:flex;gap:6px;padding:8px}.bar input{flex:1;min-width:0}.win input:not([type=radio]){font:14px system-ui;padding:6px 10px;border:1px solid #bbb;border-radius:6px;background:#fff;color:#111}#ci{border:0!important;background:none!important;color:#ddd!important}
+#pgw{flex:1;background:#fff;overflow:auto}#pgw iframe{width:100%;height:100%;border:0}#pgw div{padding:24px}
+.cpf{padding:12px 16px;overflow:auto;display:flex;flex-direction:column;gap:8px;font-size:.9rem}.cpf label:nth-child(n+3){display:flex;flex-direction:column}.cpf input:disabled{opacity:.5}.win #ok,.win #go{background:#0067c0;color:#fff;border:0;border-radius:6px;padding:8px 18px;cursor:pointer}
+.win footer{position:absolute;bottom:0;left:0;right:0;height:36px;background:#eef3f9;display:flex;justify-content:space-between;align-items:center;padding:0 12px;font-size:.82rem}
+.wd{flex-wrap:wrap;height:calc(100% - 36px);align-content:flex-start}
+#pterm{flex:1;overflow:auto;background:#000;color:#ddd;padding:8px}#pterm label{display:flex}#pterm #pi{flex:1;min-width:0;border:0;background:none;color:#ddd;font:inherit;padding:0 4px}
+.win #po{background:#0067c0;color:#fff;border:0;border-radius:6px;padding:8px 14px}
+#rb{flex:1;min-height:0;display:flex;flex-direction:column;background:#0f131a}#rb .term,#rb #ed{flex:1;height:auto;min-height:0;border-radius:0}#rb .keys{margin:4px;color:#111}
+#ed .ef{flex-wrap:wrap;gap:4px}#ed .ef button{font-size:.75rem;padding:4px 6px}#ed .es{white-space:pre-wrap}#eq{font:inherit;background:#000;color:#fff;border:1px solid #666;max-width:100%}
+#mb2{position:absolute;right:8px;top:8px;max-width:min(55%,320px);margin:0;padding:8px 10px;background:#fff;color:#111;border-radius:6px;font-size:.8rem}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top"><h1>Terminal Linux Simulator</h1>
+<p style="margin:4px 0;font-size:.85rem">Sandi awal: <b>root</b> = <code>000</code> &nbsp;|&nbsp; <b>siswa</b> = <code>1</code></p>
 <p>Belajar Linux langsung di browser. Semua file dan sistem hanya simulasi, jadi aman dicoba.</p>
-<nav class="tabs" aria-label="Menu utama"><a href="#penjelasan" id="t-p">Penjelasan</a><a href="#terminal" id="t-t">Terminal</a></nav></header>
+<nav class="tabs" aria-label="Menu utama"><a href="#penjelasan" id="t-p">Penjelasan</a><a href="#terminal" id="t-t">Terminal</a><a href="#desktop" id="t-d">Desktop</a></nav></header>
 
 <main id="p-penjelasan">
-<div class="chips" id="chips"><button class="chip" data-s="s-user">User dan root</button><button class="chip" data-s="s-folder">Struktur folder</button><button class="chip" data-s="s-izin">Hak akses</button><button class="chip" data-s="s-akun">Akun dan grup</button><button class="chip" data-s="s-pipa">Pipa dan redirect</button><button class="chip" data-s="s-cmd">Semua perintah</button><button class="chip" data-s="s-file">File penting</button><button class="chip" data-s="s-dns">DNS dan BIND9</button><button class="chip" data-s="s-misi">Misi latihan</button><button class="chip" data-s="s-aman">Peringatan</button></div>
+<div class="chips" id="chips"><button class="chip" data-s="s-user">User dan root</button><button class="chip" data-s="s-folder">Struktur folder</button><button class="chip" data-s="s-izin">Hak akses</button><button class="chip" data-s="s-akun">Akun dan grup</button><button class="chip" data-s="s-pipa">Pipa dan redirect</button><button class="chip" data-s="s-cmd">Semua perintah</button><button class="chip" data-s="s-file">File penting</button><button class="chip" data-s="s-dns">DNS dan BIND9</button><button class="chip" data-s="s-ssh">SSH</button><button class="chip" data-s="s-web">Apache2</button><button class="chip" data-s="s-misi">Misi latihan</button><button class="chip" data-s="s-aman">Peringatan</button></div>
 
 <details class="sec" id="s-user"><summary><h2>1. User biasa, root, dan grup</h2></summary>
 <p>Linux adalah sistem multi-pengguna. Setiap orang atau layanan memakai akun sendiri. Setiap akun punya <b>UID</b> (nomor unik) dan hak akses berbeda.</p>
@@ -231,15 +247,60 @@ sudo systemctl restart bind9</pre><p><b>6. Arahkan klien ke server DNS kita</b> 
 nslookup 192.168.1.10</pre>
 <h3>Kalau gagal, cek ini</h3><ul><li><b>timed out:</b> nameserver di resolv.conf tidak sama dengan IP terminal.</li><li><b>connection refused:</b> bind9 belum terpasang atau tidak aktif.</li><li><b>NXDOMAIN:</b> nama tidak ada di zona, atau bind9 belum di-restart setelah diubah.</li><li><b>Job for named.service failed:</b> ada salah tulis. Jalankan named-checkconf dan named-checkzone, periksa titik koma, kurung, dan titik di akhir nama.</li></ul>
 </details>
-<details class="sec" id="s-misi"><summary><h2>9. Misi latihan</h2></summary>
-<p>Buka menu <b>Terminal</b>, lalu ketik <code>misi_latihan_1</code> sampai <code>misi_latihan_7</code> sesuai materi. Soal aktif tampil di atas terminal, dan latihan yang selesai diberi centang. Ketik <code>misi--keluar</code> untuk berhenti.</p>
+<details class="sec" id="s-ssh"><summary><h2>9. SSH (remote server)</h2></summary>
+<p><b>SSH</b> (Secure Shell) adalah cara mengendalikan komputer lain lewat jaringan. Semua data, termasuk sandi, dienkripsi. Server menjalankan layanan <code>ssh</code> (port 22), klien memakai program seperti PuTTY.</p>
+<h3>1. Atur IP terminal</h3><p>Buka <code>sudo nano /etc/network/interfaces</code>. Bawaannya <code>iface eth0 inet dhcp</code>. Ganti bagian eth0 menjadi:</p><pre>auto eth0
+allow-hotplug eth0
+iface eth0 inet static
+    address 192.168.1.10
+    netmask 255.255.255.0
+    gateway 192.168.1.1</pre><pre>sudo systemctl restart networking
+ip a</pre>
+<h3>2. Instal server SSH</h3><pre>sudo apt update
+sudo apt install openssh-server
+systemctl status ssh</pre>
+<h3>3. File penting di /etc/ssh</h3><ul><li><code>sshd_config</code>: pengaturan server.</li><li><code>ssh_config</code>: pengaturan klien.</li><li><code>ssh_host_*_key</code>: kunci identitas server (rahasia). File <code>.pub</code> adalah kunci publiknya.</li></ul>
+<h3>4. Konfigurasi</h3><p>Buka <code>sudo nano /etc/ssh/sshd_config</code>. Hapus tanda <code>#</code> lalu ubah nilainya:</p><pre>Port 2222
+PermitRootLogin yes
+PasswordAuthentication yes</pre><pre>sudo sshd -t
+sudo systemctl restart ssh</pre><p>Login root dengan sandi sebaiknya hanya untuk latihan.</p>
+<h3>5. Uji dengan PuTTY</h3><p>Di Desktop, samakan jaringan (misalnya 192.168.1.20), buka PuTTY, isi IP server dan port, lalu Open. Bisa juga lewat Command Prompt: <code>ssh siswa@192.168.1.10</code> atau <code>ssh -p 2222 root@192.168.1.10</code>. Setelah masuk, semua perubahan langsung terjadi di server. Ketik <code>exit</code> untuk keluar.</p></details>
+<details class="sec" id="s-web"><summary><h2>10. Web server (Apache2)</h2></summary>
+<p><b>Web server</b> adalah program yang menunggu permintaan dari browser lalu mengirim halaman web. <b>Apache2</b> adalah web server yang banyak dipakai di Debian. Ia memakai <b>port 80</b> untuk HTTP.</p>
+<p>Alurnya: browser di Desktop meminta alamat, DNS (BIND9) menerjemahkan domain menjadi IP, lalu Apache2 di server mengirim <code>index.html</code>.</p>
+<h3>1. Persiapan IP</h3><p>Atur <code>eth0</code> ke <code>192.168.1.10</code> (lihat materi 9 langkah 1).</p>
+<h3>2. Instalasi</h3><pre>sudo apt update
+sudo apt install apache2
+systemctl status apache2</pre>
+<h3>3. File dan folder penting</h3><ul><li><code>/var/www/html/index.html</code>: halaman yang ditampilkan.</li><li><code>/etc/apache2/sites-available/000-default.conf</code>: pengaturan situs bawaan.</li><li><code>DocumentRoot</code>: folder asal halaman web.</li></ul>
+<h3>4. Mengubah halaman</h3><pre>sudo nano /var/www/html/index.html</pre><pre>&lt;h1&gt;Selamat datang di TKJ&lt;/h1&gt;</pre><p>Simpan, lalu muat ulang di Chrome.</p>
+<h3>5. Memakai folder sendiri</h3><pre>sudo mkdir /var/www/tkj
+sudo nano /var/www/tkj/index.html
+sudo nano /etc/apache2/sites-available/000-default.conf</pre><p>Ubah barisnya menjadi <code>DocumentRoot /var/www/tkj</code>, lalu:</p><pre>sudo apache2ctl configtest
+sudo systemctl restart apache2</pre>
+<h3>6. Uji dari Desktop</h3><p>Di Control Panel, isi IP <code>192.168.1.20</code> dan mask <code>255.255.255.0</code>. Buka Chrome, ketik <code>192.168.1.10</code>. Untuk membuka lewat domain, selesaikan materi 8 (BIND9) dan isi DNS Desktop dengan IP server.</p>
+<h3>7. Jika gagal</h3><ul><li><code>ERR_CONNECTION_TIMED_OUT</code>: IP belum sejaringan.</li><li><code>ERR_CONNECTION_REFUSED</code>: apache2 belum terpasang atau tidak aktif.</li><li><code>DNS_PROBE_FINISHED_NXDOMAIN</code>: DNS atau zona salah.</li></ul></details>
+<details class="sec" id="s-misi"><summary><h2>11. Misi latihan</h2></summary>
+<p>Buka menu <b>Terminal</b>, lalu ketik <code>misi_latihan_1</code> sampai <code>misi_latihan_9</code> sesuai materi. Soal aktif tampil di atas terminal, dan latihan yang selesai diberi centang. Ketik <code>misi--keluar</code> untuk berhenti.</p>
 <ol class="ms" id="misi"></ol></details>
 
-<details class="sec" id="s-aman"><summary><h2>10. Peringatan dan catatan</h2></summary>
+<details class="sec" id="s-aman"><summary><h2>12. Peringatan dan catatan</h2></summary>
 <div class="card warn"><h3>Perintah berbahaya</h3><p>Beberapa perintah tidak boleh dijalankan sembarangan karena pada Linux sungguhan dapat merusak data atau sistem:</p><ul><li><code>rm -rf /</code> menghapus seluruh isi sistem. Di simulator ini diblokir.</li><li><code>chmod -R 777 /</code> membuka izin seluruh file dan berisiko bagi keamanan.</li><li><code>dd</code> dan <code>mkfs</code> dapat menimpa atau memformat disk (tidak tersedia di simulator).</li><li><code>userdel -r</code> dan <code>rm -r</code> menghapus tanpa tempat sampah.</li></ul><p>Jangan menjalankan perintah tersebut di komputer atau server sungguhan. Jika simulasi bermasalah, tekan tombol Reset di menu Terminal.</p></div>
 <div class="card"><h3>Catatan</h3><p>Simulator ini hanya memuat perintah dasar (basic), sehingga tidak tersedia perintah yang lebih mendalam. Perintah yang disediakan masih kurang lengkap, dan kami memohon maaf atas keterbatasan tersebut.</p><p>Masukan dan saran dapat disampaikan melalui nomor <b>+62 877-7596-0749</b>.</p></div></details>
 </main>
 
+<main id="p-desktop" hidden><div class="win">
+<p id="mb2" role="status" hidden></p><div class="wd"><button data-a="cmd"><b>&gt;_</b>Command Prompt</button><button data-a="web"><b>🌐</b>Chrome</button><button data-a="cp"><b>⚙️</b>Control Panel</button><button data-a="pt"><b>🖥️</b>PuTTY</button></div>
+<section id="w-cmd" class="wn" hidden><header>Command Prompt<button data-x aria-label="Tutup">✕</button></header><div id="co" class="mono">Ketik help untuk daftar perintah.
+</div><label class="mono cl">C:\&gt;<input id="ci" autocomplete="off" autocapitalize="off" spellcheck="false"></label></section>
+<section id="w-web" class="wn" hidden><header>Chrome<button data-x aria-label="Tutup">✕</button></header><div class="bar"><input id="url" placeholder="IP atau domain, mis. 192.168.1.10" autocapitalize="off"><button id="go">Buka</button></div><div id="pgw"></div></section>
+<section id="w-pt" class="wn" hidden><header>PuTTY<button data-x aria-label="Tutup">✕</button></header><div class="bar"><input id="ph" placeholder="Host Name (IP)" autocapitalize="off"><input id="pp" value="22" aria-label="Port" inputmode="numeric" style="flex:0 0 70px"><button id="po">Open</button></div><div id="pterm" class="mono"><div id="po-out"></div><label><span id="pl"></span><input id="pi" autocomplete="off" autocapitalize="off" spellcheck="false" disabled></label></div></section>
+<section id="w-rem" class="wn" hidden><header><span id="rt">SSH</span><button id="rx" aria-label="Putuskan">✕</button></header><div id="rb"></div></section>
+<section id="w-cp" class="wn" hidden><header>Control Panel: IPv4<button data-x aria-label="Tutup">✕</button></header><div class="cpf">
+<label><input type="radio" name="m" value="dhcp"> Obtain an IP address automatically (DHCP)</label><label><input type="radio" name="m" value="static" checked> Use the following IP address</label>
+<label>IP address<input id="f-ip" value="192.168.1.20"></label><label>Subnet mask<input id="f-mask" value="255.255.255.0"></label><label>Default gateway<input id="f-gw" value="192.168.1.1"></label>
+<label>DNS server (isi IP terminal untuk uji BIND9)<input id="f-dns" value="192.168.1.10"></label><button id="ok">OK</button><p id="msg" role="status"></p></div></section>
+<footer><span>⊞</span><span id="tray"></span></footer></div></main>
 <main id="p-terminal" hidden>
 <div id="mbar" class="mbar" hidden></div>
 <div class="term mono" id="term"><div id="out"></div><div id="pg" hidden></div><div class="row"><span class="ps" id="ps"></span><input id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Ketik perintah"></div></div>
@@ -256,8 +317,8 @@ const NE='Tidak ada berkas atau direktori',PD='Izin ditolak';
 const NOW=new Date(2026,11,20,10,0).getTime(),SH=1180;
 const mk=(t,x,m,o,g)=>t=='d'?{t,c:x,m,o,g:g||o,mt:NOW}:{t,d:x,m,o,g:g||o,mt:NOW};
 const D=(c,m='755',o='root',g)=>mk('d',c,m,o,g),F=(d,m='644',o='root',g)=>mk('f',d,m,o,g);
-const IFACE='# Konfigurasi jaringan\nauto lo\niface lo inet loopback\n\nauto eth0\niface eth0 inet static\n    address 192.168.1.10\n    netmask 255.255.255.0\n    gateway 192.168.1.1\n';
-const SYSLOG='Dec 20 08:00:01 tkj-lab systemd[1]: Started cron.service.\nDec 20 08:00:03 tkj-lab sshd[412]: Server listening on 0.0.0.0 port 22.\nDec 20 08:00:05 tkj-lab nginx[701]: nginx started.\nDec 20 08:12:44 tkj-lab sshd[1090]: Failed password for invalid user admin\nDec 20 08:12:51 tkj-lab sshd[1090]: Failed password for invalid user admin\nDec 20 08:30:10 tkj-lab systemd[1]: networking.service: ifup eth0 OK\nDec 20 09:02:33 tkj-lab kernel: eth0: link up 1000Mbps\nDec 20 09:45:00 tkj-lab CRON[1301]: (root) CMD (apt update)\n';
+const IFACE='# This file describes the network interfaces available on your system\n# and how to activate them. For more information, see interfaces(5).\n\nsource /etc/network/interfaces.d/*\n\n# The loopback network interface\nauto lo\niface lo inet loopback\n\n# The primary network interface\nauto eth0\nallow-hotplug eth0\niface eth0 inet dhcp\n';
+const SYSLOG='Dec 20 08:00:01 tkj-lab systemd[1]: Started cron.service.\nDec 20 08:12:44 tkj-lab sshd[1090]: Failed password for invalid user admin\nDec 20 08:12:51 tkj-lab sshd[1090]: Failed password for invalid user admin\nDec 20 08:30:10 tkj-lab systemd[1]: networking.service: ifup eth0 OK\nDec 20 09:02:33 tkj-lab kernel: eth0: link up 1000Mbps\nDec 20 09:45:00 tkj-lab CRON[1301]: (root) CMD (apt update)\n';
 const mkfs=()=>D({
  home:D({siswa:D({Documents:D({'laporan.txt':F('Laporan praktikum jaringan\nRouter, switch, dan kabel UTP\n','644','siswa')},'755','siswa'),Downloads:D({},'755','siswa'),'tugas.txt':F('Belajar Linux hari ini\nBelajar jaringan\nBelajar Linux lagi\n','644','siswa'),'tugas.py':F('print("halo dari tugas.py")\n','644','siswa'),'.bashrc':F('# konfigurasi bash\nalias ll="ls -l"\n','644','siswa')},'755','siswa')}),
  root:D({'catatan-admin.txt':F('Catatan rahasia administrator\n','600')},'700'),
@@ -322,15 +383,16 @@ const applyNet=()=>{net=parseNet(g('/etc/network/interfaces').d)};
 const sameNet=ip=>net.up&&((toInt(ip)&mInt(net.cidr))>>>0)===((toInt(net.ip)&mInt(net.cidr))>>>0);
 /* proses & layanan */
 const P=(pid,u,cpu,mem,cmd,x={})=>({pid,user:u,cpu,mem,cmd,vsz:Math.round(mem*40000+8000),rss:Math.round(mem*20000+2000),tty:'?',stat:'Ss',...x});
-const mkSvc=()=>({ssh:{d:'OpenBSD Secure Shell server',active:true,enabled:true},nginx:{d:'A high performance web server and a reverse proxy server',active:true,enabled:true},cron:{d:'Regular background program processing daemon',active:true,enabled:true},networking:{d:'Raise network interfaces',active:true,enabled:true}});
+const mkSvc=()=>({cron:{d:'Regular background program processing daemon',active:true,enabled:true},networking:{d:'Raise network interfaces',active:true,enabled:true}});
 function spawn(n){if(n=='ssh')procs.push(P(np++,'root',0,.3,'sshd: /usr/sbin/sshd -D [listener]',{svc:'ssh'}));
  if(n=='nginx'){procs.push(P(np++,'root',0,.4,'nginx: master process /usr/sbin/nginx',{svc:'nginx'}),P(np++,'www-data',.1,.5,'nginx: worker process',{svc:'nginx',stat:'S'}))}
  if(n=='named')procs.push(P(np++,'bind',0,.8,'/usr/sbin/named -f -u bind',{svc:'named'}));
+ if(n=='apache2')procs.push(P(np++,'root',0,.6,'/usr/sbin/apache2 -k start',{svc:'apache2'}));
  if(n=='cron')procs.push(P(np++,'root',0,.1,'/usr/sbin/cron -f',{svc:'cron'}))}
 function resetProcs(py){np=2200;procs=[P(1,'root',.1,.6,'/sbin/init'),P(SH,'siswa',0,.2,'-bash',{tty:'pts/0'})];if(py)procs.push(P(1342,'siswa',2.5,1.1,'python3 tugas.py',{tty:'pts/0',stat:'S'}));for(const k in svc)if(svc[k].active)spawn(k)}
 function initState(){users={root:{uid:0,gid:0,c:'root',home:'/root',sh:'/bin/bash'},'www-data':{uid:33,gid:33,c:'www-data',home:'/var/www',sh:'/usr/sbin/nologin'},siswa:{uid:1000,gid:1000,c:'Siswa TKJ',home:'/home/siswa',sh:'/bin/bash'}};
  groups={root:{gid:0,m:[]},adm:{gid:4,m:[]},sudo:{gid:27,m:['siswa']},'www-data':{gid:33,m:[]},users:{gid:100,m:['siswa']},siswa:{gid:1000,m:[]}};
- root=mkfs();sync();pw={root:'000',siswa:'1'};user='siswa';stack=[];sudoOk=false;eff=null;cwd=[...homeOf('siswa')];host='tkj-lab';svc=mkSvc();applyNet();resetProcs(true);ev=new Set()}
+ root=mkfs();sync();pw={root:'000',siswa:'1'};user='siswa';stack=[];sudoOk=false;eff=null;cwd=[...homeOf('siswa')];host='tkj-lab';svc=mkSvc();net={up:false};g('/etc/network').c['interfaces.d']=D({});resetProcs(true);ev=new Set()}
 /* input khusus */
 function ask(label,secret){return new Promise(r=>{askCb=r;askLab=label;document.getElementById('ps').textContent=label;IN.type=secret?'password':'text';IN.value='';IN.focus()})}
 function pager(L,name){return new Promise(r=>{let top=0;view('pg');const rows=Math.max(5,Math.floor((TERM.clientHeight-30)/22)-1),mx=Math.max(0,L.length-rows);
@@ -347,10 +409,36 @@ function editor(p,txt,st){return new Promise(r=>{let mod=false,asking=false;cons
   const v=TA.value+(TA.value&&!TA.value.endsWith('\n')?'\n':'');if(n){n.d=v;n.mt=Date.now()}else x.dir.c[x.name]=F(v,'644',who(),grp(who()));
   mod=false;setSt(`[ Tertulis ${v.split('\n').length-1} baris ]`);return true};
  const exit=()=>{if(!mod)quit();else{asking=true;setSt('Simpan perubahan? Tekan Y = simpan, N = buang, Esc = batal')}};
- TA.oninput=()=>mod=true;document.getElementById('eo').onclick=()=>{save();TA.focus()};document.getElementById('ex').onclick=exit;
- TA.onkeydown=e=>{const k=e.key.toLowerCase();
+ let cut='',lastCut=false,ans=null,find='';
+ const OK=/^(whoami|id|groups|pwd|ls|cat|hostname|ip|uname|date|grep|head|tail|wc|echo)$/;
+ const bar=document.querySelector('#ed .ef');
+ const KEYS=[['g','Bantuan'],['x','Keluar'],['o','Simpan'],['r','Baca File'],['w','Cari'],['k','Potong'],['u','Tempel'],['j','Rapikan'],['t','Jalankan'],['\\','Ganti']];
+ bar.innerHTML=KEYS.map(([k,n])=>`<button data-n="${k}"><b>^${k.toUpperCase()}</b> ${n}</button>`).join('');
+ const ask=(label,fn)=>{setSt(label+' ');const q=document.createElement('input');q.id='eq';q.setAttribute('aria-label',label);es.appendChild(q);ans=fn;q.focus();
+  q.onkeydown=e=>{if(e.key!='Enter'&&e.key!='Escape'&&!(e.ctrlKey&&e.key=='c'))return;e.preventDefault();const f=ans,v=q.value;ans=null;setSt('[ Dibatalkan ]');TA.focus();if(e.key=='Enter')f(v)}};
+ const put=(t,a=TA.selectionStart,b=TA.selectionEnd)=>{TA.setRangeText(t,a,b,'end');mod=true};
+ const line=()=>{const v=TA.value,c=TA.selectionStart,a=v.lastIndexOf('\n',c-1)+1,n=v.indexOf('\n',c);return[a,n<0?v.length:n+1]};
+ const act={
+  g(){setSt(es.textContent.startsWith('Bantuan')?'':'Bantuan nano: ^G bantuan, ^X keluar, ^O simpan, ^R sisipkan file, ^W cari, ^K potong baris, ^U tempel, ^J rapikan paragraf, ^T sisipkan hasil perintah, ^\\ cari dan ganti semua. Jika browser memakai tombol Ctrl itu, gunakan Alt + huruf atau klik tombolnya.')},
+  x:exit,o:save,
+  r(){ask('File yang disisipkan:',f=>{const n=g(f);if(!n||n.t=='d'||!can(n,4))return setSt(`[ Tidak bisa membaca ${f} ]`);put(n.d);setSt('[ File disisipkan ]')})},
+  w(){ask(`Cari${find?' ['+find+']':''}:`,v=>{find=v||find;if(!find)return;const t=TA.value.toLowerCase(),q=find.toLowerCase();let x=t.indexOf(q,TA.selectionStart+1);if(x<0)x=t.indexOf(q);if(x<0)return setSt(`[ "${find}" tidak ditemukan ]`);TA.focus();TA.setSelectionRange(x,x+q.length);
+    TA.scrollTop=(t.slice(0,x).split('\n').length-3)*(parseFloat(getComputedStyle(TA).lineHeight)||20);setSt('')})},
+  k(){const[a,b]=line();if(a==b)return;const t=TA.value.slice(a,b);cut=lastCut?cut+t:t;put('',a,b)},
+  u(){if(cut)put(cut)},
+  j(){const v=TA.value,c=TA.selectionStart;let a=v.lastIndexOf('\n\n',c-1),b=v.indexOf('\n\n',c);a=a<0?0:a+2;b=b<0?v.replace(/\n$/,'').length:b;
+   let row='';const out=[];for(const w of v.slice(a,b).split(/\s+/).filter(Boolean)){if(row&&(row+' '+w).length>72){out.push(row);row=w}else row+=(row?' ':'')+w}
+   out.push(row);put(out.join('\n'),a,b);setSt('[ Paragraf dirapikan ]')},
+  t(){ask('Perintah yang dijalankan:',async v=>{if(!OK.test(v.trim().split(/\s+/)[0])||/[;&|>]/.test(v))return setSt('[ Hanya perintah sederhana, mis. date, whoami, ls, cat ]');
+    const old=print,buf=[];print=h=>{const d=document.createElement('div');d.innerHTML=h;buf.push(d.textContent)};try{await run(v)}finally{print=old}
+    view('ed');put(buf.join('\n')+'\n');setSt('[ Hasil perintah disisipkan ]')})},
+  '\\'(){ask('Cari yang akan diganti:',a=>{if(!a)return;ask('Ganti dengan:',b=>{const n=TA.value.split(a).length-1;if(n){TA.value=TA.value.split(a).join(b);mod=true}setSt(`[ ${n} diganti ]`)})})}};
+ const go=k=>{if(asking||ans)return;act[k]();lastCut=k=='k';if(!ans&&!ED.hidden)TA.focus()};
+ bar.onclick=e=>{const b=e.target.closest('[data-n]');if(b)go(b.dataset.n)};
+ TA.oninput=()=>mod=true;
+ TA.onkeydown=e=>{const k=e.code=='Backslash'?'\\':e.code.startsWith('Key')?e.code.slice(3).toLowerCase():e.key.toLowerCase();
   if(asking){e.preventDefault();if(k=='y'){if(save())quit();else asking=false}else if(k=='n')quit();else if(k=='escape'||(e.ctrlKey&&k=='c')){asking=false;setSt('')}return}
-  if(e.ctrlKey&&k=='o'){e.preventDefault();save()}else if(e.ctrlKey&&k=='x'){e.preventDefault();exit()}}})}
+  if((e.ctrlKey||e.altKey)&&Object.hasOwn(act,k)){e.preventDefault();go(k)}else if(!['control','alt','shift'].includes(k))lastCut=false}})}
 /* perintah */
 const C={
  help:()=>'Penjelasan semua perintah ada di menu Penjelasan. Ketik misi_latihan_1 untuk mulai latihan.\nTips: Tab melengkapi nama, panah atas/bawah memanggil riwayat, | menyambung perintah, > menyimpan ke file.',
@@ -519,10 +607,11 @@ const C={
   if(h=='localhost')ip='127.0.0.1';else if(okIP(h))ip=h;else{const l=g('/etc/hosts').d.split('\n').map(x=>x.replace(/#.*/,'').trim().split(/\s+/)).find(p=>p.slice(1).includes(h));const d=!l&&dnsA(h);if(!l&&!d)return err(`ping: ${h}: Sementara gagal melakukan resolusi nama`);ip=l?l[0]:d}
   const loop=ip.startsWith('127.')||(net.up&&ip==net.ip);
   if(!loop){const m=mInt(net.cidr||0);if(!sameNet(ip)||toInt(ip)==((toInt(net.ip)&m)>>>0)||toInt(ip)==((toInt(net.ip)|~m)>>>0))return err('ping: connect: Jaringan tidak terjangkau')}
+  if(!loop&&ip!==net.ip&&ip!==pcNet().ip)return err(`From ${net.ip} icmp_seq=1 Destination Host Unreachable`);
   const n=v.c?+v.c:Infinity,ttl=v.t?+v.t:64;print(`PING ${h} (${ip}) 56(84) bytes of data.`);
   return new Promise(rs=>{let i=0;const T=[],fin=()=>{clearInterval(id);keyH=null;const mn=Math.min(...T),mx=Math.max(...T),av=T.reduce((x,y)=>x+y,0)/T.length;
     print(`\n--- ${h} ping statistics ---\n${i} packets transmitted, ${i} received, 0% packet loss, time ${Math.max(0,i-1)*1000}ms\nrtt min/avg/max/mdev = ${mn.toFixed(3)}/${av.toFixed(3)}/${mx.toFixed(3)}/${((mx-mn)/2).toFixed(3)} ms`);
-    if(ip==net.gw&&v.c==3&&i==3)ev.add('ping-gw');rs()};
+    if(ip==pcNet().ip&&v.c==3&&i==3)ev.add('ping-pc');rs()};
    const tick=()=>{if(i>=n)return fin();i++;const t=loop?+(0.02+Math.random()*.04).toFixed(3):+(0.3+Math.random()*1.6).toFixed(3);T.push(t);print(`64 bytes from ${ip}: icmp_seq=${i} ttl=${ttl} time=${t} ms`);if(i>=n)setTimeout(fin,200)};
    const id=setInterval(tick,1000*(v.i?+v.i:1));keyH=k=>{if(k=='C-c'){if(!T.length){T.push(0)}fin()}};tick()})},
  async systemctl(a){const c=a[0],un=(a[1]||'').replace(/\.service$/,'').replace(/^bind9$/,'named');
@@ -534,7 +623,7 @@ const C={
   if(who()!='root')return err(`Failed to ${c} ${un}.service: Interactive authentication required.\nSee system logs and 'systemctl status ${un}.service' for details.`);
   const stop=()=>{procs=procs.filter(x=>x.svc!=un);s.active=false;if(un=='networking')net={up:false}},start=()=>{if(s.active)return;s.active=true;if(un=='networking')applyNet();else spawn(un)};
   if(un=='named'&&(c=='restart'||c=='reload'||(c=='start'&&!s.active))){const r=loadDns();if(r.e.length){stop();return err('Job for named.service failed.\n'+r.e.join('\n'))}s.z=r.z}
-  if(c=='start')start();else if(c=='stop')stop();else if(c=='restart'){stop();start();if(un=='nginx')ev.add('restart-nginx')}
+  if(c=='start')start();else if(c=='stop')stop();else if(c=='restart'){stop();start();if(un=='apache2')ev.add('restart-apache')}
   else if(c=='reload'){if(!s.active)return err(`Failed to reload ${un}.service: Unit ${un}.service is not active.`);if(un=='networking')applyNet()}
   else if(c=='enable'){s.enabled=true;return `Created symlink /etc/systemd/system/multi-user.target.wants/${un}.service → /lib/systemd/system/${un}.service.`}
   else{s.enabled=false;return `Removed /etc/systemd/system/multi-user.target.wants/${un}.service.`}},
@@ -630,9 +719,9 @@ const nsIP=()=>(/^\s*nameserver\s+(\S+)/m.exec(g('/etc/resolv.conf').d)||[])[1];
 const dnsA=h=>{if(!net.up||nsIP()!=net.ip||!svc.named||!svc.named.active)return;const x=lookup(h);return x.r[0]&&x.r[0].v};
 C.apt=async a=>{const k=a.filter(x=>x[0]!='-'),c=k.shift();if(!['update','install'].includes(c))return err('Penggunaan: apt update  atau  apt install bind9 dnsutils');if(!isRoot())return err('E: Izin ditolak. Gunakan sudo');if(!net.up)return err('E: Jaringan tidak aktif');
  if(c=='update'){print('Get:1 http://deb.debian.org/debian bookworm InRelease');await sl(500);return 'Reading package lists... Done'}
- const bad=k.find(x=>!/^(bind9|bind9utils|bind9-utils|dnsutils)$/.test(x));if(bad||!k.length)return err(`E: Unable to locate package ${bad||''}`);
+ const bad=k.find(x=>!/^(bind9|bind9utils|bind9-utils|dnsutils|apache2|openssh-server)$/.test(x));if(bad||!k.length)return err(`E: Unable to locate package ${bad||''}`);
  print('Reading package lists... Done\nUnpacking '+k.join(', ')+' ...');await sl(700);
- if(k.includes('bind9')&&!svc.named){g('/etc').c.bind=bindFiles();svc.named={d:'BIND Domain Name Server',active:true,enabled:true,z:{}};spawn('named')}return 'Setting up '+k.join(', ')+' ... selesai'};
+ if(k.includes('bind9')&&!svc.named){g('/etc').c.bind=bindFiles();svc.named={d:'BIND Domain Name Server',active:true,enabled:true,z:{}};spawn('named')}if(k.includes('apache2')&&!svc.apache2)addApache();if(k.includes('openssh-server')&&!svc.ssh)addSsh();return 'Setting up '+k.join(', ')+' ... selesai'};
 C['apt-get']=a=>C.apt(a);
 C['named-checkconf']=()=>{if(!svc.named)return err('named-checkconf: command not found (instal bind9 dulu)');const e=parseConf().e;if(e.length)return err(e.join('\n'))};
 C['named-checkzone']=a=>{if(!svc.named)return err('named-checkzone: command not found (instal bind9 dulu)');if(a.length<2)return err('Penggunaan: named-checkzone nama-zona file');const f=a[1],r=parseZone(f,a[0]);if(r.e.length)return err(r.e.join('\n'));ev.add('zona-ok');return `zone ${a[0]}/IN: loaded\nOK`};
@@ -717,13 +806,14 @@ const SET=[['User, root, dan grup',[
  ['Cek pemakaian memori dengan satuan yang mudah dibaca.',()=>H(/^free\b.*-\w*h/)],
  ['Lihat alamat IP komputer ini.',()=>H(/^ip\s+(a|addr|address)\b/)],
  ['Ubah IP menjadi 192.168.10.5 (netmask 255.255.255.0, gateway 192.168.10.1) lewat file konfigurasi jaringan, lalu terapkan perubahannya.',()=>net.up&&net.ip=='192.168.10.5'&&net.cidr==24&&net.gw=='192.168.10.1'],
- ['Uji koneksi ke gateway tepat 3 kali.',()=>ev.has('ping-gw')],
- ['Lihat status layanan ssh.',()=>H(/^systemctl\s+status\s+ssh/)||H(/^service\s+ssh\s+status/)],
- ['Mulai ulang layanan nginx.',()=>ev.has('restart-nginx')],
+ ['Buka menu Desktop, samakan IP-nya agar sejaringan, lalu ping IP Desktop dari terminal tepat 3 kali.',()=>ev.has('ping-pc')],
+ ['Lihat status layanan networking.',()=>H(/^systemctl\s+status\s+networking/)],
+ ['Pasang apache2 (sudo apt install apache2), lalu mulai ulang layanannya.',()=>ev.has('restart-apache')],
  ['Lihat riwayat perintah yang sudah diketik.',()=>H(/^history\b/)],
  ['Bersihkan layar.',()=>H(/^clear\b/)],
  ['Matikan ulang sistem (reboot).',()=>ev.has('reboot')]]],
 ['DNS dengan BIND9',[
+['Konfigurasi eth0 static 192.168.1.10/24 di /etc/network/interfaces, lalu sudo systemctl restart networking.',()=>net.up&&net.ip=='192.168.1.10'],
 ['Perbarui daftar paket (sudo apt update).',()=>R(/apt(-get)?\s+update/)],
 ['Instal bind9 dan dnsutils.',()=>!!svc.named],
 ['Lihat isi folder /etc/bind.',()=>H(/^ls\b.*\/etc\/bind/)],
@@ -736,7 +826,33 @@ const SET=[['User, root, dan grup',[
 ['Mulai ulang bind9.',()=>R(/(restart\s+(bind9|named))|(service\s+(bind9|named)\s+restart)/)&&svc.named.active],
 ['Arahkan nameserver di /etc/resolv.conf ke IP terminal.',()=>nsIP()==net.ip],
 ['Uji nslookup www.tkj.sch.id.',()=>ev.has('ns-ok')],
-['Uji nslookup 192.168.1.10.',()=>ev.has('ptr-ok')]]]];
+['Uji nslookup 192.168.1.10.',()=>ev.has('ptr-ok')],
+['Desktop, Control Panel: IP 192.168.1.20, mask 255.255.255.0, DNS 192.168.1.10, lalu OK.',()=>linked()&&PC.dns==net.ip],
+['Desktop, CMD: ping 192.168.1.10.',()=>ev.has('pc-ping')],
+['Desktop, CMD: nslookup www.tkj.sch.id.',()=>ev.has('pc-ns')],
+['Terminal: instal apache2 sebagai web server domain ini.',()=>!!svc.apache2&&svc.apache2.active],
+['Desktop, Chrome: buka www.tkj.sch.id.',()=>ev.has('web-domain')]]],
+['Remote server dengan SSH',[
+['Konfigurasi eth0 static 192.168.1.10/24 di /etc/network/interfaces, lalu sudo systemctl restart networking.',()=>net.up&&net.ip=='192.168.1.10'],
+['Perbarui daftar paket (sudo apt update).',()=>R(/apt(-get)?\s+update/)],
+['Instal openssh-server.',()=>!!svc.ssh],
+['Lihat isi folder /etc/ssh.',()=>H(/^ls\b.*\/etc\/ssh/)],
+['Cek status layanan ssh.',()=>H(/status\s+ssh|ssh\s+status/)],
+['Di Desktop, login PuTTY ke 192.168.1.10 port 22 sebagai siswa (sandi 1).',()=>ev.has('putty-siswa')],
+['Di /etc/ssh/sshd_config ubah Port menjadi 2222 dan PermitRootLogin yes, lalu restart ssh.',()=>svc.ssh&&svc.ssh.active&&svc.ssh.cfg.port==2222&&svc.ssh.cfg.root=='yes'],
+['Login PuTTY sebagai root lewat port 2222 (sandi 000).',()=>ev.has('putty-root')]]],
+['Web server Apache2',[
+['Konfigurasi eth0 static 192.168.1.10/24, lalu sudo systemctl restart networking.',()=>net.up&&net.ip=='192.168.1.10'],
+['Perbarui daftar paket (sudo apt update).',()=>R(/apt(-get)?\s+update/)],
+['Instal apache2.',()=>!!svc.apache2],
+['Cek status layanan apache2.',()=>H(/status\s+apache2|apache2\s+status/)],
+['Desktop, Control Panel: IP 192.168.1.20, mask 255.255.255.0, lalu OK.',()=>linked()],
+['Desktop, Chrome: buka 192.168.1.10.',()=>ev.has('web-ip')],
+['Ubah /var/www/html/index.html (sudo nano), isi halaman memuat tulisan TKJ.',()=>/TKJ/i.test((fil('/var/www/html/index.html')||{d:''}).d)],
+['Desktop, Chrome: buka lagi 192.168.1.10 dan lihat halaman barumu.',()=>ev.has('web-tkj')],
+['Buat folder /var/www/tkj berisi index.html.',()=>!!fil('/var/www/tkj/index.html')],
+['Di 000-default.conf ubah DocumentRoot menjadi /var/www/tkj, lalu restart apache2.',()=>/^\s*DocumentRoot\s+\/var\/www\/tkj\/?\s*$/m.test((fil('/etc/apache2/sites-available/000-default.conf')||{d:''}).d)&&R(/(restart|reload)\s+apache2|apache2\s+(restart|reload)/)],
+['Desktop, Chrome: buka 192.168.1.10 untuk melihat situs dari folder baru.',()=>ev.has('web-root')]]]];
 let MS=SET[0][1],aktif=0;const tamat=new Set();
 /* penjelasan perintah: [nama, fungsi, opsi, contoh] */
 const CMD=[
@@ -794,8 +910,8 @@ const CMD=[
 ['exit','Keluar dari user hasil su atau sudo -i, kembali ke user sebelumnya.','','exit']]],
 ['Jaringan dan layanan',[
 ['ip','ip a melihat alamat IP, ip r melihat tabel rute.','','ip a'],
-['ping','Menguji koneksi ke alamat IP atau nama host (hanya berhasil ke jaringan yang sama). Ctrl+C untuk berhenti.','-c jumlah paket · -i jeda detik','ping -c 3 192.168.1.1'],
-['systemctl','Mengelola layanan (butuh root kecuali status).','status · start · stop · restart · reload · enable · disable · is-active','sudo systemctl restart nginx'],
+['ping','Menguji koneksi ke alamat IP atau nama host (hanya berhasil ke jaringan yang sama). Ctrl+C untuk berhenti.','-c jumlah paket · -i jeda detik','ping -c 3 192.168.1.20'],
+['systemctl','Mengelola layanan (butuh root kecuali status).','status · start · stop · restart · reload · enable · disable · is-active','sudo systemctl restart apache2'],
 ['service','Cara lama mengelola layanan: service nama aksi.','','sudo service ssh status']]],
 ['Bantuan',[
 ['help','Menampilkan bantuan singkat.','','help'],
@@ -803,7 +919,7 @@ const CMD=[
 ['nslookup','Mencari IP dari nama domain, atau sebaliknya.','','nslookup www.tkj.sch.id'],
 ['named-checkconf','Memeriksa penulisan konfigurasi BIND.','','named-checkconf'],
 ['named-checkzone','Memeriksa file zona.','nama-zona file','named-checkzone tkj.sch.id /etc/bind/db.tkj'],
-['misi_latihan_1','Mulai latihan per materi (angka 1 sampai 7). Simulasi direset.','','misi_latihan_1'],
+['misi_latihan_1','Mulai latihan per materi (angka 1 sampai 9). Simulasi direset.','','misi_latihan_1'],
 ['misi--keluar','Menghentikan mode misi.','','misi--keluar']]]];
 document.getElementById('cmds').innerHTML=CMD.map(([t,L])=>`<h3>${esc(t)}</h3><div class="cg">`+L.map(c=>`<div class="cc"><span class="cn">${esc(c[0])}</span><p>${esc(c[1])}</p>${c[2]?`<p class="op">${esc(c[2])}</p>`:''}<code>${esc(c[3])}</code></div>`).join('')+'</div>').join('');
 function render(){
@@ -813,12 +929,145 @@ function check(){if(mission){while(mi<MS.length&&MS[mi][1]()){mi++;msx=hist.leng
 SET.forEach((x,k)=>{C['misi_latihan_'+(k+1)]=()=>mulai(k)});
 function init(){initState();hist=[];hcut=0;hi=0;mission=false;mi=0;msx=0;busy=false;keyH=null;askCb=null;ctrlOn=false;IN.type='text';IN.value='';document.querySelector('[data-k=Ctrl]').classList.remove('on');OUT.innerHTML='';view('sh');print('<span class="dim">Selamat datang di Terminal TKJ. Penjelasan perintah ada di menu Penjelasan. Ketik <b>misi_latihan_1</b> untuk mulai latihan.</span>');setPS();render()}
 /* menu */
-function route(){const t=location.hash=='#terminal';document.getElementById('p-penjelasan').hidden=t;document.getElementById('p-terminal').hidden=!t;
- const a=document.getElementById('t-p'),b=document.getElementById('t-t');a.classList.toggle('cur',!t);b.classList.toggle('cur',t);a.setAttribute('aria-current',t?'false':'page');b.setAttribute('aria-current',t?'page':'false');
- window.scrollTo(0,0);if(t){IN.focus();TERM.scrollTop=TERM.scrollHeight}}
+function route(){const h=location.hash.slice(1),cur=['terminal','desktop'].includes(h)?h:'penjelasan';
+ for(const[n,t]of[['penjelasan','t-p'],['terminal','t-t'],['desktop','t-d']]){document.getElementById('p-'+n).hidden=n!=cur;const l=document.getElementById(t);l.classList.toggle('cur',n==cur);l.setAttribute('aria-current',n==cur?'page':'false')}
+ window.scrollTo(0,0);if(cur=='terminal'){IN.focus();TERM.scrollTop=TERM.scrollHeight}}
 addEventListener('hashchange',route);
 document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const d=document.getElementById(b.dataset.s);d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})});
 init();route();
+</script>
+<script>
+let PC={mode:'static',ip:'192.168.1.20',mask:'255.255.255.0',gw:'192.168.1.1',dns:'192.168.1.10'};
+const $=id=>document.getElementById(id);
+function pcNet(){return PC}
+const same=(a,b,m)=>((toInt(a)&m)>>>0)===((toInt(b)&m)>>>0);
+const linked=()=>net.up&&net.ip!==PC.ip&&same(net.ip,PC.ip,mInt(cidrOf(PC.mask)))&&same(net.ip,PC.ip,mInt(net.cidr));
+const reach=ip=>ip===PC.ip||ip.startsWith('127.')||(ip===net.ip&&linked());
+const dnsOn=()=>reach(PC.dns)&&PC.dns===net.ip&&svc.named&&svc.named.active;
+function resolve(h){if(okIP(h))return h;if(h==='localhost')return'127.0.0.1';if(!dnsOn())return;const x=lookup(h);return x.r[0]&&x.r[0].v}
+
+function addApache(){
+ if(svc.nginx){svc.nginx.active=svc.nginx.enabled=false;procs=procs.filter(p=>p.svc!='nginx');print('nginx dimatikan agar port 80 dipakai apache2.')}
+ svc.apache2={d:'The Apache HTTP Server',active:true,enabled:true};spawn('apache2');
+ g('/var').c.www=D({html:D({'index.html':F('<h1>Apache2 Debian Default Page</h1>\n<p>It works!</p>\n')})});
+ g('/etc').c.apache2=D({'sites-available':D({'000-default.conf':F('<VirtualHost *:80>\n\t# The ServerName directive sets the request scheme, hostname and port that\n\t# the server uses to identify itself. This is used when creating\n\t# redirection URLs. In the context of virtual hosts, the ServerName\n\t# specifies what hostname must appear in the request\'s Host: header to\n\t# match this virtual host. For the default virtual host (this file) this\n\t# value is not decisive as it is used as a last resort host regardless.\n\t# However, you must set it for any further virtual host explicitly.\n\t#ServerName www.example.com\n\n\tServerAdmin webmaster@localhost\n\tDocumentRoot /var/www/html\n\n\t# Available loglevels: trace8, ..., trace1, debug, info, notice, warn,\n\t# error, crit, alert, emerg.\n\t# It is also possible to configure the loglevel for particular\n\t# modules, e.g.\n\t#LogLevel info ssl:warn\n\n\tErrorLog ${APACHE_LOG_DIR}/error.log\n\tCustomLog ${APACHE_LOG_DIR}/access.log combined\n\n\t# For most configuration files from conf-available/, which are\n\t# enabled or disabled at a global level, it is possible to\n\t# include a line for only one particular virtual host. For example the\n\t# following line enables the CGI configuration for this host only\n\t# after it has been globally disabled with "a2disconf".\n\t#Include conf-available/serve-cgi-bin.conf\n</VirtualHost>\n')})})}
+const sc=C.systemctl;
+C.systemctl=async function(a){const u=(a[1]||'').replace(/\.service$/,''),o={apache2:'nginx',nginx:'apache2'}[u];
+ if(/^(start|restart)$/.test(a[0])&&o&&svc[u]&&svc[o]&&svc[o].active)return err(`Job for ${u}.service failed: port 80 sudah dipakai ${o}. Hentikan dulu: sudo systemctl stop ${o}`);
+ return sc.call(this,a)};
+C.apache2ctl=()=>svc.apache2?'Syntax OK':err('apache2ctl: command not found (instal apache2 dulu)');
+
+function ipText(all){return `Ethernet adapter Ethernet:\n\n   IPv4 Address . . . : ${PC.ip}\n   Subnet Mask  . . . : ${PC.mask}\n   Default Gateway. . : ${PC.gw}`+(all?`\n   DHCP Enabled . . . : ${PC.mode=='dhcp'?'Yes':'No'}\n   DNS Servers  . . . : ${PC.dns}`:'')}
+function cmd(line){const[c,a]=line.trim().split(/\s+/);
+ switch((c||'').toLowerCase()){
+ case'':return'';
+ case'help':return'ipconfig, ipconfig /all, ipconfig /renew, ping, nslookup, ssh, cls';
+ case'ipconfig':if(a=='/renew'){if(PC.mode!='dhcp')return'Adapter tidak memakai DHCP.';return ipText()}return ipText(a=='/all');
+ case'ping':{if(!a)return'Usage: ping target';const ip=resolve(a);if(!ip)return`Ping request could not find host ${a}. Please check the name and try again.`;
+  const ok=reach(ip),r=ok?`Reply from ${ip}: bytes=32 time<1ms TTL=64`:'Request timed out.';
+  return`\nPinging ${a} [${ip}] with 32 bytes of data:\n${Array(4).fill(r).join('\n')}\n\nPackets: Sent = 4, Received = ${ok?4:0}, Lost = ${ok?0:4} (${ok?0:100}% loss)`}
+ case'nslookup':{if(!a)return'Usage: nslookup nama-atau-IP';if(!dnsOn())return`DNS request timed out.\n*** Tidak ada jawaban dari ${PC.dns}`;const x=lookup(a);
+  return`Server:  ${PC.dns}\n\n`+(x.r.length?x.r.map(r=>x.ptr?`Name:    ${r.v}\nAddress: ${a}`:`Name:    ${r.name}\nAddress: ${r.v}`).join('\n'):`*** ${PC.dns} can't find ${a}: Non-existent domain`)}
+ default:return`'${c}' is not recognized as an internal or external command.`}}
+$('ci').addEventListener('keydown',e=>{if(e.key!='Enter')return;const v=$('ci').value,o=$('co');$('ci').value='';
+ if(v.trim().toLowerCase()=='cls')o.textContent='';else o.textContent+=`\nC:\\>${v}\n${cmd(v)}\n`;o.scrollTop=o.scrollHeight});
+
+function fail(code,tip){$('pgw').innerHTML=`<div><h2>This site can’t be reached</h2><p>${tip}</p><p><code>${code}</code></p></div>`}
+function browse(){const h=$('url').value.trim().toLowerCase().replace(/^https?:\/\//,'').split('/')[0].replace(/:80$/,'');if(!h)return;
+ const ip=resolve(h);
+ if(!ip)return fail('DNS_PROBE_FINISHED_NXDOMAIN','Cek DNS di Control Panel, status bind9, dan file zona.');
+ if(ip!==net.ip||!linked())return fail('ERR_CONNECTION_TIMED_OUT','Server tidak terjangkau. Cek apakah IP Desktop dan terminal sejaringan.');
+ const ap=svc.apache2&&svc.apache2.active,ng=svc.nginx&&svc.nginx.active;
+ if(!ap&&!ng)return fail('ERR_CONNECTION_REFUSED','Tidak ada web server aktif di port 80.');
+ let html='<h1>Welcome to nginx!</h1>';
+ if(ap){const conf=g('/etc/apache2/sites-available/000-default.conf'),m=conf&&/^\s*DocumentRoot\s+"?([^\s"]+)/m.exec(conf.d),f=m&&g(m[1].replace(/\/$/,'')+'/index.html');
+  html=f&&f.t=='f'?f.d:'<h1>Not Found</h1><p>index.html tidak ada di DocumentRoot.</p>'}
+ const fr=document.createElement('iframe');fr.setAttribute('sandbox','');fr.title='Halaman web';fr.srcdoc=html;$('pgw').replaceChildren(fr)}
+$('go').onclick=browse;$('url').addEventListener('keydown',e=>{if(e.key=='Enter')browse()});
+
+const radios=[...document.querySelectorAll('[name=m]')],tray=()=>$('tray').textContent=`${PC.mode=='dhcp'?'DHCP':'Statis'}  ${PC.ip}`;
+radios.forEach(r=>r.onchange=()=>['ip','mask','gw'].forEach(k=>$('f-'+k).disabled=r.value=='dhcp'));
+$('ok').onclick=()=>{const mode=radios.find(r=>r.checked).value,v=k=>$('f-'+k).value.trim();
+ const n=mode=='dhcp'?{ip:'192.168.1.100',mask:'255.255.255.0',gw:'192.168.1.1'}:{ip:v('ip'),mask:v('mask'),gw:v('gw')};
+ const dns=v('dns')||'192.168.1.1';
+ const c=okIP(n.mask)?cidrOf(n.mask):null;
+ if(!okIP(n.ip)||c==null||c<1||c>30||(n.gw&&!okIP(n.gw))||!okIP(dns))return $('msg').textContent='Ada alamat yang tidak valid. Periksa lagi.';
+ if(net.up&&n.ip===net.ip)return $('msg').textContent='Konflik IP: alamat itu sudah dipakai terminal.';
+ PC={mode,dns,...n};for(const k of['ip','mask','gw'])$('f-'+k).value=n[k];tray();
+ $('msg').textContent=`Tersimpan. ${linked()?'Sejaringan dengan terminal.':'Belum sejaringan dengan terminal.'}`};
+document.querySelector('.win').addEventListener('click',e=>{const b=e.target.closest('[data-a]');
+ if(b){document.querySelectorAll('.wn').forEach(w=>w.hidden=w.id!='w-'+b.dataset.a);if(b.dataset.a=='cmd')$('ci').focus()}
+ if(e.target.closest('[data-x]'))e.target.closest('.wn').hidden=true});
+tray();
+</script>
+<script>
+const SSHD=['# This is the sshd server system-wide configuration file.  See','# sshd_config(5) for more information.','','Include /etc/ssh/sshd_config.d/*.conf','','#Port 22','#AddressFamily any','#ListenAddress 0.0.0.0','#ListenAddress ::','','#HostKey /etc/ssh/ssh_host_rsa_key','#HostKey /etc/ssh/ssh_host_ecdsa_key','#HostKey /etc/ssh/ssh_host_ed25519_key','','# Logging','#SyslogFacility AUTH','#LogLevel INFO','','# Authentication:','#LoginGraceTime 2m','#PermitRootLogin prohibit-password','#StrictModes yes','#MaxAuthTries 6','#MaxSessions 10','','#PubkeyAuthentication yes','#AuthorizedKeysFile	.ssh/authorized_keys .ssh/authorized_keys2','','#PasswordAuthentication yes','#PermitEmptyPasswords no','KbdInteractiveAuthentication no','UsePAM yes','','X11Forwarding yes','PrintMotd no','','AcceptEnv LANG LC_*','','Subsystem	sftp	/usr/lib/openssh/sftp-server',''].join('\n');
+const SSHC='Include /etc/ssh/ssh_config.d/*.conf\n\nHost *\n#   ForwardAgent no\n#   PasswordAuthentication yes\n#   Port 22\n    SendEnv LANG LC_*\n    HashKnownHosts yes\n    GSSAPIAuthentication yes\n';
+function sshCfg(){const main=g('/etc/ssh/sshd_config');if(!main)return{e:'sshd_config tidak ada'};
+ const dir=g('/etc/ssh/sshd_config.d'),txt=Object.entries(dir?dir.c:{}).filter(([k])=>k.endsWith('.conf')).map(([,n])=>n.d).join('\n')+'\n'+main.d,o={};
+ for(const l of txt.split('\n')){const[k,v]=l.trim().split(/\s+/);if(!k||k[0]=='#')continue;const key=k.toLowerCase();
+  if(!/^(include|port|addressfamily|listenaddress|hostkey|permitrootlogin|passwordauthentication|pubkeyauthentication|kbdinteractiveauthentication|usepam|x11forwarding|printmotd|acceptenv|subsystem|loglevel|maxauthtries|permitemptypasswords|strictmodes|logingracetime|maxsessions|banner)$/.test(key))return{e:'sshd_config: opsi salah: '+k};
+  if(!(key in o))o[key]=v}
+ const port=+(o.port||22);if(!(port>0&&port<65536))return{e:'sshd_config: port tidak valid'};
+ return{port,root:o.permitrootlogin||'prohibit-password',pass:o.passwordauthentication!='no'}}
+function addSsh(){const key=t=>F('-----BEGIN OPENSSH PRIVATE KEY-----\n(kunci '+t+' simulasi)\n-----END OPENSSH PRIVATE KEY-----\n','600'),c={'sshd_config':F(SSHD),'ssh_config':F(SSHC),'sshd_config.d':D({}),'ssh_config.d':D({}),moduli:F('# Time Type Tests Tries Size Generator Modulus\n')};
+ for(const t of['rsa','ecdsa','ed25519']){c['ssh_host_'+t+'_key']=key(t);c['ssh_host_'+t+'_key.pub']=F('ssh-'+t+' AAAAsimulasi root@tkj-lab\n')}
+ g('/etc').c.ssh=D(c);svc.ssh={d:'OpenBSD Secure Shell server',active:true,enabled:true,cfg:sshCfg()};spawn('ssh')}
+const sc2=C.systemctl;
+C.systemctl=async function(a){if(/^sshd(\.service)?$/.test(a[1]||''))a=[a[0],'ssh'];
+ if(svc.ssh&&/^ssh(\.service)?$/.test(a[1]||'')&&/^(start|restart|reload)$/.test(a[0])&&(user=='root'||eff=='root')){const c=sshCfg();if(c.e)return err('Job for ssh.service failed: '+c.e);const r=await sc2.call(this,a);svc.ssh.cfg=c;return r}
+ return sc2.call(this,a)};
+C.sshd=a=>{if(!svc.ssh)return err('sshd: command not found (instal openssh-server dulu)');const c=sshCfg();if(c.e)return err(c.e)};
+
+let ses=null,rem=null,cs=null;
+const pout=t=>{const d=document.createElement('div');d.className='ln';d.innerHTML=t;$('po-out').appendChild(d);$('pterm').scrollTop=1e9};
+function ask_(label,secret){$('pl').textContent=label;$('pi').type=secret?'password':'text';$('pi').disabled=false;$('pi').focus()}
+function stop_(msg){ses=null;if(msg)pout(esc(msg));$('pl').textContent='';$('pi').disabled=true;$('pi').value=''}
+const up=()=>linked()&&svc.ssh&&svc.ssh.active;
+function sshErr(host,port){const ip=resolve(host);if(!ip)return'Could not resolve hostname '+host;
+ if(ip!==net.ip||!linked())return'connect to host '+host+' port '+port+': Connection timed out';
+ if(!up()||svc.ssh.cfg.port!==port)return'connect to host '+host+' port '+port+': Connection refused'}
+function auth(u,p){const c=svc.ssh.cfg,x=users[u];return c.pass&&x&&pw[u]===p&&!/nologin/.test(x.sh)&&(u!='root'||c.root=='yes')}
+const show=id=>document.querySelectorAll('.wn').forEach(w=>w.hidden=w.id!=id);
+function openRemote(u){if(busy)return false;
+ rem={keep:[user,cwd,eff,stack,sudoOk],out:[...OUT.childNodes],nodes:[TERM,ED,KS].map(n=>{const m=document.createComment('');n.before(m);return[n,m]})};
+ user=u;cwd=[...homeOf(u)];eff=null;stack=[];sudoOk=false;OUT.replaceChildren();$('rb').append(TERM,ED,KS);$('rt').textContent=u+'@'+net.ip+' (SSH)';show('w-rem');
+ print('Linux tkj-lab 6.1.0-amd64 Debian x86_64');view('sh');setPS();return true}
+function closeRemote(msg){if(!rem)return;if(busy){print(esc('Tutup dulu perintah yang berjalan (Ctrl+X atau Ctrl+C).'));return}
+ for(const[n,m]of rem.nodes)m.replaceWith(n);OUT.replaceChildren(...rem.out);[user,cwd,eff,stack,sudoOk]=rem.keep;rem=null;$('w-rem').hidden=true;view('sh');setPS();
+ if(msg){print('<span class="dim">'+esc(msg)+'</span>')}}
+$('rx').onclick=()=>closeRemote();
+const ex0=C.exit;C.exit=function(a,i){if(rem&&!stack.length){setTimeout(()=>closeRemote('Sesi SSH ditutup.'));return'logout'}return ex0.call(this,a,i)};
+const chk0=check;check=function(){chk0();if(rem&&!up())setTimeout(()=>closeRemote('Koneksi SSH terputus.'))};
+addEventListener('hashchange',()=>{if(rem&&location.hash=='#terminal'){if(busy)location.hash='desktop';else closeRemote('Sesi SSH ditutup.')}});
+
+$('po').onclick=()=>{$('po-out').textContent='';stop_();const port=+$('pp').value,e=sshErr($('ph').value.trim(),port);
+ if(e)return pout(esc('Network error: '+e));ses={port,step:'user'};ask_('login as: ')};
+$('pi').addEventListener('keydown',e=>{if(e.key!='Enter'||!ses)return;const v=$('pi').value;$('pi').value='';
+ if(!up())return stop_('Connection closed by remote host.');
+ const lab=()=>ses.u+'@'+net.ip+"'s password: ";
+ if(ses.step=='user'){pout('login as: '+esc(v));ses.u=v.trim();ses.step='pass';return ask_(lab(),true)}
+ if(!auth(ses.u,v)){pout('Access denied');return ask_(lab(),true)}
+ const u=ses.u;if(openRemote(u)){stop_();$('po-out').textContent='';ev.add('putty-'+u);check()}});
+
+const cmd0=cmd;cmd=function(line){const a=line.trim().split(/\s+/);if(a[0].toLowerCase()!='ssh')return cmd0(line);
+ let port=22,t;for(let i=1;i<a.length;i++){if(a[i]=='-p')port=+a[++i];else t=a[i]}
+ if(!t)return'usage: ssh [-p port] user@host';const[u,h]=t.includes('@')?t.split('@'):['siswa',t],e=sshErr(h,port);if(e)return'ssh: '+e;
+ cs={u,h};$('ci').type='password';return u+'@'+h+"'s password:"};
+$('ci').addEventListener('keydown',e=>{if(e.key!='Enter'||!cs)return;e.stopImmediatePropagation();const v=$('ci').value;$('ci').value='';const o=$('co');
+ if(up()&&auth(cs.u,v)){const u=cs.u;cs=null;$('ci').type='text';openRemote(u)}
+ else{cs=null;$('ci').type='text';o.textContent+='Permission denied, please try again.\n'}o.scrollTop=o.scrollHeight},true);
+</script>
+<script>
+const mb2=()=>{const a=document.getElementById('mbar'),b=document.getElementById('mb2');b.hidden=a.hidden;b.textContent=a.textContent};
+const chk1=check;check=function(){chk1();mb2()};
+addEventListener('hashchange',()=>{if(location.hash=='#desktop')check()});
+const br0=browse;browse=function(){br0();const f=document.querySelector('#pgw iframe');if(f){const h=$('url').value.trim().replace(/^https?:\/\//i,'').split('/')[0].replace(/:80$/,'');
+ ev.add(okIP(h)?'web-ip':'web-domain');if(/TKJ/i.test(f.srcdoc))ev.add('web-tkj');if(svc.apache2&&/^\s*DocumentRoot\s+\/var\/www\/tkj/m.test((fil('/etc/apache2/sites-available/000-default.conf')||{d:''}).d))ev.add('web-root')}check()};
+$('go').onclick=()=>browse();
+const cmd1=cmd;cmd=function(line){const out=cmd1(line),c=line.trim().split(/\s+/)[0].toLowerCase();
+ if(c=='ping'&&/Received = 4/.test(out))ev.add('pc-ping');if(c=='nslookup'&&/Server:/.test(out)&&!/can't find/.test(out))ev.add('pc-ns');setTimeout(()=>check());return out};
+$('ok').addEventListener('click',()=>check());
 </script>
 </body>
 </html>
